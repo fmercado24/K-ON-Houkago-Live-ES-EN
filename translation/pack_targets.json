@@ -1,0 +1,187 @@
+{
+ "_comment": "Archives (bind/*.bin) holding KKS text tables; kks_keep: tables drawn with another font, left as they are.",
+ "kks": {
+  "gallery.bin": [
+   "KKS_2DCollectionSetumei.bin",
+   "KKS_2DUnlockSetumei1.bin",
+   "KKS_2DUnlockSetumei2.bin",
+   "KKS_AcceCollectionSetumei.bin",
+   "KKS_AcceUnlockSetumei1.bin",
+   "KKS_AcceUnlockSetumei2.bin",
+   "KKS_CollectionOther.bin",
+   "KKS_DressCollectionSetumei.bin",
+   "KKS_DressUnlockSetumei1.bin",
+   "KKS_DressUnlockSetumei2.bin",
+   "KKS_Event.bin",
+   "KKS_EventCollectionSetumei.bin",
+   "KKS_EventUnlockSetumei1.bin",
+   "KKS_EventUnlockSetumei2.bin",
+   "KKS_GetItem.bin",
+   "KKS_HairCollectionSetumei.bin",
+   "KKS_HairUnlockSetumei1.bin",
+   "KKS_HairUnlockSetumei2.bin",
+   "KKS_ItemCollectionSetumei.bin",
+   "KKS_ItemUnlockSetumei1.bin",
+   "KKS_ItemUnlockSetumei2.bin",
+   "KKS_MCVoice.bin",
+   "KKS_MCVoiceSetumei.bin",
+   "KKS_MCVoiceUnlockSetumei1.bin",
+   "KKS_MCVoiceUnlockSetumei2.bin",
+   "KKS_ModeCollectionSetumei.bin",
+   "KKS_ModeUnlockSetumei1.bin",
+   "KKS_ModeUnlockSetumei2.bin",
+   "KKS_PlayCollectionSetumei.bin",
+   "KKS_PlayUnlockSetumei1.bin",
+   "KKS_PlayUnlockSetumei2.bin",
+   "KKS_PvCollectionSetumei.bin",
+   "KKS_PvUnlockSetumei1.bin",
+   "KKS_PvUnlockSetumei2.bin",
+   "KKS_ShougouCollectionSetumei.bin",
+   "KKS_ShougouUnlockSetumei1.bin",
+   "KKS_ShougouUnlockSetumei2.bin",
+   "KKS_SoundCollection.bin",
+   "KKS_SoundGallary.bin",
+   "KKS_SoundUnlockSetumei1.bin",
+   "KKS_SoundUnlockSetumei2.bin",
+   "KKS_UnlockMessage.bin"
+  ],
+  "menu.bin": [
+   "KKS_GetPlay.bin",
+   "KKS_GetSound.bin",
+   "KKS_Shougou.bin",
+   "KKS_Sound.bin"
+  ],
+  "mrg_pv_stand.bin": [
+   "KKS_2D.bin",
+   "KKS_GetMCVoice.bin",
+   "KKS_Option.bin",
+   "KKS_PVOther.bin",
+   "KKS_Pv.bin"
+  ],
+  "option.bin": [
+   "KKS_Option.bin",
+   "KKS_Shougou.bin",
+   "KKS_ShougouCollection.bin",
+   "KKS_ShougouUnlockSetumei1.bin",
+   "KKS_ShougouUnlockSetumei2.bin"
+  ],
+  "result.bin": [
+   "KKS_Get2D.bin",
+   "KKS_GetAcce.bin",
+   "KKS_GetDress.bin",
+   "KKS_GetHair.bin",
+   "KKS_GetItem.bin",
+   "KKS_GetMCVoice.bin",
+   "KKS_GetMode.bin",
+   "KKS_GetPlay.bin",
+   "KKS_GetPv.bin",
+   "KKS_GetShougou.bin",
+   "KKS_MCVoice.bin",
+   "KKS_UnlockMessage.bin"
+  ],
+  "sawako.bin": [
+   "KKS_Acce1.bin",
+   "KKS_AcceSetumei1.bin",
+   "KKS_AcceUnlockSetumei1.bin",
+   "KKS_AcceUnlockSetumei2.bin",
+   "KKS_Dress.bin",
+   "KKS_DressOther.bin",
+   "KKS_DressSetumei.bin",
+   "KKS_DressUnlockSetumei1.bin",
+   "KKS_DressUnlockSetumei2.bin",
+   "KKS_Hair.bin",
+   "KKS_HairSetumei.bin",
+   "KKS_HairUnlockSetumei1.bin",
+   "KKS_HairUnlockSetumei2.bin"
+  ],
+  "static.bin": [
+   "KKS_BackUpMessage.bin",
+   "KKS_SystemWindows.bin",
+   "KKS_Windows.bin"
+  ],
+  "teatime.bin": [
+   "KKS_Item.bin",
+   "KKS_ItemSetumei.bin",
+   "KKS_ItemUnlockSetumei1.bin",
+   "KKS_ItemUnlockSetumei2.bin"
+  ],
+  "teatime_kisekae.bin": [
+   "KKS_Dress.bin",
+   "KKS_Hair.bin"
+  ],
+  "teatime_std.bin": [
+   "KKS_GetItem.bin",
+   "KKS_Item.bin",
+   "KKS_ItemSetumei.bin",
+   "KKS_ItemUnlockSetumei1.bin",
+   "KKS_ItemUnlockSetumei2.bin",
+   "KKS_UnlockMessage.bin"
+  ],
+  "tokei_az.bin": [
+   "KKS_Clock.bin"
+  ],
+  "tokei_mi.bin": [
+   "KKS_Clock.bin"
+  ],
+  "tokei_mu.bin": [
+   "KKS_Clock.bin"
+  ],
+  "tokei_no.bin": [
+   "KKS_Clock.bin"
+  ],
+  "tokei_ri.bin": [
+   "KKS_Clock.bin"
+  ],
+  "tokei_sa.bin": [
+   "KKS_Clock.bin"
+  ],
+  "tokei_ui.bin": [
+   "KKS_Clock.bin"
+  ],
+  "tokei_yu.bin": [
+   "KKS_Clock.bin"
+  ]
+ },
+ "kks_keep": [
+  "KKS_GetSound.bin",
+  "KKS_PVEDITCagayake.bin",
+  "KKS_PVEDITcurry.bin",
+  "KKS_PVEDITdear_my_keys.bin",
+  "KKS_PVEDITdonot_lazy.bin",
+  "KKS_PVEDITfuwafuwa.bin",
+  "KKS_PVEDITgi_ta.bin",
+  "KKS_PVEDITgirly_storm.bin",
+  "KKS_PVEDITgo_my_way.bin",
+  "KKS_PVEDIThappy100.bin",
+  "KKS_PVEDIThappy_sorry.bin",
+  "KKS_PVEDITheart_goes.bin",
+  "KKS_PVEDIThello_little.bin",
+  "KKS_PVEDIThotchkiss.bin",
+  "KKS_PVEDIThudepen.bin",
+  "KKS_PVEDIThumming_bird.bin",
+  "KKS_PVEDITjaja_horse.bin",
+  "KKS_PVEDITlets_go.bin",
+  "KKS_PVEDITsunday_siesta.bin",
+  "KKS_PVEDITsweet_bitter.bin",
+  "KKS_PVlyricsCagayake.bin",
+  "KKS_PVlyricscurry.bin",
+  "KKS_PVlyricsdear_my_keys.bin",
+  "KKS_PVlyricsdonot_lazy.bin",
+  "KKS_PVlyricsfuwafuwa.bin",
+  "KKS_PVlyricsgi_ta.bin",
+  "KKS_PVlyricsgirly_storm.bin",
+  "KKS_PVlyricsgo_my_way.bin",
+  "KKS_PVlyricshappy100.bin",
+  "KKS_PVlyricshappy_sorry.bin",
+  "KKS_PVlyricsheart_goes.bin",
+  "KKS_PVlyricshello_little.bin",
+  "KKS_PVlyricshotchkiss.bin",
+  "KKS_PVlyricshudepen.bin",
+  "KKS_PVlyricshumming_bird.bin",
+  "KKS_PVlyricsjaja_horse.bin",
+  "KKS_PVlyricslets_go.bin",
+  "KKS_PVlyricssunday_siesta.bin",
+  "KKS_PVlyricssweet_bitter.bin",
+  "KKS_PvCollectionSetumei.bin"
+ ]
+}

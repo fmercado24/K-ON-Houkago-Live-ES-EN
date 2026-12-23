@@ -175,7 +175,7 @@ struct LangOption {
 inline std::wstring locale_label(const std::string& id) {
     if (id == "en") return L"English";
     if (id == "ja") return kon::tr(L"\u65E5\u672C\u8A9E (Japon\u00E9s)", L"\u65E5\u672C\u8A9E (Japanese)");
-    if (id == "es") return kon::tr(L"Espa\u00F1ol (es)", L"Spanish (es)");
+    if (id == "es") return L"Espa\u00F1ol";
     return utf8_to_wide(id);
 }
 
@@ -189,8 +189,11 @@ inline std::vector<LangOption> detect_languages(const std::filesystem::path& roo
             && std::filesystem::is_regular_file(extracted / folder / "PSP_GAME/USRDIR/std.cpk", ec)
             && std::filesystem::is_regular_file(extracted / folder / "PSP_GAME/SYSDIR/EBOOT.BIN", ec);
     };
-    const bool has_en = has_disc("en");
     const bool has_jp = has_disc("jp");
+    // English: the English disc, or else the translation pack built from the
+    // Japanese one (assets/locales/en, as ContentMount picks it).
+    const bool has_en = has_disc("en") || (has_jp && std::filesystem::is_regular_file(
+        root / "assets" / "locales" / "en" / "PSP_GAME/USRDIR/std.cpk", ec));
     if (has_en) out.push_back({"en", locale_label("en")});
     if (has_jp) out.push_back({"ja", locale_label("ja")});
     if (has_en || has_jp) {

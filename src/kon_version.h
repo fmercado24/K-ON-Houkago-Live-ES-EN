@@ -9,6 +9,6 @@
 #define KON_VERSION_STRING "0.8.2"
 #define KON_VERSION_WIDE L"0.8.2"
 #define KON_PRODUCT_NAME "K-On! Houkago Live!! Recompiled"
-// Official repository ("owner/name") whose GitHub releases the launcher
+// Repository ("owner/name") whose GitHub releases the launcher
 // checks for updates (native_update.hpp); empty: no update check.
-#define KON_GITHUB_REPO "EDGX73/KOn-Houkago-Live-Recompiled"
+#define KON_GITHUB_REPO "fmercado24/K-ON-Houkago-Live-ES-EN"

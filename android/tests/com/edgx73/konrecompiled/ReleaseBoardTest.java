@@ -14,7 +14,7 @@ public final class ReleaseBoardTest {
 
     public static void main(String[] args) {
         check(ReleaseBoard.safeGithubUrl(
-                "https://github.com/EDGX73/KOn-Houkago-Live-Recompiled/releases/tag/v0.8.0"),
+                "https://github.com/fmercado24/K-ON-Houkago-Live-ES-EN/releases/tag/v0.8.0"),
                 "https github.com release link accepted");
         check(ReleaseBoard.safeGithubUrl("https://github.com"), "bare github.com accepted");
         for (final String bad : new String[]{

@@ -165,24 +165,94 @@ struct GameBuild {
     // The package's identity (written by tools/make_release.py): when it differs
     // from the one the game was built with, something has to be rebuilt.
     std::string kit_id()const{return read_text_or_empty(kit()/"kit_id.txt");}
-    bool up_to_date()const{
+    bool game_up_to_date()const{
         std::error_code ec;
         return std::filesystem::is_regular_file(game(),ec) && !ec && !kit_id().empty() && read_text_or_empty(cache()/"built_with.txt")==kit_id();
     }
+    bool up_to_date()const{return game_up_to_date() && language_packs_up_to_date();}
     void build(BuildProgress progress={}){
         if(!has_toolkit())throw std::runtime_error(kon::tr("Falta la carpeta recomp junto al juego (vuelve a descomprimir el paquete)","The recomp folder is missing next to the game (extract the package again)"));
         std::filesystem::create_directories(cache());
         write_text(log(),"K-On! Houkago Live!! Recompiled " KON_VERSION_STRING "\n");
-        // zig keeps its caches inside the installation folder too.
-        SetEnvironmentVariableW(L"ZIG_GLOBAL_CACHE_DIR",(cache()/"zig-global").wstring().c_str());
-        SetEnvironmentVariableW(L"ZIG_LOCAL_CACHE_DIR",(cache()/"zig-local").wstring().c_str());
-        const auto corpus=generate(progress);
-        const auto objects=compile(corpus,progress);
-        link(objects,progress);
-        write_text(cache()/"built_with.txt",kit_id());
+        if(!game_up_to_date()){
+            // zig keeps its caches inside the installation folder too.
+            SetEnvironmentVariableW(L"ZIG_GLOBAL_CACHE_DIR",(cache()/"zig-global").wstring().c_str());
+            SetEnvironmentVariableW(L"ZIG_LOCAL_CACHE_DIR",(cache()/"zig-local").wstring().c_str());
+            const auto corpus=generate(progress);
+            const auto objects=compile(corpus,progress);
+            link(objects,progress);
+            write_text(cache()/"built_with.txt",kit_id());
+        }
+        build_language_packs(progress);
         if(progress)progress(kon::tr("Juego preparado.","Game prepared."),100);
     }
+    // Language packs (assets/locales/<id>): translated copies of the player's
+    // Japanese disc files, made by recomp/langpack (tools/kon_langpack.py and
+    // the translation/ folder of the repository). Each one records what it was
+    // made from in pack_id.txt and is rebuilt when that changes.
+    std::filesystem::path langpack()const{return kit()/"langpack";}
+    std::filesystem::path japanese_std()const{return root/"analysis"/"extracted"/"jp"/"PSP_GAME"/"USRDIR"/"std.cpk";}
+    std::filesystem::path pack_folder(const std::string& id)const{return root/"assets"/"locales"/id;}
+    std::vector<std::string> pack_languages()const{
+        std::vector<std::string> ids;std::error_code ec;
+        const auto folder=langpack()/"translation";
+        if(!std::filesystem::is_regular_file(langpack()/"tools"/"kon_langpack.py",ec) || !std::filesystem::is_directory(folder,ec))return ids;
+        for(const auto& e:std::filesystem::directory_iterator(folder,ec)){
+            const auto id=e.path().filename().string();
+            const bool plain=!id.empty() && std::all_of(id.begin(),id.end(),[](unsigned char c){return (c>='a'&&c<='z')||c=='-';});
+            if(plain && id!="ja" && std::filesystem::is_regular_file(e.path()/"kks.json",ec))ids.push_back(id);
+        }
+        std::sort(ids.begin(),ids.end());return ids;
+    }
+    // What a pack depends on: the package's tools and translations, the disc
+    // file and the executable. Empty when nothing can be built (no Japanese disc).
+    std::string pack_identity()const{
+        std::error_code ec;
+        if(pack_languages().empty() || !std::filesystem::is_regular_file(japanese_std(),ec) || !std::filesystem::is_regular_file(elf(),ec))return {};
+        std::vector<std::filesystem::path> files;
+        for(const auto& e:std::filesystem::recursive_directory_iterator(langpack(),ec))
+            if(e.is_regular_file(ec) && e.path().extension()!=".pyc")files.push_back(e.path());
+        std::sort(files.begin(),files.end());
+        std::string identity="langpack-1 std="+std::to_string(std::filesystem::file_size(japanese_std(),ec))+" elf="+sha256_of_file(elf());
+        for(const auto& f:files)identity+=" "+f.lexically_relative(langpack()).generic_string()+"="+sha256_of_file(f);
+        return sha256_bytes(identity.data(),identity.size());
+    }
+    bool language_packs_up_to_date()const{
+        const auto identity=pack_identity();
+        if(identity.empty())return true;
+        for(const auto& id:pack_languages())
+            if(read_text_or_empty(pack_folder(id)/"pack_id.txt")!=identity)return false;
+        return true;
+    }
 private:
+    // A pack that fails is logged and skipped: the game still runs in Japanese
+    // and the next start tries again.
+    void build_language_packs(const BuildProgress& progress){
+        const auto identity=pack_identity();
+        if(identity.empty())return;
+        const auto ids=pack_languages();
+        for(std::size_t n=0;n<ids.size();++n){
+            const auto& id=ids[n];const auto folder=pack_folder(id);
+            if(read_text_or_empty(folder/"pack_id.txt")==identity)continue;
+            const std::wstring name(id.begin(),id.end());
+            if(progress)progress(std::string(kon::tr("Preparando la traducción (","Preparing the translation ("))+id+kon::tr(", 1-2 minutos)...",", 1-2 minutes)..."),unsigned(90+n*9/ids.size()));
+            else std::cout<<kon::tr("  Preparando la traducción ","  Preparing the translation ")<<id<<"...\n"<<std::flush;
+            auto staging=folder;staging+=".nuevo";
+            std::error_code ec;std::filesystem::remove_all(staging,ec);
+            const auto out=staging/"PSP_GAME"/"USRDIR"/"std.cpk";
+            const auto command=quoted(kit()/"python"/"python.exe")+L" -I "+quoted(langpack()/"tools"/"kon_langpack.py")+L" --std "+quoted(japanese_std())
+                +L" --lang "+name+L" --out "+quoted(out)+L" --elf "+quoted(elf())+L" --translation "+quoted(langpack()/"translation");
+            if(run_hidden(command,root,log()) || !std::filesystem::is_regular_file(out,ec)){
+                std::filesystem::remove_all(staging,ec);
+                if(progress)progress(std::string(kon::tr("No se pudo preparar la traducción ","Could not prepare the translation "))+id+kon::tr(" (mira recomp_cache\\compilacion.log)"," (see recomp_cache\\compilacion.log)"),unsigned(90+n*9/ids.size()));
+                continue;
+            }
+            write_text(staging/"pack_id.txt",identity);
+            std::filesystem::remove_all(folder,ec);
+            std::filesystem::rename(staging,folder,ec);
+            if(ec)std::filesystem::remove_all(staging,ec);
+        }
+    }
     // 1. Translation: regenerated when the disc, the translator or the patch changes.
     std::filesystem::path generate(const BuildProgress& progress){
         const auto corpus=cache()/"corpus";

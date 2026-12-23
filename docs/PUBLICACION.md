@@ -1,5 +1,35 @@
 # Publicación y sincronización con GitHub
 
+## Esta versión (español / inglés)
+
+[fmercado24/K-ON-Houkago-Live-ES-EN](https://github.com/fmercado24/K-ON-Houkago-Live-ES-EN)
+es una versión independiente del port de EDGX73 con su historial. No usa la
+exportación privada→pública descrita más abajo: se trabaja en un clon normal
+y se sube desde él.
+
+- Remotos: `origin` es este repositorio y `upstream` el original
+  (`EDGX73/KOn-Houkago-Live-Recompiled`). Para traer sus cambios:
+  `git fetch upstream` y `git merge upstream/main`.
+- Lo privado del clon (`analysis/`, `recomp_cache/`, la ISO…) está en
+  `.gitignore`; nunca `git add -f`.
+- `--tree .` recorre también los archivos ignorados, así que en el clon de
+  trabajo se audita lo preparado y lo confirmado:
+
+  ```bash
+  python tools/audit_public.py --git-staged .                     # antes de cada commit
+  python tools/audit_public.py --git-commits . upstream/main..HEAD   # antes de cada push
+  python -m unittest discover -s tools/tests -p "test_*.py"
+  ```
+
+- Autor y committer con la dirección *no-reply* de GitHub de `fmercado24`
+  (`git config user.email`); la auditoría bloquea cualquier otra para el
+  propietario. Sin `--force` ni `--no-verify`.
+- Las actualizaciones del lanzador y de Android (`KON_GITHUB_REPO` en
+  `src/kon_version.h`, `GithubReleases.java`) y los informes de errores
+  (`BugReport.java`) apuntan a este repositorio.
+
+## Flujo del repositorio original
+
 Este proyecto se desarrolla en un repositorio privado (historial completo, notas
 internas, datos del juego y del autor fuera de Git) y se publica en
 [EDGX73/KOn-Houkago-Live-Recompiled](https://github.com/EDGX73/KOn-Houkago-Live-Recompiled)

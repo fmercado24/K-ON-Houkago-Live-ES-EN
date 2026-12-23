@@ -1,0 +1,3486 @@
+{
+ "_comment": "Sprite texture -> archives of std.cpk (PSP_GAME/USRDIR/...) that hold a copy; python tools/kon_texture_text.py --std <std.cpk>",
+ "BG00_01.uvr": [
+  "bind/mrg_pv_stage00.bin"
+ ],
+ "BG00_02.uvr": [
+  "bind/mrg_pv_stage00.bin"
+ ],
+ "BG00_03.uvr": [
+  "bind/mrg_pv_stage00.bin"
+ ],
+ "BG00_04.uvr": [
+  "bind/mrg_pv_stage00.bin"
+ ],
+ "BG00_05.uvr": [
+  "bind/mrg_pv_stage00.bin"
+ ],
+ "BG00_06.uvr": [
+  "bind/mrg_pv_stage00.bin"
+ ],
+ "BG00_07.uvr": [
+  "bind/mrg_pv_stage00.bin"
+ ],
+ "BG00_08.uvr": [
+  "bind/mrg_pv_stage00.bin"
+ ],
+ "BG01_01.uvr": [
+  "bind/mrg_pv_stage01.bin"
+ ],
+ "BG01_02.uvr": [
+  "bind/mrg_pv_stage01.bin"
+ ],
+ "BG02_01.uvr": [
+  "bind/mrg_pv_stage02.bin"
+ ],
+ "BG02_02.uvr": [
+  "bind/mrg_pv_stage02.bin"
+ ],
+ "BG02_03.uvr": [
+  "bind/mrg_pv_stage02.bin"
+ ],
+ "BG02_04.uvr": [
+  "bind/mrg_pv_stage02.bin"
+ ],
+ "BG02_05.uvr": [
+  "bind/mrg_pv_stage02.bin"
+ ],
+ "BG02_06.uvr": [
+  "bind/mrg_pv_stage02.bin"
+ ],
+ "BG02_ef.uvr": [
+  "bind/mrg_pv_stage02.bin"
+ ],
+ "BG03_Bus01.uvr": [
+  "bind/mrg_pv_stage03.bin"
+ ],
+ "BG03_Bus03.uvr": [
+  "bind/mrg_pv_stage03.bin"
+ ],
+ "BG03_Bus08.uvr": [
+  "bind/mrg_pv_stage03.bin"
+ ],
+ "BG03_Bus09.uvr": [
+  "bind/mrg_pv_stage03.bin"
+ ],
+ "BG03_Bus_alp.uvr": [
+  "bind/mrg_pv_stage03.bin"
+ ],
+ "BG03_Bus_alp02.uvr": [
+  "bind/mrg_pv_stage03.bin"
+ ],
+ "BG03_Bus_kasan01.uvr": [
+  "bind/mrg_pv_stage03.bin"
+ ],
+ "BG03_Bus_sky.uvr": [
+  "bind/mrg_pv_stage03.bin"
+ ],
+ "BG03_ef01.uvr": [
+  "bind/mrg_pv_stage03.bin"
+ ],
+ "BG04_01.uvr": [
+  "bind/mrg_pv_stage04.bin"
+ ],
+ "BG04_02.uvr": [
+  "bind/mrg_pv_stage04.bin"
+ ],
+ "BG04_03.uvr": [
+  "bind/mrg_pv_stage04.bin"
+ ],
+ "BG04_04.uvr": [
+  "bind/mrg_pv_stage04.bin"
+ ],
+ "BG04_05.uvr": [
+  "bind/mrg_pv_stage04.bin"
+ ],
+ "BG04_06.uvr": [
+  "bind/mrg_pv_stage04.bin"
+ ],
+ "BG04_07.uvr": [
+  "bind/mrg_pv_stage04.bin"
+ ],
+ "BG04_08.uvr": [
+  "bind/mrg_pv_stage04.bin"
+ ],
+ "BG05_01.uvr": [
+  "bind/mrg_pv_stage05.bin"
+ ],
+ "BG05_02.uvr": [
+  "bind/mrg_pv_stage05.bin"
+ ],
+ "BG05_03.uvr": [
+  "bind/mrg_pv_stage05.bin"
+ ],
+ "BG05_04.uvr": [
+  "bind/mrg_pv_stage05.bin"
+ ],
+ "BG05_05.uvr": [
+  "bind/mrg_pv_stage05.bin"
+ ],
+ "BG05_ef.uvr": [
+  "bind/mrg_pv_stage05.bin"
+ ],
+ "BG06_SeaA01.uvr": [
+  "bind/mrg_pv_stage06.bin"
+ ],
+ "BG06_SeaA02.uvr": [
+  "bind/mrg_pv_stage06.bin"
+ ],
+ "BG06_SeaA08.uvr": [
+  "bind/mrg_pv_stage06.bin"
+ ],
+ "BG06_SeaA09.uvr": [
+  "bind/mrg_pv_stage06.bin"
+ ],
+ "BG06_SeaA_alp01.uvr": [
+  "bind/mrg_pv_stage06.bin"
+ ],
+ "BG06_SeaA_kasan.uvr": [
+  "bind/mrg_pv_stage06.bin"
+ ],
+ "BG06_SeaA_kasan02.uvr": [
+  "bind/mrg_pv_stage06.bin"
+ ],
+ "BG06_SeaA_kasan03.uvr": [
+  "bind/mrg_pv_stage06.bin"
+ ],
+ "BG06_SeaA_sky.uvr": [
+  "bind/mrg_pv_stage06.bin"
+ ],
+ "BG06_kasan.uvr": [
+  "bind/mrg_pv_stage06.bin"
+ ],
+ "BG06_kasan01.uvr": [
+  "bind/mrg_pv_stage06.bin",
+  "bind/mrg_pv_stage16.bin"
+ ],
+ "BG07_BOX07.uvr": [
+  "bind/mrg_pv_stage07.bin"
+ ],
+ "BG07_BOX_B.uvr": [
+  "bind/mrg_pv_stage07.bin"
+ ],
+ "BG07_BOX_G.uvr": [
+  "bind/mrg_pv_stage07.bin"
+ ],
+ "BG07_BOX_O.uvr": [
+  "bind/mrg_pv_stage07.bin"
+ ],
+ "BG07_BOX_R.uvr": [
+  "bind/mrg_pv_stage07.bin"
+ ],
+ "BG07_BOX_Y.uvr": [
+  "bind/mrg_pv_stage07.bin"
+ ],
+ "BG07_BOX_obj.uvr": [
+  "bind/mrg_pv_stage07.bin"
+ ],
+ "BG08_kasan01.uvr": [
+  "bind/mrg_pv_stage08.bin"
+ ],
+ "BG09_01.uvr": [
+  "bind/mrg_pv_stage09.bin"
+ ],
+ "BG09_02.uvr": [
+  "bind/mrg_pv_stage09.bin"
+ ],
+ "BG09_03.uvr": [
+  "bind/mrg_pv_stage09.bin"
+ ],
+ "BG09_04.uvr": [
+  "bind/mrg_pv_stage09.bin"
+ ],
+ "BG09_05.uvr": [
+  "bind/mrg_pv_stage09.bin"
+ ],
+ "BG09_06.uvr": [
+  "bind/mrg_pv_stage09.bin"
+ ],
+ "BG09_07.uvr": [
+  "bind/mrg_pv_stage09.bin"
+ ],
+ "BG10_2D01.uvr": [
+  "bind/mrg_pv_stage10.bin"
+ ],
+ "BG10_2D02.uvr": [
+  "bind/mrg_pv_stage10.bin"
+ ],
+ "BG10_2D03.uvr": [
+  "bind/mrg_pv_stage10.bin"
+ ],
+ "BG10_2D05.uvr": [
+  "bind/mrg_pv_stage10.bin"
+ ],
+ "BG10_2D07.uvr": [
+  "bind/mrg_pv_stage10.bin"
+ ],
+ "BG10_2D08.uvr": [
+  "bind/mrg_pv_stage10.bin"
+ ],
+ "BG10_2D09.uvr": [
+  "bind/mrg_pv_stage10.bin"
+ ],
+ "BG10_2D10.uvr": [
+  "bind/mrg_pv_stage10.bin"
+ ],
+ "BG10_2D11.uvr": [
+  "bind/mrg_pv_stage10.bin"
+ ],
+ "BG11_01.uvr": [
+  "bind/mrg_pv_stage11.bin"
+ ],
+ "BG11_02.uvr": [
+  "bind/mrg_pv_stage11.bin"
+ ],
+ "BG11_03.uvr": [
+  "bind/mrg_pv_stage11.bin"
+ ],
+ "BG11_04.uvr": [
+  "bind/mrg_pv_stage11.bin"
+ ],
+ "BG11_05.uvr": [
+  "bind/mrg_pv_stage11.bin"
+ ],
+ "BG12_01.uvr": [
+  "bind/mrg_pv_stage12.bin"
+ ],
+ "BG12_02.uvr": [
+  "bind/mrg_pv_stage12.bin"
+ ],
+ "BG12_03.uvr": [
+  "bind/mrg_pv_stage12.bin"
+ ],
+ "BG13_2D01.uvr": [
+  "bind/mrg_pv_stage13.bin"
+ ],
+ "BG13_2D02.uvr": [
+  "bind/mrg_pv_stage13.bin"
+ ],
+ "BG13_2D03.uvr": [
+  "bind/mrg_pv_stage13.bin"
+ ],
+ "BG13_2D04.uvr": [
+  "bind/mrg_pv_stage13.bin"
+ ],
+ "BG13_2D05.uvr": [
+  "bind/mrg_pv_stage13.bin"
+ ],
+ "BG13_2D06.uvr": [
+  "bind/mrg_pv_stage13.bin"
+ ],
+ "BG13_2D07.uvr": [
+  "bind/mrg_pv_stage13.bin"
+ ],
+ "BG13_2D08.uvr": [
+  "bind/mrg_pv_stage13.bin"
+ ],
+ "BG14_01.uvr": [
+  "bind/mrg_pv_stage14.bin"
+ ],
+ "BG14_02.uvr": [
+  "bind/mrg_pv_stage14.bin"
+ ],
+ "BG14_03.uvr": [
+  "bind/mrg_pv_stage14.bin"
+ ],
+ "BG15_01.uvr": [
+  "bind/mrg_pv_stage15.bin"
+ ],
+ "BG15_02.uvr": [
+  "bind/mrg_pv_stage15.bin"
+ ],
+ "BG16_SeaB01.uvr": [
+  "bind/mrg_pv_stage16.bin"
+ ],
+ "BG16_SeaB02.uvr": [
+  "bind/mrg_pv_stage16.bin"
+ ],
+ "BG16_SeaB08.uvr": [
+  "bind/mrg_pv_stage16.bin"
+ ],
+ "BG16_SeaB_alp01.uvr": [
+  "bind/mrg_pv_stage16.bin"
+ ],
+ "BG16_SeaB_kasan.uvr": [
+  "bind/mrg_pv_stage16.bin"
+ ],
+ "BG16_SeaB_kasan02.uvr": [
+  "bind/mrg_pv_stage16.bin"
+ ],
+ "BG16_SeaB_kasan04.uvr": [
+  "bind/mrg_pv_stage16.bin"
+ ],
+ "BG16_SeaB_sky.uvr": [
+  "bind/mrg_pv_stage16.bin"
+ ],
+ "BG17_Komon01.uvr": [
+  "bind/mrg_pv_stage17.bin"
+ ],
+ "BG17_Komon02.uvr": [
+  "bind/mrg_pv_stage17.bin"
+ ],
+ "BG17_Komon03.uvr": [
+  "bind/mrg_pv_stage17.bin"
+ ],
+ "BG17_Komon_alp.uvr": [
+  "bind/mrg_pv_stage17.bin"
+ ],
+ "BG17_Komon_alp02.uvr": [
+  "bind/mrg_pv_stage17.bin"
+ ],
+ "BG17_Komon_alp03.uvr": [
+  "bind/mrg_pv_stage17.bin"
+ ],
+ "BG17_Komon_kasan.uvr": [
+  "bind/mrg_pv_stage17.bin"
+ ],
+ "BG17_Komon_sky.uvr": [
+  "bind/mrg_pv_stage17.bin"
+ ],
+ "BG17_kasan.uvr": [
+  "bind/mrg_pv_stage17.bin"
+ ],
+ "BG17_komon_kasan01.uvr": [
+  "bind/mrg_pv_stage17.bin"
+ ],
+ "BG18_01.uvr": [
+  "bind/mrg_pv_stage18.bin"
+ ],
+ "BG18_02.uvr": [
+  "bind/mrg_pv_stage18.bin"
+ ],
+ "BG18_03.uvr": [
+  "bind/mrg_pv_stage18.bin"
+ ],
+ "BG18_04.uvr": [
+  "bind/mrg_pv_stage18.bin"
+ ],
+ "BG_m08_01.uvr": [
+  "bind/mrg_pv_stage08.bin"
+ ],
+ "BG_m08_02.uvr": [
+  "bind/mrg_pv_stage08.bin"
+ ],
+ "BG_m08_03.uvr": [
+  "bind/mrg_pv_stage08.bin"
+ ],
+ "M08_color.uvr": [
+  "bind/mrg_pv_stage08.bin"
+ ],
+ "SD_mugi_01.uvr": [
+  "bind/teatime_bg_sd01_d.bin"
+ ],
+ "SD_mugi_02.uvr": [
+  "bind/teatime_bg_sd01_d.bin"
+ ],
+ "SD_mugi_03.uvr": [
+  "bind/teatime_bg_sd01_d.bin"
+ ],
+ "SD_mugi_04.uvr": [
+  "bind/teatime_bg_sd01_s.bin"
+ ],
+ "SD_mugi_05.uvr": [
+  "bind/teatime_bg_sd01_s.bin"
+ ],
+ "SD_mugi_06.uvr": [
+  "bind/teatime_bg_sd01_s.bin"
+ ],
+ "SD_mugi_07.uvr": [
+  "bind/teatime_bg_sd01_n.bin"
+ ],
+ "SD_mugi_08.uvr": [
+  "bind/teatime_bg_sd01_n.bin"
+ ],
+ "SD_mugi_09.uvr": [
+  "bind/teatime_bg_sd01_n.bin"
+ ],
+ "SD_park_01.uvr": [
+  "bind/teatime_bg_sd04_d.bin"
+ ],
+ "SD_park_02.uvr": [
+  "bind/teatime_bg_sd04_d.bin"
+ ],
+ "SD_park_03.uvr": [
+  "bind/teatime_bg_sd04_s.bin"
+ ],
+ "SD_park_04.uvr": [
+  "bind/teatime_bg_sd04_s.bin"
+ ],
+ "SD_park_05.uvr": [
+  "bind/teatime_bg_sd04_n.bin"
+ ],
+ "SD_park_06.uvr": [
+  "bind/teatime_bg_sd04_n.bin"
+ ],
+ "SD_sea_01.uvr": [
+  "bind/teatime_bg_sd02_d.bin"
+ ],
+ "SD_sea_02.uvr": [
+  "bind/teatime_bg_sd02_d.bin"
+ ],
+ "SD_sea_03.uvr": [
+  "bind/teatime_bg_sd02_s.bin"
+ ],
+ "SD_sea_04.uvr": [
+  "bind/teatime_bg_sd02_s.bin"
+ ],
+ "SD_sea_05.uvr": [
+  "bind/teatime_bg_sd02_n.bin"
+ ],
+ "SD_sea_06.uvr": [
+  "bind/teatime_bg_sd02_n.bin"
+ ],
+ "SD_shopping_01.uvr": [
+  "bind/teatime_bg_sd05_d.bin"
+ ],
+ "SD_shopping_02.uvr": [
+  "bind/teatime_bg_sd05_d.bin"
+ ],
+ "SD_shopping_03.uvr": [
+  "bind/teatime_bg_sd05_n.bin"
+ ],
+ "SD_shopping_04.uvr": [
+  "bind/teatime_bg_sd05_n.bin"
+ ],
+ "SD_yui_01.uvr": [
+  "bind/teatime_bg_sd03_d.bin"
+ ],
+ "SD_yui_02.uvr": [
+  "bind/teatime_bg_sd03_d.bin"
+ ],
+ "SD_yui_03.uvr": [
+  "bind/teatime_bg_sd03_s.bin"
+ ],
+ "SD_yui_04.uvr": [
+  "bind/teatime_bg_sd03_s.bin"
+ ],
+ "SD_yui_05.uvr": [
+  "bind/teatime_bg_sd03_n.bin"
+ ],
+ "SD_yui_06.uvr": [
+  "bind/teatime_bg_sd03_n.bin"
+ ],
+ "SYS_RunTime.uvr": [
+  "bind/static.bin"
+ ],
+ "SYS_RunTimeHF.uvr": [
+  "bind/static.bin"
+ ],
+ "SYS_RunTime_Utaou.uvr": [
+  "bind/mrg_pv_music02_old_mot.bin"
+ ],
+ "WB.uvr": [
+  "bind/mrg_pv_stage03.bin"
+ ],
+ "ac_ankle01.uvr": [
+  "bind/mrg_acce_Lankle01_AZ.bin"
+ ],
+ "ac_ankle02.uvr": [
+  "bind/mrg_acce_Lankle02_AZ.bin"
+ ],
+ "ac_ankle03.uvr": [
+  "bind/mrg_acce_Lankle03_AZ.bin"
+ ],
+ "ac_doll01.uvr": [
+  "bind/mrg_acce_Rdoll01_MI.bin"
+ ],
+ "ac_doll02.uvr": [
+  "bind/mrg_acce_Ldoll02_AZ.bin"
+ ],
+ "ac_doll03.uvr": [
+  "bind/mrg_acce_Ldoll03_AZ.bin"
+ ],
+ "ac_doll04.uvr": [
+  "bind/mrg_acce_Ldoll04_AZ.bin"
+ ],
+ "ac_doll05.uvr": [
+  "bind/mrg_acce_Ldoll05_AZ.bin"
+ ],
+ "ac_doll06.uvr": [
+  "bind/mrg_acce_Rdoll06_MI.bin"
+ ],
+ "ac_doll07.uvr": [
+  "bind/mrg_acce_Ldoll07_AZ.bin"
+ ],
+ "ac_doll08.uvr": [
+  "bind/mrg_acce_Ldoll08_AZ.bin"
+ ],
+ "ac_ear01.uvr": [
+  "bind/mrg_acce_ear01_AZ.bin"
+ ],
+ "ac_ear02_alfa.uvr": [
+  "bind/mrg_acce_ear02_AZ.bin"
+ ],
+ "ac_face01.uvr": [
+  "bind/mrg_acce_face01_AZ.bin"
+ ],
+ "ac_face02.uvr": [
+  "bind/mrg_acce_face02_AZ.bin"
+ ],
+ "ac_face03.uvr": [
+  "bind/mrg_acce_face03_AZ.bin"
+ ],
+ "ac_face04.uvr": [
+  "bind/mrg_acce_face04_AZ.bin"
+ ],
+ "ac_face05.uvr": [
+  "bind/accessory.bin"
+ ],
+ "ac_head01.uvr": [
+  "bind/mrg_acce_head01_AZ.bin"
+ ],
+ "ac_head02.uvr": [
+  "bind/mrg_acce_head02_AZ.bin"
+ ],
+ "ac_head03_alfa.uvr": [
+  "bind/mrg_acce_head03_RI.bin"
+ ],
+ "ac_head04_alfa.uvr": [
+  "bind/mrg_acce_head04_RI.bin"
+ ],
+ "ac_head05.uvr": [
+  "bind/mrg_acce_head05_AZ.bin"
+ ],
+ "ac_head06.uvr": [
+  "bind/mrg_acce_head06_AZ.bin"
+ ],
+ "ac_head07.uvr": [
+  "bind/mrg_acce_head07_AZ.bin"
+ ],
+ "ac_head07_alfa.uvr": [
+  "bind/mrg_acce_head07_AZ.bin"
+ ],
+ "ac_head08.uvr": [
+  "bind/mrg_acce_head08_AZ.bin"
+ ],
+ "ac_head09.uvr": [
+  "bind/mrg_acce_head09_AZ.bin"
+ ],
+ "ac_head10.uvr": [
+  "bind/mrg_acce_head10_AZ.bin"
+ ],
+ "ac_head11.uvr": [
+  "bind/mrg_acce_head11_AZ.bin"
+ ],
+ "ac_head12.uvr": [
+  "bind/mrg_acce_head12_AZ.bin"
+ ],
+ "ac_head13.uvr": [
+  "bind/mrg_acce_head13_AZ.bin"
+ ],
+ "ac_head14.uvr": [
+  "bind/mrg_acce_head14_MI.bin"
+ ],
+ "ac_head15.uvr": [
+  "bind/mrg_acce_head15_AZ.bin"
+ ],
+ "ac_head16.uvr": [
+  "bind/mrg_acce_head16_AZ.bin"
+ ],
+ "ac_head17_alfa.uvr": [
+  "bind/mrg_acce_head17_AZ.bin"
+ ],
+ "ac_head18_alfa.uvr": [
+  "bind/mrg_acce_head18_AZ.bin"
+ ],
+ "ac_head19.uvr": [
+  "bind/accessory.bin"
+ ],
+ "ac_head20.uvr": [
+  "bind/mrg_acce_head20_AZ.bin"
+ ],
+ "ac_wrist01.uvr": [
+  "bind/mrg_acce_Lwrist01_MI.bin"
+ ],
+ "ac_wrist02.uvr": [
+  "bind/mrg_acce_Lwrist02_MI.bin"
+ ],
+ "ac_wrist03.uvr": [
+  "bind/mrg_acce_Lwrist03_MI.bin"
+ ],
+ "atr_logo_sega.uvr": [
+  "bind/adv.bin"
+ ],
+ "atr_title.uvr": [
+  "bind/adv.bin"
+ ],
+ "atr_title_1_kiridashi.uvr": [
+  "bind/adv.bin"
+ ],
+ "atr_title_2_kiridashi.uvr": [
+  "bind/adv.bin"
+ ],
+ "atr_title_3_kiridashi.uvr": [
+  "bind/adv.bin"
+ ],
+ "azu_guitar.uvr": [
+  "bind/teatime_chr.bin"
+ ],
+ "azusa_body01.uvr": [
+  "bind/chr_AZ_body01.bin"
+ ],
+ "azusa_body01_sd.uvr": [
+  "bind/tt_chr_azusa_body01_hair01.bin"
+ ],
+ "azusa_body02.uvr": [
+  "bind/chr_AZ_body02.bin"
+ ],
+ "azusa_body02_sd.uvr": [
+  "bind/tt_chr_azusa_body02_hair01.bin"
+ ],
+ "azusa_body03.uvr": [
+  "bind/chr_AZ_body03.bin"
+ ],
+ "azusa_body03_sd.uvr": [
+  "bind/tt_chr_azusa_body03_hair01.bin"
+ ],
+ "azusa_body04.uvr": [
+  "bind/chr_AZ_body04.bin"
+ ],
+ "azusa_body05.uvr": [
+  "bind/chr_AZ_body05.bin"
+ ],
+ "azusa_body06.uvr": [
+  "bind/chr_AZ_body06.bin"
+ ],
+ "azusa_body07.uvr": [
+  "bind/chr_AZ_body07.bin"
+ ],
+ "azusa_body08.uvr": [
+  "bind/chr_AZ_body08.bin"
+ ],
+ "azusa_body09.uvr": [
+  "bind/chr_AZ_body09.bin"
+ ],
+ "azusa_body10.uvr": [
+  "bind/chr_AZ_body10.bin"
+ ],
+ "azusa_body11.uvr": [
+  "bind/chr_AZ_body11.bin"
+ ],
+ "azusa_body12.uvr": [
+  "bind/chr_AZ_body12.bin"
+ ],
+ "azusa_body13.uvr": [
+  "bind/chr_AZ_body13.bin"
+ ],
+ "azusa_body14.uvr": [
+  "bind/chr_AZ_body14.bin"
+ ],
+ "azusa_body15.uvr": [
+  "bind/chr_AZ_body15.bin"
+ ],
+ "azusa_body16.uvr": [
+  "bind/chr_AZ_body16.bin"
+ ],
+ "azusa_body17.uvr": [
+  "bind/chr_AZ_body17.bin"
+ ],
+ "azusa_body18.uvr": [
+  "bind/chr_AZ_body18.bin"
+ ],
+ "azusa_body19.uvr": [
+  "bind/chr_AZ_body19.bin"
+ ],
+ "azusa_body20.uvr": [
+  "bind/chr_AZ_body20.bin"
+ ],
+ "azusa_body21.uvr": [
+  "bind/chr_AZ_body21.bin"
+ ],
+ "azusa_face01.uvr": [
+  "bind/chr_AZ_std.bin"
+ ],
+ "azusa_face02.uvr": [
+  "bind/chr_AZ_std.bin"
+ ],
+ "azusa_face_sd.uvr": [
+  "bind/tt_chr_azusa_body01_hair01.bin"
+ ],
+ "azusa_guiter01.uvr": [
+  "bind/chr_AZ_std.bin"
+ ],
+ "azusa_guiter02.uvr": [
+  "bind/chr_AZ_std.bin"
+ ],
+ "azusa_hair01_a.uvr": [
+  "bind/chr_AZ_hair01.bin"
+ ],
+ "azusa_hair01_b.uvr": [
+  "bind/chr_AZ_hair01.bin"
+ ],
+ "azusa_hair01_sd.uvr": [
+  "bind/tt_chr_azusa_body01_hair01.bin"
+ ],
+ "azusa_hair02_b.uvr": [
+  "bind/chr_AZ_hair02.bin"
+ ],
+ "azusa_hair03_a.uvr": [
+  "bind/chr_AZ_hair03.bin"
+ ],
+ "azusa_hair03_b.uvr": [
+  "bind/chr_AZ_hair03.bin"
+ ],
+ "azusa_hair04.uvr": [
+  "bind/chr_AZ_hair04.bin"
+ ],
+ "azusa_hair05_a.uvr": [
+  "bind/chr_AZ_std.bin"
+ ],
+ "azusa_hi.uvr": [
+  "bind/chr_AZ_std.bin"
+ ],
+ "azusa_neko01.uvr": [
+  "bind/tt_chr_azusa_body01_hair02.bin"
+ ],
+ "azusa_skin01.uvr": [
+  "bind/chr_AZ_body22.bin"
+ ],
+ "ch_shade.uvr": [
+  "bind/mrg_pv_preview.bin"
+ ],
+ "cp_cmb_blue.uvr": [
+  "bind/play_m11_single.bin"
+ ],
+ "cp_cmb_gold.uvr": [
+  "bind/play_m11_single.bin"
+ ],
+ "cp_cmb_green.uvr": [
+  "bind/play_m11_single.bin"
+ ],
+ "cp_cmb_pink.uvr": [
+  "bind/play_m11_single.bin"
+ ],
+ "cp_cmb_red.uvr": [
+  "bind/play_m11_single.bin"
+ ],
+ "cp_eff_bg_00.uvr": [
+  "bind/mrg_pv_effect_dummy.bin",
+  "bind/mrg_pv_sp_cam_00.bin"
+ ],
+ "cp_eff_bg_01.uvr": [
+  "bind/mrg_pv_effect_dummy.bin",
+  "bind/mrg_pv_sp_cam_01.bin"
+ ],
+ "cp_eff_bg_01_gosen_kiridashi.uvr": [
+  "bind/mrg_pv_char_094.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_bg_01_reaves.uvr": [
+  "bind/mrg_pv_char_095.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_bg_01_reaves_kiridashi.uvr": [
+  "bind/mrg_pv_char_095.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_bg_01_signal_kiridashi.uvr": [
+  "bind/mrg_pv_char_093.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_bg_02.uvr": [
+  "bind/mrg_pv_effect_dummy.bin",
+  "bind/mrg_pv_sp_cam_02.bin"
+ ],
+ "cp_eff_bg_03.uvr": [
+  "bind/mrg_pv_effect_dummy.bin",
+  "bind/mrg_pv_sp_cam_03.bin"
+ ],
+ "cp_eff_bg_04.uvr": [
+  "bind/mrg_pv_effect_dummy.bin",
+  "bind/mrg_pv_sp_cam_04.bin"
+ ],
+ "cp_eff_bg_05.uvr": [
+  "bind/mrg_pv_effect_dummy.bin",
+  "bind/mrg_pv_sp_cam_05.bin"
+ ],
+ "cp_eff_bg_05_boke.uvr": [
+  "bind/mrg_pv_effect_dummy.bin",
+  "bind/mrg_pv_sp_cam_05.bin"
+ ],
+ "cp_eff_bg_06.uvr": [
+  "bind/mrg_pv_effect_dummy.bin",
+  "bind/mrg_pv_sp_cam_06.bin"
+ ],
+ "cp_eff_bg_07_kiridashi.uvr": [
+  "bind/mrg_pv_effect_dummy.bin",
+  "bind/mrg_pv_sp_cam_07.bin"
+ ],
+ "cp_eff_bg_08.uvr": [
+  "bind/mrg_pv_effect_dummy.bin",
+  "bind/mrg_pv_sp_cam_08.bin"
+ ],
+ "cp_eff_bg_09.uvr": [
+  "bind/mrg_pv_effect_dummy.bin",
+  "bind/mrg_pv_sp_cam_09.bin"
+ ],
+ "cp_eff_bg_12.uvr": [
+  "bind/mrg_pv_effect_dummy.bin",
+  "bind/mrg_pv_sp_cam_12.bin"
+ ],
+ "cp_eff_bg_14_a.uvr": [
+  "bind/mrg_pv_effect_dummy.bin",
+  "bind/mrg_pv_sp_cam_14.bin"
+ ],
+ "cp_eff_bg_14_b.uvr": [
+  "bind/mrg_pv_effect_dummy.bin",
+  "bind/mrg_pv_sp_cam_14.bin"
+ ],
+ "cp_eff_bg_16.uvr": [
+  "bind/mrg_pv_effect_dummy.bin",
+  "bind/mrg_pv_sp_cam_16.bin"
+ ],
+ "cp_eff_bg_17.uvr": [
+  "bind/mrg_pv_effect_dummy.bin",
+  "bind/mrg_pv_sp_cam_17.bin"
+ ],
+ "cp_eff_bg_other_01.uvr": [
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_bg_other_02.uvr": [
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_all_l_01.uvr": [
+  "bind/cp_eff_chara_all_l_01.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_azu_01.uvr": [
+  "bind/cp_eff_chara_azu_01.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_azu_02.uvr": [
+  "bind/cp_eff_chara_azu_02.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_azu_03.uvr": [
+  "bind/cp_eff_chara_azu_03.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_azu_04.uvr": [
+  "bind/cp_eff_chara_azu_04.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_azu_05.uvr": [
+  "bind/cp_eff_chara_azu_05.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_azu_06.uvr": [
+  "bind/cp_eff_chara_azu_06.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_azu_07.uvr": [
+  "bind/cp_eff_chara_azu_07.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_azu_08.uvr": [
+  "bind/cp_eff_chara_azu_08.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_azu_09.uvr": [
+  "bind/cp_eff_chara_azu_09.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_azu_10.uvr": [
+  "bind/cp_eff_chara_azu_10.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_azu_11.uvr": [
+  "bind/cp_eff_chara_azu_11.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_azu_l_01.uvr": [
+  "bind/cp_eff_chara_azu_l_01.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_cut_azu.uvr": [
+  "bind/cp_eff_chara_cut_azu.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_cut_azu_l_01.uvr": [
+  "bind/cp_eff_chara_cut_azu_l_01.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_cut_azu_l_02.uvr": [
+  "bind/cp_eff_chara_cut_azu_l_02.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_cut_mio.uvr": [
+  "bind/cp_eff_chara_cut_mio.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_cut_mio_l_01.uvr": [
+  "bind/cp_eff_chara_cut_mio_l_01.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_cut_mio_l_02.uvr": [
+  "bind/cp_eff_chara_cut_mio_l_02.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_cut_mug.uvr": [
+  "bind/cp_eff_chara_cut_mug.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_cut_mug_l_01.uvr": [
+  "bind/cp_eff_chara_cut_mug_l_01.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_cut_mug_l_02.uvr": [
+  "bind/cp_eff_chara_cut_mug_l_02.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_cut_rit.uvr": [
+  "bind/cp_eff_chara_cut_rit.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_cut_rit_l_01.uvr": [
+  "bind/cp_eff_chara_cut_rit_l_01.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_cut_rit_l_02.uvr": [
+  "bind/cp_eff_chara_cut_rit_l_02.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_cut_yui.uvr": [
+  "bind/cp_eff_chara_cut_yui.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_cut_yui_l_01.uvr": [
+  "bind/cp_eff_chara_cut_yui_l_01.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_cut_yui_l_02.uvr": [
+  "bind/cp_eff_chara_cut_yui_l_02.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_mio_01.uvr": [
+  "bind/cp_eff_chara_mio_01.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_mio_02.uvr": [
+  "bind/cp_eff_chara_mio_02.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_mio_03.uvr": [
+  "bind/cp_eff_chara_mio_03.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_mio_04.uvr": [
+  "bind/cp_eff_chara_mio_04.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_mio_05.uvr": [
+  "bind/cp_eff_chara_mio_05.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_mio_06.uvr": [
+  "bind/cp_eff_chara_mio_06.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_mio_07.uvr": [
+  "bind/cp_eff_chara_mio_07.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_mio_08.uvr": [
+  "bind/cp_eff_chara_mio_08.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_mio_09.uvr": [
+  "bind/cp_eff_chara_mio_09.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_mio_10.uvr": [
+  "bind/mrg_pv_char_024.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_mio_11.uvr": [
+  "bind/mrg_pv_char_025.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_mio_l_01.uvr": [
+  "bind/cp_eff_chara_mio_l_01.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_mug_01.uvr": [
+  "bind/cp_eff_chara_mug_01.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_mug_02.uvr": [
+  "bind/cp_eff_chara_mug_02.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_mug_03.uvr": [
+  "bind/cp_eff_chara_mug_03.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_mug_04.uvr": [
+  "bind/cp_eff_chara_mug_04.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_mug_05.uvr": [
+  "bind/cp_eff_chara_mug_05.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_mug_06.uvr": [
+  "bind/cp_eff_chara_mug_06.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_mug_07.uvr": [
+  "bind/cp_eff_chara_mug_07.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_mug_08.uvr": [
+  "bind/mrg_pv_char_052.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_mug_09.uvr": [
+  "bind/mrg_pv_char_053.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_mug_10.uvr": [
+  "bind/mrg_pv_char_054.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_mug_11.uvr": [
+  "bind/mrg_pv_char_055.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_mug_l_01.uvr": [
+  "bind/cp_eff_chara_mug_l_01.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_music_01_l_001.uvr": [
+  "bind/cp_eff_chara_music_01_l_001.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_music_01_l_002.uvr": [
+  "bind/cp_eff_chara_music_01_l_002.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_music_01_l_003.uvr": [
+  "bind/cp_eff_chara_music_01_l_003.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_music_01_l_004.uvr": [
+  "bind/cp_eff_chara_music_01_l_004.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_music_01_l_005.uvr": [
+  "bind/cp_eff_chara_music_01_l_005.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_music_01_l_006.uvr": [
+  "bind/cp_eff_chara_music_01_l_006.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_music_01_s_001.uvr": [
+  "bind/cp_eff_chara_music_01_s_001.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_music_02_l_001.uvr": [
+  "bind/cp_eff_chara_music_02_l_001.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_music_02_l_002.uvr": [
+  "bind/cp_eff_chara_music_02_l_002.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_music_02_l_003.uvr": [
+  "bind/cp_eff_chara_music_02_l_003.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_music_10_l_001.uvr": [
+  "bind/cp_eff_chara_music_10_l_001.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_music_10_l_002.uvr": [
+  "bind/cp_eff_chara_music_10_l_002.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_music_10_l_003.uvr": [
+  "bind/cp_eff_chara_music_10_l_003.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_music_10_l_004.uvr": [
+  "bind/cp_eff_chara_music_10_l_004.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_music_10_l_005.uvr": [
+  "bind/cp_eff_chara_music_10_l_005.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_music_10_l_006.uvr": [
+  "bind/cp_eff_chara_music_10_l_006.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_music_10_l_007.uvr": [
+  "bind/cp_eff_chara_music_10_l_007.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_music_10_l_008.uvr": [
+  "bind/cp_eff_chara_music_10_l_008.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_music_10_l_009.uvr": [
+  "bind/cp_eff_chara_music_10_l_009.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_music_10_l_010.uvr": [
+  "bind/cp_eff_chara_music_10_l_010.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_music_10_l_011.uvr": [
+  "bind/cp_eff_chara_music_10_l_011.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_music_11_l_001.uvr": [
+  "bind/cp_eff_chara_music_11_l_001.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_music_11_l_002.uvr": [
+  "bind/cp_eff_chara_music_11_l_002.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_music_11_l_003.uvr": [
+  "bind/cp_eff_chara_music_11_l_003.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_music_11_l_004.uvr": [
+  "bind/cp_eff_chara_music_11_l_004.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_music_11_l_005.uvr": [
+  "bind/cp_eff_chara_music_11_l_005.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_music_11_l_006.uvr": [
+  "bind/cp_eff_chara_music_11_l_006.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_music_11_l_007.uvr": [
+  "bind/cp_eff_chara_music_11_l_007.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_music_11_l_008.uvr": [
+  "bind/cp_eff_chara_music_11_l_008.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_music_11_l_009.uvr": [
+  "bind/cp_eff_chara_music_11_l_009.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_music_11_l_010.uvr": [
+  "bind/cp_eff_chara_music_11_l_010.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_music_11_l_011.uvr": [
+  "bind/cp_eff_chara_music_11_l_011.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_music_13_l_001.uvr": [
+  "bind/cp_eff_chara_music_13_l_001.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_music_13_l_002.uvr": [
+  "bind/cp_eff_chara_music_13_l_002.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_music_13_l_003.uvr": [
+  "bind/cp_eff_chara_music_13_l_003.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_music_13_l_004.uvr": [
+  "bind/cp_eff_chara_music_13_l_004.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_music_13_l_005.uvr": [
+  "bind/cp_eff_chara_music_13_l_005.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_music_13_l_006.uvr": [
+  "bind/cp_eff_chara_music_13_l_006.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_music_13_l_007.uvr": [
+  "bind/cp_eff_chara_music_13_l_007.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_music_13_l_008.uvr": [
+  "bind/cp_eff_chara_music_13_l_008.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_music_13_l_009.uvr": [
+  "bind/cp_eff_chara_music_13_l_009.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_music_13_l_010.uvr": [
+  "bind/cp_eff_chara_music_13_l_010.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_music_13_l_011.uvr": [
+  "bind/cp_eff_chara_music_13_l_011.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_music_15_l_001.uvr": [
+  "bind/cp_eff_chara_music_15_l_001.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_music_15_l_002.uvr": [
+  "bind/cp_eff_chara_music_15_l_002.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_music_15_l_003.uvr": [
+  "bind/cp_eff_chara_music_15_l_003.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_music_15_l_004.uvr": [
+  "bind/cp_eff_chara_music_15_l_004.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_music_15_l_005.uvr": [
+  "bind/cp_eff_chara_music_15_l_005.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_music_15_l_006.uvr": [
+  "bind/cp_eff_chara_music_15_l_006.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_music_15_l_007.uvr": [
+  "bind/cp_eff_chara_music_15_l_007.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_music_15_l_008.uvr": [
+  "bind/cp_eff_chara_music_15_l_008.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_music_15_l_009.uvr": [
+  "bind/cp_eff_chara_music_15_l_009.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_music_15_l_010.uvr": [
+  "bind/cp_eff_chara_music_15_l_010.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_music_15_l_011.uvr": [
+  "bind/cp_eff_chara_music_15_l_011.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_music_18_l_001.uvr": [
+  "bind/cp_eff_chara_music_18_l_001.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_music_18_l_002.uvr": [
+  "bind/cp_eff_chara_music_18_l_002.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_music_18_l_003.uvr": [
+  "bind/cp_eff_chara_music_18_l_003.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_music_18_l_004.uvr": [
+  "bind/cp_eff_chara_music_18_l_004.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_music_18_l_005.uvr": [
+  "bind/cp_eff_chara_music_18_l_005.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_music_18_l_006.uvr": [
+  "bind/cp_eff_chara_music_18_l_006.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_music_18_l_007.uvr": [
+  "bind/cp_eff_chara_music_18_l_007.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_music_18_l_008.uvr": [
+  "bind/cp_eff_chara_music_18_l_008.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_music_18_l_009.uvr": [
+  "bind/cp_eff_chara_music_18_l_009.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_music_18_l_010.uvr": [
+  "bind/cp_eff_chara_music_18_l_010.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_music_18_l_011.uvr": [
+  "bind/cp_eff_chara_music_18_l_011.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_rit_01.uvr": [
+  "bind/cp_eff_chara_rit_01.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_rit_02.uvr": [
+  "bind/cp_eff_chara_rit_02.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_rit_03.uvr": [
+  "bind/cp_eff_chara_rit_03.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_rit_04.uvr": [
+  "bind/cp_eff_chara_rit_04.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_rit_05.uvr": [
+  "bind/cp_eff_chara_rit_05.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_rit_06.uvr": [
+  "bind/cp_eff_chara_rit_06.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_rit_07.uvr": [
+  "bind/cp_eff_chara_rit_07.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_rit_08.uvr": [
+  "bind/mrg_pv_char_037.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_rit_09.uvr": [
+  "bind/mrg_pv_char_039.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_rit_10.uvr": [
+  "bind/mrg_pv_char_038.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_rit_11.uvr": [
+  "bind/mrg_pv_char_040.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_rit_l_01.uvr": [
+  "bind/cp_eff_chara_rit_l_01.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_s_001.uvr": [
+  "bind/gallery.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_s_002.uvr": [
+  "bind/gallery.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_s_003.uvr": [
+  "bind/gallery.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_s_004.uvr": [
+  "bind/gallery.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_sonota_01.uvr": [
+  "bind/mrg_pv_char_076.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_sonota_02.uvr": [
+  "bind/mrg_pv_char_075.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_sonota_03.uvr": [
+  "bind/mrg_pv_char_077.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_title_l_00.uvr": [
+  "bind/cp_eff_chara_title_l_00.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_title_l_01.uvr": [
+  "bind/cp_eff_chara_title_l_01.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_title_l_02.uvr": [
+  "bind/cp_eff_chara_title_l_02.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_title_l_03.uvr": [
+  "bind/cp_eff_chara_title_l_03.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_title_l_04.uvr": [
+  "bind/cp_eff_chara_title_l_04.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_title_l_05.uvr": [
+  "bind/cp_eff_chara_title_l_05.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_title_l_06.uvr": [
+  "bind/cp_eff_chara_title_l_06.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_title_l_07.uvr": [
+  "bind/cp_eff_chara_title_l_07.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_title_l_08.uvr": [
+  "bind/cp_eff_chara_title_l_08.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_title_l_09.uvr": [
+  "bind/cp_eff_chara_title_l_09.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_title_l_10.uvr": [
+  "bind/cp_eff_chara_title_l_10.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_title_l_11.uvr": [
+  "bind/cp_eff_chara_title_l_11.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_title_l_12.uvr": [
+  "bind/cp_eff_chara_title_l_12.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_title_l_13.uvr": [
+  "bind/cp_eff_chara_title_l_13.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_title_l_14.uvr": [
+  "bind/cp_eff_chara_title_l_14.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_title_l_15.uvr": [
+  "bind/cp_eff_chara_title_l_15.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_title_l_16.uvr": [
+  "bind/cp_eff_chara_title_l_16.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_title_l_17.uvr": [
+  "bind/cp_eff_chara_title_l_17.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_title_l_18.uvr": [
+  "bind/cp_eff_chara_title_l_18.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_tt_l_01.uvr": [
+  "bind/cp_eff_chara_tt_l_01.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_tt_l_02.uvr": [
+  "bind/cp_eff_chara_tt_l_02.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_tt_l_03.uvr": [
+  "bind/cp_eff_chara_tt_l_03.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_tt_l_04.uvr": [
+  "bind/cp_eff_chara_tt_l_04.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_tt_l_05.uvr": [
+  "bind/cp_eff_chara_tt_l_05.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_tt_l_06.uvr": [
+  "bind/cp_eff_chara_tt_l_06.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_tt_l_07.uvr": [
+  "bind/cp_eff_chara_tt_l_07.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_tt_l_08.uvr": [
+  "bind/cp_eff_chara_tt_l_08.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_tt_l_09.uvr": [
+  "bind/cp_eff_chara_tt_l_09.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_tt_l_10.uvr": [
+  "bind/cp_eff_chara_tt_l_10.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_tt_l_11.uvr": [
+  "bind/cp_eff_chara_tt_l_11.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_tt_l_12.uvr": [
+  "bind/cp_eff_chara_tt_l_12.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_yui_01.uvr": [
+  "bind/cp_eff_chara_yui_01.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_yui_02.uvr": [
+  "bind/cp_eff_chara_yui_02.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_yui_03.uvr": [
+  "bind/cp_eff_chara_yui_03.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_yui_04.uvr": [
+  "bind/cp_eff_chara_yui_04.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_yui_05.uvr": [
+  "bind/cp_eff_chara_yui_05.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_yui_06.uvr": [
+  "bind/mrg_pv_char_005.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_yui_07.uvr": [
+  "bind/mrg_pv_char_006.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_yui_08.uvr": [
+  "bind/mrg_pv_char_007.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_yui_09.uvr": [
+  "bind/mrg_pv_char_008.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_yui_10.uvr": [
+  "bind/mrg_pv_char_009.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_yui_11.uvr": [
+  "bind/mrg_pv_char_010.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_chara_yui_l_01.uvr": [
+  "bind/cp_eff_chara_yui_l_01.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_filter.uvr": [
+  "bind/mrg_pv_char_079.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_filter_down.uvr": [
+  "bind/mrg_pv_char_085.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_filter_up.uvr": [
+  "bind/mrg_pv_char_080.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_filter_waku_higher.uvr": [
+  "bind/mrg_pv_char_081.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_filter_waku_lower.uvr": [
+  "bind/mrg_pv_char_083.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_sp_00_az_kiridashi.uvr": [
+  "bind/mrg_pv_char_088.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_sp_00_mi_kiridashi.uvr": [
+  "bind/mrg_pv_char_089.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_sp_00_mu_kiridashi.uvr": [
+  "bind/mrg_pv_char_090.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_sp_00_ri_kiridashi.uvr": [
+  "bind/mrg_pv_char_091.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_sp_00_yu_kiridashi.uvr": [
+  "bind/mrg_pv_char_092.bin",
+  "bind/mrg_pv_effect_dummy.bin"
+ ],
+ "cp_eff_special_01_kiridashi.uvr": [
+  "bind/mrg_pv_effect_dummy.bin",
+  "bind/mrg_pv_sp_cam_01.bin"
+ ],
+ "cp_eff_special_04_kiridashi.uvr": [
+  "bind/mrg_pv_effect_dummy.bin",
+  "bind/mrg_pv_sp_cam_04.bin"
+ ],
+ "cp_eff_special_05_kiridashi.uvr": [
+  "bind/mrg_pv_effect_dummy.bin",
+  "bind/mrg_pv_sp_cam_05.bin"
+ ],
+ "cp_eff_special_06_kiridashi.uvr": [
+  "bind/mrg_pv_effect_dummy.bin",
+  "bind/mrg_pv_sp_cam_06.bin"
+ ],
+ "cp_eff_special_16_kiridashi.uvr": [
+  "bind/mrg_pv_effect_dummy.bin",
+  "bind/mrg_pv_sp_cam_16.bin"
+ ],
+ "cp_effe_go_pm.uvr": [
+  "bind/mrg_pv_effect_dummy.bin",
+  "bind/play_m11_single.bin"
+ ],
+ "cp_hantei.uvr": [
+  "bind/play_m11_single.bin"
+ ],
+ "cp_item_01_play.uvr": [
+  "bind/play_m11_single.bin"
+ ],
+ "cp_item_02_play.uvr": [
+  "bind/play_m11_single.bin"
+ ],
+ "cp_item_03_play.uvr": [
+  "bind/play_m11_single.bin"
+ ],
+ "cp_item_04_play.uvr": [
+  "bind/play_m11_single.bin"
+ ],
+ "cp_item_05_play.uvr": [
+  "bind/play_m11_single.bin"
+ ],
+ "cp_item_06_play.uvr": [
+  "bind/play_m11_single.bin"
+ ],
+ "cp_item_07_play.uvr": [
+  "bind/play_m11_single.bin"
+ ],
+ "cp_item_08_play.uvr": [
+  "bind/play_m11_single.bin"
+ ],
+ "cp_item_09_play.uvr": [
+  "bind/play_m11_single.bin"
+ ],
+ "cp_onpu.uvr": [
+  "bind/mrg_pv_char_087.bin"
+ ],
+ "cp_pause.uvr": [
+  "bind/mrg_pv_special09.bin"
+ ],
+ "cp_result_item_voice_kiridashi.uvr": [
+  "bind/result.bin"
+ ],
+ "cp_result_item_window_kiridashi.uvr": [
+  "bind/static.bin"
+ ],
+ "cp_result_music_kiridashi.uvr": [
+  "bind/result.bin"
+ ],
+ "cp_result_song_kiridashi.uvr": [
+  "bind/result.bin"
+ ],
+ "cp_title_music_00.uvr": [
+  "bind/play_m00_2.bin"
+ ],
+ "cp_title_music_00_mongon.uvr": [
+  "bind/play_m00_2.bin"
+ ],
+ "cp_title_music_01.uvr": [
+  "bind/play_m01_2.bin"
+ ],
+ "cp_title_music_01_mongon.uvr": [
+  "bind/play_m01_2.bin"
+ ],
+ "cp_title_music_02.uvr": [
+  "bind/mrg_pv_special02.bin"
+ ],
+ "cp_title_music_02_mongon.uvr": [
+  "bind/mrg_pv_special02.bin"
+ ],
+ "cp_title_music_03.uvr": [
+  "bind/mrg_pv_special03.bin"
+ ],
+ "cp_title_music_03_mongon.uvr": [
+  "bind/mrg_pv_special03.bin"
+ ],
+ "cp_title_music_04.uvr": [
+  "bind/play_m04_2.bin"
+ ],
+ "cp_title_music_04_mongon.uvr": [
+  "bind/play_m04_2.bin"
+ ],
+ "cp_title_music_05.uvr": [
+  "bind/mrg_pv_special05.bin"
+ ],
+ "cp_title_music_05_mongon.uvr": [
+  "bind/mrg_pv_special05.bin"
+ ],
+ "cp_title_music_06.uvr": [
+  "bind/play_m06_2.bin"
+ ],
+ "cp_title_music_06_mongon.uvr": [
+  "bind/play_m06_2.bin"
+ ],
+ "cp_title_music_07.uvr": [
+  "bind/mrg_pv_special07.bin"
+ ],
+ "cp_title_music_07_mongon.uvr": [
+  "bind/mrg_pv_special07.bin"
+ ],
+ "cp_title_music_08.uvr": [
+  "bind/play_m08_2.bin"
+ ],
+ "cp_title_music_08_mongon.uvr": [
+  "bind/play_m08_2.bin"
+ ],
+ "cp_title_music_09.uvr": [
+  "bind/mrg_pv_special09.bin"
+ ],
+ "cp_title_music_09_mongon.uvr": [
+  "bind/mrg_pv_special09.bin"
+ ],
+ "cp_title_music_10.uvr": [
+  "bind/mrg_pv_special10.bin"
+ ],
+ "cp_title_music_10_mongon.uvr": [
+  "bind/mrg_pv_special10.bin"
+ ],
+ "cp_title_music_11.uvr": [
+  "bind/mrg_pv_special11.bin"
+ ],
+ "cp_title_music_11_mongon.uvr": [
+  "bind/mrg_pv_special11.bin"
+ ],
+ "cp_title_music_12.uvr": [
+  "bind/mrg_pv_special12.bin"
+ ],
+ "cp_title_music_12_mongon.uvr": [
+  "bind/mrg_pv_special12.bin"
+ ],
+ "cp_title_music_13.uvr": [
+  "bind/mrg_pv_special13.bin"
+ ],
+ "cp_title_music_13_mongon.uvr": [
+  "bind/mrg_pv_special13.bin"
+ ],
+ "cp_title_music_14.uvr": [
+  "bind/mrg_pv_special14.bin"
+ ],
+ "cp_title_music_14_mongon.uvr": [
+  "bind/mrg_pv_special14.bin"
+ ],
+ "cp_title_music_15.uvr": [
+  "bind/mrg_pv_special15.bin"
+ ],
+ "cp_title_music_15_mongon.uvr": [
+  "bind/mrg_pv_special15.bin"
+ ],
+ "cp_title_music_16.uvr": [
+  "bind/mrg_pv_special16.bin"
+ ],
+ "cp_title_music_16_mongon.uvr": [
+  "bind/mrg_pv_special16.bin"
+ ],
+ "cp_title_music_17.uvr": [
+  "bind/mrg_pv_special17.bin"
+ ],
+ "cp_title_music_17_mongon.uvr": [
+  "bind/mrg_pv_special17.bin"
+ ],
+ "cp_title_music_18.uvr": [
+  "bind/mrg_pv_special18.bin"
+ ],
+ "cp_title_music_18_mongon.uvr": [
+  "bind/mrg_pv_special18.bin"
+ ],
+ "cp_voice_hantei.uvr": [
+  "bind/play_m11_single.bin"
+ ],
+ "heartA.uvr": [
+  "bind/play_m11_single.bin"
+ ],
+ "item_eat_00_chocolat.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_eat_01_ice.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_eat_02_taiyaki.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_eat_03_cake.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_eat_04_cookie.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_eat_05_tarte.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_eat_06_dagasi.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_eat_07_ichigomilk.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_interior_00_rajikase_s1.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_interior_01_boat_s2.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_interior_01_cotatu_s1.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_interior_02_amp_s1.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_interior_03_yukidaruma_s1.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_interior_04_parasol_s2.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_interior_05_hondana_s1.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_interior_06_posyui_s1.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_interior_07_posmio_s1.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_interior_08_postiru_s1.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_interior_09_postumugi_s1.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_interior_10_posazusa_s1.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_interior_11_posband_s1.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_interior_12_poshorror_s1.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_interior_13_bronze_s1.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_interior_14_usagi_s1.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_interior_15_kame_s1.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_interior_16_sunasiro_s1.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_interior_17_kanban_s1.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_interior_18_torisuit_s1.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_interior_19_umasuit_s1.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_interior_20_inusuit_s1.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_interior_21_nekosuit_s1.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_interior_22_butasuit_s1.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_interior_23_syokubutu_s1.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_interior_24_karakasa_s1.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_interior_25_syokidana_s2.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_interior_26_nuigurumi_s1.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_interior_27_xtree_s1.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_interior_28_possinkan_s1.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_interior_30_bbqset_s2.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_interior_31_caseyui_s1.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_interior_32_casemio_s1.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_interior_33_casetumugi_s1.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_interior_34_caseazusa_s1.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_interior_35_posmiofc_s1.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_interior_36_sofa_s2.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_komono_00_teaset.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_komono_06_cupazusa.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_komono_07_kai.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_komono_08_trunk.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_komono_09_boardgame.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_komono_10_tuner.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_komono_11_catear.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_komono_12_kasicard.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_komono_13_photo.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_komono_14_syorui.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_komono_15_memo.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_komono_15_syoutaijyou.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_komono_16_fujitubo.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_komono_17_mic.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_komono_18_syousetu.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_komono_19_castanets.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_komono_20_horror.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_komono_20_rousoku.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_komono_21_kaninsyo.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_komono_22_kyoukasyo.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_komono_23_saifu.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_komono_24_chalk.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_komono_25_seifuku.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_komono_26_mizugi.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_komono_27_sifuku.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_komono_28_kippu.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_komono_29_bessouphoto.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_komono_30_seat.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_komono_31_kagi.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_komono_32_hataki.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_komono_33_ensouokite.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_komono_33_okite.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_komono_38_guitarsawako.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_komono_39_fukubiki.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_komono_40_plate.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_komono_41_cellphone.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_komono_42_album.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_komono_43_legend.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_rakugaki_azusa.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_rakugaki_mio.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_rakugaki_nodoka.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_rakugaki_ritu.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_rakugaki_sawako.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_rakugaki_tumugi.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_rakugaki_ui.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_rakugaki_yui.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_spe_chair.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_spe_kotatu.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_spe_sara.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_spe_table.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "item_test.uvr": [
+  "bind/teatime_obj.bin"
+ ],
+ "jozan.uvr": [
+  "bind/mrg_pv_stage03.bin"
+ ],
+ "kasan_tes.uvr": [
+  "bind/mrg_pv_stage01.bin",
+  "bind/mrg_pv_stage03.bin",
+  "bind/mrg_pv_stage04.bin",
+  "bind/mrg_pv_stage05.bin"
+ ],
+ "kon_anim_test.uvr": [
+  "bind/adv.bin"
+ ],
+ "lens01.uvr": [
+  "bind/mrg_pv_stage16.bin"
+ ],
+ "linetes.uvr": [
+  "bind/play_m11_single.bin"
+ ],
+ "mio_bass.uvr": [
+  "bind/teatime_chr.bin"
+ ],
+ "mio_bass01.uvr": [
+  "bind/chr_MI_std.bin"
+ ],
+ "mio_bass02.uvr": [
+  "bind/chr_MI_std.bin"
+ ],
+ "mio_body01.uvr": [
+  "bind/chr_MI_body01.bin"
+ ],
+ "mio_body01_sd.uvr": [
+  "bind/tt_chr_mio_body01_hair01.bin"
+ ],
+ "mio_body02.uvr": [
+  "bind/chr_MI_body02.bin"
+ ],
+ "mio_body02_sd.uvr": [
+  "bind/tt_chr_mio_body02_hair01.bin"
+ ],
+ "mio_body03.uvr": [
+  "bind/chr_MI_body03.bin"
+ ],
+ "mio_body03_sd.uvr": [
+  "bind/tt_chr_mio_body03_hair01.bin"
+ ],
+ "mio_body04.uvr": [
+  "bind/chr_MI_body04.bin"
+ ],
+ "mio_body05.uvr": [
+  "bind/chr_MI_body05.bin"
+ ],
+ "mio_body06.uvr": [
+  "bind/chr_MI_body06.bin"
+ ],
+ "mio_body07.uvr": [
+  "bind/chr_MI_body07.bin"
+ ],
+ "mio_body08.uvr": [
+  "bind/chr_MI_body08.bin"
+ ],
+ "mio_body09.uvr": [
+  "bind/chr_MI_body09.bin"
+ ],
+ "mio_body10.uvr": [
+  "bind/chr_MI_body10.bin"
+ ],
+ "mio_body11.uvr": [
+  "bind/chr_MI_body11.bin"
+ ],
+ "mio_body12.uvr": [
+  "bind/chr_MI_body12.bin"
+ ],
+ "mio_body13.uvr": [
+  "bind/chr_MI_body13.bin"
+ ],
+ "mio_body14.uvr": [
+  "bind/chr_MI_body14.bin"
+ ],
+ "mio_body15.uvr": [
+  "bind/chr_MI_body15.bin"
+ ],
+ "mio_body16.uvr": [
+  "bind/chr_MI_body16.bin"
+ ],
+ "mio_body17.uvr": [
+  "bind/chr_MI_body17.bin"
+ ],
+ "mio_body18.uvr": [
+  "bind/chr_MI_body18.bin"
+ ],
+ "mio_body19.uvr": [
+  "bind/chr_MI_body19.bin"
+ ],
+ "mio_body20.uvr": [
+  "bind/chr_MI_body20.bin"
+ ],
+ "mio_body21.uvr": [
+  "bind/chr_MI_body21.bin"
+ ],
+ "mio_face01.uvr": [
+  "bind/chr_MI_std.bin"
+ ],
+ "mio_face02.uvr": [
+  "bind/chr_MI_std.bin"
+ ],
+ "mio_face_sd.uvr": [
+  "bind/tt_chr_mio_body01_hair01.bin"
+ ],
+ "mio_hair01_a.uvr": [
+  "bind/chr_MI_hair01.bin"
+ ],
+ "mio_hair01_b.uvr": [
+  "bind/chr_MI_hair01.bin"
+ ],
+ "mio_hair02_a.uvr": [
+  "bind/chr_MI_hair02.bin"
+ ],
+ "mio_hair02_b.uvr": [
+  "bind/chr_MI_hair02.bin"
+ ],
+ "mio_hair03_a.uvr": [
+  "bind/chr_MI_hair03.bin"
+ ],
+ "mio_hair03_b.uvr": [
+  "bind/chr_MI_hair03.bin"
+ ],
+ "mio_hair04.uvr": [
+  "bind/chr_MI_hair04.bin"
+ ],
+ "mio_hair05_a.uvr": [
+  "bind/chr_MI_std.bin"
+ ],
+ "mio_hair_sd.uvr": [
+  "bind/tt_chr_mio_body01_hair01.bin"
+ ],
+ "mio_hi.uvr": [
+  "bind/chr_MI_std.bin"
+ ],
+ "mio_skin01.uvr": [
+  "bind/chr_MI_body22.bin"
+ ],
+ "mugi_acs11.uvr": [
+  "bind/chr_MU_body11.bin"
+ ],
+ "mugi_body01.uvr": [
+  "bind/chr_MU_body01.bin"
+ ],
+ "mugi_body01_sd.uvr": [
+  "bind/tt_chr_tsumugi_body01_hair01.bin"
+ ],
+ "mugi_body02.uvr": [
+  "bind/chr_MU_body02.bin"
+ ],
+ "mugi_body02_sd.uvr": [
+  "bind/tt_chr_tsumugi_body02_hair01.bin"
+ ],
+ "mugi_body03.uvr": [
+  "bind/chr_MU_body03.bin"
+ ],
+ "mugi_body03_sd.uvr": [
+  "bind/tt_chr_tsumugi_body03_hair01.bin"
+ ],
+ "mugi_body04.uvr": [
+  "bind/chr_MU_body04.bin"
+ ],
+ "mugi_body05.uvr": [
+  "bind/chr_MU_body05.bin"
+ ],
+ "mugi_body06.uvr": [
+  "bind/chr_MU_body06.bin"
+ ],
+ "mugi_body07.uvr": [
+  "bind/chr_MU_body07.bin"
+ ],
+ "mugi_body08.uvr": [
+  "bind/chr_MU_body08.bin"
+ ],
+ "mugi_body09.uvr": [
+  "bind/chr_MU_body09.bin"
+ ],
+ "mugi_body10.uvr": [
+  "bind/chr_MU_body10.bin"
+ ],
+ "mugi_body11.uvr": [
+  "bind/chr_MU_body11.bin"
+ ],
+ "mugi_body12.uvr": [
+  "bind/chr_MU_body12.bin"
+ ],
+ "mugi_body13.uvr": [
+  "bind/chr_MU_body13.bin"
+ ],
+ "mugi_body14.uvr": [
+  "bind/chr_MU_body14.bin"
+ ],
+ "mugi_body15.uvr": [
+  "bind/chr_MU_body15.bin"
+ ],
+ "mugi_body16.uvr": [
+  "bind/chr_MU_body16.bin"
+ ],
+ "mugi_body17.uvr": [
+  "bind/chr_MU_body17.bin"
+ ],
+ "mugi_body18.uvr": [
+  "bind/chr_MU_body18.bin"
+ ],
+ "mugi_body19.uvr": [
+  "bind/chr_MU_body19.bin"
+ ],
+ "mugi_body20.uvr": [
+  "bind/chr_MU_body20.bin"
+ ],
+ "mugi_body21.uvr": [
+  "bind/chr_MU_body21.bin"
+ ],
+ "mugi_face01.uvr": [
+  "bind/chr_MU_std.bin"
+ ],
+ "mugi_face02.uvr": [
+  "bind/chr_MU_std.bin"
+ ],
+ "mugi_face_sd.uvr": [
+  "bind/tt_chr_tsumugi_body03_hair01.bin"
+ ],
+ "mugi_hair01_a.uvr": [
+  "bind/chr_MU_hair01.bin"
+ ],
+ "mugi_hair01_b.uvr": [
+  "bind/chr_MU_hair01.bin"
+ ],
+ "mugi_hair01_c.uvr": [
+  "bind/chr_MU_hair01.bin"
+ ],
+ "mugi_hair01_sd.uvr": [
+  "bind/tt_chr_tsumugi_body03_hair01.bin"
+ ],
+ "mugi_hair02_a.uvr": [
+  "bind/chr_MU_hair02.bin"
+ ],
+ "mugi_hair02_b.uvr": [
+  "bind/chr_MU_hair02.bin"
+ ],
+ "mugi_hair02_c.uvr": [
+  "bind/chr_MU_hair02.bin"
+ ],
+ "mugi_hair03_a.uvr": [
+  "bind/chr_MU_hair03.bin"
+ ],
+ "mugi_hair03_b.uvr": [
+  "bind/chr_MU_hair03.bin"
+ ],
+ "mugi_hair03_c.uvr": [
+  "bind/chr_MU_hair03.bin"
+ ],
+ "mugi_hair04.uvr": [
+  "bind/chr_MU_hair04.bin"
+ ],
+ "mugi_hair05.uvr": [
+  "bind/chr_MU_std.bin"
+ ],
+ "mugi_hair07.uvr": [
+  "bind/chr_MU_body07.bin"
+ ],
+ "mugi_hi.uvr": [
+  "bind/chr_MU_std.bin"
+ ],
+ "mugi_keyboard.uvr": [
+  "bind/chr_MU_std.bin",
+  "bind/teatime_chr.bin"
+ ],
+ "mugi_skin01.uvr": [
+  "bind/chr_MU_body22.bin"
+ ],
+ "nodoka_body01_sd.uvr": [
+  "bind/tt_chr_nodoka_body01_hair01.bin"
+ ],
+ "nodoka_face_sd.uvr": [
+  "bind/tt_chr_nodoka_body02_hair01.bin"
+ ],
+ "nodoka_hair_sd.uvr": [
+  "bind/tt_chr_nodoka_body02_hair01.bin"
+ ],
+ "ritu_body01.uvr": [
+  "bind/chr_RI_body01.bin"
+ ],
+ "ritu_body01_sd.uvr": [
+  "bind/tt_chr_ritsu_body01_hair01.bin"
+ ],
+ "ritu_body02.uvr": [
+  "bind/chr_RI_body02.bin"
+ ],
+ "ritu_body02_sd.uvr": [
+  "bind/tt_chr_ritsu_body02_hair01.bin"
+ ],
+ "ritu_body03.uvr": [
+  "bind/chr_RI_body03.bin"
+ ],
+ "ritu_body03_sd.uvr": [
+  "bind/tt_chr_ritsu_body03_hair01.bin"
+ ],
+ "ritu_body04.uvr": [
+  "bind/chr_RI_body04.bin"
+ ],
+ "ritu_body05.uvr": [
+  "bind/chr_RI_body05.bin"
+ ],
+ "ritu_body06.uvr": [
+  "bind/chr_RI_body06.bin"
+ ],
+ "ritu_body07.uvr": [
+  "bind/chr_RI_body07.bin"
+ ],
+ "ritu_body08.uvr": [
+  "bind/chr_RI_body08.bin"
+ ],
+ "ritu_body09.uvr": [
+  "bind/chr_RI_body09.bin"
+ ],
+ "ritu_body10.uvr": [
+  "bind/chr_RI_body10.bin"
+ ],
+ "ritu_body11.uvr": [
+  "bind/chr_RI_body11.bin"
+ ],
+ "ritu_body12.uvr": [
+  "bind/chr_RI_body12.bin"
+ ],
+ "ritu_body13.uvr": [
+  "bind/chr_RI_body13.bin"
+ ],
+ "ritu_body14.uvr": [
+  "bind/chr_RI_body14.bin"
+ ],
+ "ritu_body15.uvr": [
+  "bind/chr_RI_body15.bin"
+ ],
+ "ritu_body16.uvr": [
+  "bind/chr_RI_body16.bin"
+ ],
+ "ritu_body17.uvr": [
+  "bind/chr_RI_body17.bin"
+ ],
+ "ritu_body18.uvr": [
+  "bind/chr_RI_body18.bin"
+ ],
+ "ritu_body19.uvr": [
+  "bind/chr_RI_body19.bin"
+ ],
+ "ritu_body20.uvr": [
+  "bind/chr_RI_body20.bin"
+ ],
+ "ritu_body21.uvr": [
+  "bind/chr_RI_body21.bin"
+ ],
+ "ritu_face01.uvr": [
+  "bind/chr_RI_std.bin"
+ ],
+ "ritu_face02.uvr": [
+  "bind/chr_RI_std.bin"
+ ],
+ "ritu_face_sd.uvr": [
+  "bind/tt_chr_ritsu_body02_hair01.bin"
+ ],
+ "ritu_hair01_a.uvr": [
+  "bind/chr_RI_hair01.bin",
+  "bind/chr_RI_hair02.bin"
+ ],
+ "ritu_hair01_b.uvr": [
+  "bind/chr_RI_hair01.bin"
+ ],
+ "ritu_hair02_a.uvr": [
+  "bind/chr_RI_hair02.bin"
+ ],
+ "ritu_hair03_a.uvr": [
+  "bind/chr_RI_hair03.bin"
+ ],
+ "ritu_hair03_b.uvr": [
+  "bind/chr_RI_hair03.bin"
+ ],
+ "ritu_hair04.uvr": [
+  "bind/chr_RI_hair04.bin"
+ ],
+ "ritu_hair05_a.uvr": [
+  "bind/chr_RI_std.bin"
+ ],
+ "ritu_hair_sd.uvr": [
+  "bind/teatime_chr.bin",
+  "bind/tt_chr_ritsu_body02_hair01.bin"
+ ],
+ "ritu_hi.uvr": [
+  "bind/chr_RI_std.bin"
+ ],
+ "ritu_skin01.uvr": [
+  "bind/chr_RI_body22.bin"
+ ],
+ "sawako_body01_sd.uvr": [
+  "bind/tt_chr_sawako_body01_hair01.bin"
+ ],
+ "sawako_face_sd.uvr": [
+  "bind/tt_chr_sawako_body02_hair01.bin"
+ ],
+ "sawako_hair_sd.uvr": [
+  "bind/tt_chr_sawako_body02_hair01.bin"
+ ],
+ "sd_bg01.uvr": [
+  "bind/teatime_bg_sd00_d.bin"
+ ],
+ "sd_bg02.uvr": [
+  "bind/teatime_bg_sd00_d.bin"
+ ],
+ "sd_bg03.uvr": [
+  "bind/teatime_bg_sd00_s.bin"
+ ],
+ "sd_bg04.uvr": [
+  "bind/teatime_bg_sd00_s.bin"
+ ],
+ "sd_bg05.uvr": [
+  "bind/teatime_bg_sd00_n.bin"
+ ],
+ "sd_bg06.uvr": [
+  "bind/teatime_bg_sd00_n.bin"
+ ],
+ "sd_bg09.uvr": [
+  "bind/teatime_bg_sd00_d.bin"
+ ],
+ "sd_bg10.uvr": [
+  "bind/teatime_bg_sd00_s.bin"
+ ],
+ "sd_bg11.uvr": [
+  "bind/teatime_bg_sd00_n.bin"
+ ],
+ "sel_album.uvr": [
+  "bind/gallery.bin"
+ ],
+ "sel_album_bg.uvr": [
+  "bind/gallery.bin"
+ ],
+ "sel_album_eve_cap_00.uvr": [
+  "bind/gallery.bin"
+ ],
+ "sel_album_eve_cap_01.uvr": [
+  "bind/gallery.bin"
+ ],
+ "sel_album_eve_cap_02.uvr": [
+  "bind/gallery.bin"
+ ],
+ "sel_album_eve_cap_03.uvr": [
+  "bind/gallery.bin"
+ ],
+ "sel_album_eve_cap_04.uvr": [
+  "bind/gallery.bin"
+ ],
+ "sel_album_eve_cap_05.uvr": [
+  "bind/gallery.bin"
+ ],
+ "sel_album_eve_cap_06.uvr": [
+  "bind/gallery.bin"
+ ],
+ "sel_album_eve_cap_07.uvr": [
+  "bind/gallery.bin"
+ ],
+ "sel_album_eve_cap_08.uvr": [
+  "bind/gallery.bin"
+ ],
+ "sel_album_eve_cap_09.uvr": [
+  "bind/gallery.bin"
+ ],
+ "sel_album_eve_cap_10.uvr": [
+  "bind/gallery.bin"
+ ],
+ "sel_album_eve_cap_11.uvr": [
+  "bind/gallery.bin"
+ ],
+ "sel_album_eve_cap_12.uvr": [
+  "bind/gallery.bin"
+ ],
+ "sel_album_eve_cap_13.uvr": [
+  "bind/gallery.bin"
+ ],
+ "sel_album_eve_cap_14.uvr": [
+  "bind/gallery.bin"
+ ],
+ "sel_album_eve_cap_15.uvr": [
+  "bind/gallery.bin"
+ ],
+ "sel_album_eve_cap_16.uvr": [
+  "bind/gallery.bin"
+ ],
+ "sel_album_eve_cap_17.uvr": [
+  "bind/gallery.bin"
+ ],
+ "sel_album_eve_cap_18.uvr": [
+  "bind/gallery.bin"
+ ],
+ "sel_album_eve_cap_19.uvr": [
+  "bind/gallery.bin"
+ ],
+ "sel_album_eve_cap_20.uvr": [
+  "bind/gallery.bin"
+ ],
+ "sel_album_eve_cap_21.uvr": [
+  "bind/gallery.bin"
+ ],
+ "sel_album_eve_cap_22.uvr": [
+  "bind/gallery.bin"
+ ],
+ "sel_album_eve_cap_23.uvr": [
+  "bind/gallery.bin"
+ ],
+ "sel_album_eve_cap_24.uvr": [
+  "bind/gallery.bin"
+ ],
+ "sel_album_eve_cap_25.uvr": [
+  "bind/gallery.bin"
+ ],
+ "sel_album_eve_cap_26.uvr": [
+  "bind/gallery.bin"
+ ],
+ "sel_album_eve_cap_27.uvr": [
+  "bind/gallery.bin"
+ ],
+ "sel_album_eve_cap_28.uvr": [
+  "bind/gallery.bin"
+ ],
+ "sel_album_eve_cap_29.uvr": [
+  "bind/gallery.bin"
+ ],
+ "sel_album_eve_cap_30.uvr": [
+  "bind/gallery.bin"
+ ],
+ "sel_album_eve_cap_31.uvr": [
+  "bind/gallery.bin"
+ ],
+ "sel_album_eve_cap_32.uvr": [
+  "bind/gallery.bin"
+ ],
+ "sel_album_eve_cap_33.uvr": [
+  "bind/gallery.bin"
+ ],
+ "sel_album_eve_cap_34.uvr": [
+  "bind/gallery.bin"
+ ],
+ "sel_album_eve_cap_35.uvr": [
+  "bind/gallery.bin"
+ ],
+ "sel_album_eve_cap_36.uvr": [
+  "bind/gallery.bin"
+ ],
+ "sel_album_eve_cap_37.uvr": [
+  "bind/gallery.bin"
+ ],
+ "sel_album_eve_cap_38.uvr": [
+  "bind/gallery.bin"
+ ],
+ "sel_album_eve_cap_39.uvr": [
+  "bind/gallery.bin"
+ ],
+ "sel_album_eve_cap_40.uvr": [
+  "bind/gallery.bin"
+ ],
+ "sel_album_eve_cap_41.uvr": [
+  "bind/gallery.bin"
+ ],
+ "sel_album_eve_cap_42.uvr": [
+  "bind/gallery.bin"
+ ],
+ "sel_album_eve_cap_43.uvr": [
+  "bind/gallery.bin"
+ ],
+ "sel_album_eve_cap_44.uvr": [
+  "bind/gallery.bin"
+ ],
+ "sel_album_eve_cap_45.uvr": [
+  "bind/gallery.bin"
+ ],
+ "sel_album_eve_cap_46.uvr": [
+  "bind/gallery.bin"
+ ],
+ "sel_album_eve_cap_47.uvr": [
+  "bind/gallery.bin"
+ ],
+ "sel_album_eve_cap_48.uvr": [
+  "bind/gallery.bin"
+ ],
+ "sel_album_eve_cap_49.uvr": [
+  "bind/gallery.bin"
+ ],
+ "sel_album_eve_cap_50.uvr": [
+  "bind/gallery.bin"
+ ],
+ "sel_album_eve_hatena.uvr": [
+  "bind/gallery.bin"
+ ],
+ "sel_album_sou_bgm.uvr": [
+  "bind/gallery.bin"
+ ],
+ "sel_chara_gray_1_kiridashi.uvr": [
+  "bind/menu.bin"
+ ],
+ "sel_chara_gray_2_kiridashi.uvr": [
+  "bind/menu.bin"
+ ],
+ "sel_chara_gray_3_kiridashi.uvr": [
+  "bind/menu.bin"
+ ],
+ "sel_chara_mio_ritu_kiridashi.uvr": [
+  "bind/menu.bin"
+ ],
+ "sel_chara_mugi_etc_kiridashi.uvr": [
+  "bind/menu.bin"
+ ],
+ "sel_chara_song_kiridashi.uvr": [
+  "bind/menu.bin"
+ ],
+ "sel_chara_yui_azusa_kiridashi.uvr": [
+  "bind/menu.bin"
+ ],
+ "sel_common_dot_kiridashi.uvr": [
+  "bind/static.bin"
+ ],
+ "sel_common_fade_kiridashi.uvr": [
+  "bind/option.bin"
+ ],
+ "sel_common_kiridashi.uvr": [
+  "bind/static.bin"
+ ],
+ "sel_common_load_kiridashi.uvr": [
+  "bind/static.bin"
+ ],
+ "sel_common_load_save_kiridashi.uvr": [
+  "bind/static.bin"
+ ],
+ "sel_common_load_tape_kiridashi.uvr": [
+  "bind/static.bin"
+ ],
+ "sel_common_load_tape_kiridashi_2.uvr": [
+  "bind/static.bin"
+ ],
+ "sel_common_load_tape_kiridashi_3.uvr": [
+  "bind/static.bin"
+ ],
+ "sel_common_system_window.uvr": [
+  "bind/teatime_item.bin"
+ ],
+ "sel_common_tushin_kiridashi.uvr": [
+  "bind/static.bin"
+ ],
+ "sel_isyou_edit_item_kiridashi.uvr": [
+  "bind/sawako.bin"
+ ],
+ "sel_isyou_edit_kiridashi.uvr": [
+  "bind/sawako.bin"
+ ],
+ "sel_isyou_edit_sawako_1_kiridashi.uvr": [
+  "bind/sawako.bin"
+ ],
+ "sel_isyou_edit_sawako_2_kiridashi.uvr": [
+  "bind/sawako.bin"
+ ],
+ "sel_item_azusa_kiridashi.uvr": [
+  "bind/menu.bin"
+ ],
+ "sel_item_etc_kiridashi.uvr": [
+  "bind/menu.bin"
+ ],
+ "sel_item_icon_kiridashi.uvr": [
+  "bind/menu.bin"
+ ],
+ "sel_item_mio_kiridashi.uvr": [
+  "bind/menu.bin"
+ ],
+ "sel_item_mongon_kiridashi.uvr": [
+  "bind/menu.bin"
+ ],
+ "sel_item_ritsu_kiridashi.uvr": [
+  "bind/menu.bin"
+ ],
+ "sel_item_song_01_kiridashi.uvr": [
+  "bind/menu.bin"
+ ],
+ "sel_item_song_02_kiridashi.uvr": [
+  "bind/menu.bin"
+ ],
+ "sel_item_song_03_kiridashi.uvr": [
+  "bind/menu.bin"
+ ],
+ "sel_item_song_04_kiridashi.uvr": [
+  "bind/menu.bin"
+ ],
+ "sel_item_song_05_kiridashi.uvr": [
+  "bind/menu.bin"
+ ],
+ "sel_item_song_06_kiridashi.uvr": [
+  "bind/menu.bin"
+ ],
+ "sel_item_song_07_kiridashi.uvr": [
+  "bind/menu.bin"
+ ],
+ "sel_item_song_08_kiridashi.uvr": [
+  "bind/menu.bin"
+ ],
+ "sel_item_song_09_kiridashi.uvr": [
+  "bind/menu.bin"
+ ],
+ "sel_item_song_10_kiridashi.uvr": [
+  "bind/menu.bin"
+ ],
+ "sel_item_song_11_kiridashi.uvr": [
+  "bind/menu.bin"
+ ],
+ "sel_item_song_12_kiridashi.uvr": [
+  "bind/menu.bin"
+ ],
+ "sel_item_song_13_kiridashi.uvr": [
+  "bind/menu.bin"
+ ],
+ "sel_item_song_14_kiridashi.uvr": [
+  "bind/menu.bin"
+ ],
+ "sel_item_song_15_kiridashi.uvr": [
+  "bind/menu.bin"
+ ],
+ "sel_item_song_16_kiridashi.uvr": [
+  "bind/menu.bin"
+ ],
+ "sel_item_song_17_kiridashi.uvr": [
+  "bind/menu.bin"
+ ],
+ "sel_item_song_18_kiridashi.uvr": [
+  "bind/menu.bin"
+ ],
+ "sel_item_song_19_kiridashi.uvr": [
+  "bind/menu.bin"
+ ],
+ "sel_item_tsumugi_kiridashi.uvr": [
+  "bind/menu.bin"
+ ],
+ "sel_item_yui_kiridashi.uvr": [
+  "bind/menu.bin"
+ ],
+ "sel_music_bar_title.uvr": [
+  "bind/gallery.bin"
+ ],
+ "sel_music_kiridashi.uvr": [
+  "bind/menu.bin"
+ ],
+ "sel_music_stage.uvr": [
+  "bind/menu.bin"
+ ],
+ "sel_music_stage_icon.uvr": [
+  "bind/menu.bin"
+ ],
+ "sel_opt_tsu_shougou_001.uvr": [
+  "bind/option.bin"
+ ],
+ "sel_opt_tsu_shougou_hatena.uvr": [
+  "bind/option.bin"
+ ],
+ "sel_option.uvr": [
+  "bind/option.bin"
+ ],
+ "sel_save.uvr": [
+  "bind/save_load.bin"
+ ],
+ "sel_save_icon.uvr": [
+  "bind/save_load.bin"
+ ],
+ "sel_staffroll_all.uvr": [
+  "bind/teatime_ending.bin"
+ ],
+ "sel_staffroll_azu.uvr": [
+  "bind/teatime_ending.bin"
+ ],
+ "sel_staffroll_mio.uvr": [
+  "bind/teatime_ending.bin"
+ ],
+ "sel_staffroll_mugi.uvr": [
+  "bind/teatime_ending.bin"
+ ],
+ "sel_staffroll_name_01.uvr": [
+  "bind/teatime_ending.bin"
+ ],
+ "sel_staffroll_name_02.uvr": [
+  "bind/teatime_ending.bin"
+ ],
+ "sel_staffroll_name_03.uvr": [
+  "bind/teatime_ending.bin"
+ ],
+ "sel_staffroll_name_04.uvr": [
+  "bind/teatime_ending.bin"
+ ],
+ "sel_staffroll_name_05.uvr": [
+  "bind/teatime_ending.bin"
+ ],
+ "sel_staffroll_name_06.uvr": [
+  "bind/teatime_ending.bin"
+ ],
+ "sel_staffroll_name_07.uvr": [
+  "bind/teatime_ending.bin"
+ ],
+ "sel_staffroll_name_08.uvr": [
+  "bind/teatime_ending.bin"
+ ],
+ "sel_staffroll_name_09.uvr": [
+  "bind/teatime_ending.bin"
+ ],
+ "sel_staffroll_name_10.uvr": [
+  "bind/teatime_ending.bin"
+ ],
+ "sel_staffroll_name_11.uvr": [
+  "bind/teatime_ending.bin"
+ ],
+ "sel_staffroll_name_12.uvr": [
+  "bind/teatime_ending.bin"
+ ],
+ "sel_staffroll_name_13.uvr": [
+  "bind/teatime_ending.bin"
+ ],
+ "sel_staffroll_name_14.uvr": [
+  "bind/teatime_ending.bin"
+ ],
+ "sel_staffroll_name_15.uvr": [
+  "bind/teatime_ending.bin"
+ ],
+ "sel_staffroll_name_16.uvr": [
+  "bind/teatime_ending.bin"
+ ],
+ "sel_staffroll_name_17.uvr": [
+  "bind/teatime_ending.bin"
+ ],
+ "sel_staffroll_name_18.uvr": [
+  "bind/teatime_ending.bin"
+ ],
+ "sel_staffroll_name_19.uvr": [
+  "bind/teatime_ending.bin"
+ ],
+ "sel_staffroll_name_20.uvr": [
+  "bind/teatime_ending.bin"
+ ],
+ "sel_staffroll_name_21.uvr": [
+  "bind/teatime_ending.bin"
+ ],
+ "sel_staffroll_name_22.uvr": [
+  "bind/teatime_ending.bin"
+ ],
+ "sel_staffroll_name_23.uvr": [
+  "bind/teatime_ending.bin"
+ ],
+ "sel_staffroll_name_24.uvr": [
+  "bind/teatime_ending.bin"
+ ],
+ "sel_staffroll_name_25.uvr": [
+  "bind/teatime_ending.bin"
+ ],
+ "sel_staffroll_name_26.uvr": [
+  "bind/teatime_ending.bin"
+ ],
+ "sel_staffroll_name_27.uvr": [
+  "bind/teatime_ending.bin"
+ ],
+ "sel_staffroll_name_28.uvr": [
+  "bind/teatime_ending.bin"
+ ],
+ "sel_staffroll_name_29.uvr": [
+  "bind/teatime_ending.bin"
+ ],
+ "sel_staffroll_name_30.uvr": [
+  "bind/teatime_ending.bin"
+ ],
+ "sel_staffroll_name_31.uvr": [
+  "bind/teatime_ending.bin"
+ ],
+ "sel_staffroll_name_32.uvr": [
+  "bind/teatime_ending.bin"
+ ],
+ "sel_staffroll_name_33.uvr": [
+  "bind/teatime_ending.bin"
+ ],
+ "sel_staffroll_name_34.uvr": [
+  "bind/teatime_ending.bin"
+ ],
+ "sel_staffroll_ritsu.uvr": [
+  "bind/teatime_ending.bin"
+ ],
+ "sel_staffroll_yui.uvr": [
+  "bind/teatime_ending.bin"
+ ],
+ "sel_tea_album_tutorial_1_kiridashi.uvr": [
+  "bind/teatime_album.bin"
+ ],
+ "sel_tea_album_tutorial_2_kiridashi.uvr": [
+  "bind/teatime_album.bin"
+ ],
+ "sel_tea_album_tutorial_3_kiridashi.uvr": [
+  "bind/teatime_album.bin"
+ ],
+ "sel_tea_album_tutorial_4_kiridashi.uvr": [
+  "bind/teatime_album.bin"
+ ],
+ "sel_tea_emotion_icon_01_kiridashi.uvr": [
+  "bind/teatime_std.bin"
+ ],
+ "sel_tea_emotion_icon_02_kiridashi.uvr": [
+  "bind/teatime_std.bin"
+ ],
+ "sel_tea_emotion_icon_03_kiridashi.uvr": [
+  "bind/teatime_std.bin"
+ ],
+ "sel_tea_emotion_icon_04_kiridashi.uvr": [
+  "bind/teatime_std.bin"
+ ],
+ "sel_tea_emotion_icon_05_kiridashi.uvr": [
+  "bind/teatime_std.bin"
+ ],
+ "sel_tea_emotion_icon_06_kiridashi.uvr": [
+  "bind/teatime_std.bin"
+ ],
+ "sel_tea_emotion_icon_07_kiridashi.uvr": [
+  "bind/teatime_std.bin"
+ ],
+ "sel_tea_emotion_icon_08_kiridashi.uvr": [
+  "bind/teatime_std.bin"
+ ],
+ "sel_tea_emotion_icon_09_kiridashi.uvr": [
+  "bind/teatime_std.bin"
+ ],
+ "sel_tea_emotion_icon_10_kiridashi.uvr": [
+  "bind/teatime_std.bin"
+ ],
+ "sel_tea_emotion_icon_11_kiridashi.uvr": [
+  "bind/teatime_std.bin"
+ ],
+ "sel_tea_emotion_icon_12_kiridashi.uvr": [
+  "bind/teatime_std.bin"
+ ],
+ "sel_tea_emotion_icon_13_kiridashi.uvr": [
+  "bind/teatime_std.bin"
+ ],
+ "sel_tea_ensou_tutorial_1_kiridashi.uvr": [
+  "bind/teatime_ensou.bin"
+ ],
+ "sel_tea_ensou_tutorial_2_kiridashi.uvr": [
+  "bind/teatime_ensou.bin"
+ ],
+ "sel_tea_ensou_tutorial_3_kiridashi.uvr": [
+  "bind/teatime_ensou.bin"
+ ],
+ "sel_tea_ensou_tutorial_4_kiridashi.uvr": [
+  "bind/teatime_ensou.bin"
+ ],
+ "sel_tea_ensou_tutorial_5_kiridashi.uvr": [
+  "bind/teatime_ensou.bin"
+ ],
+ "sel_tea_ensou_tutorial_6_kiridashi.uvr": [
+  "bind/teatime_ensou.bin"
+ ],
+ "sel_tea_item_chara_icon_kiridashi.uvr": [
+  "bind/teatime_spr.bin"
+ ],
+ "sel_tea_item_icon_01_kiridashi.uvr": [
+  "bind/teatime_std.bin"
+ ],
+ "sel_tea_item_icon_1_kiridashi.uvr": [
+  "bind/teatime_spr.bin"
+ ],
+ "sel_tea_item_icon_2_kiridashi.uvr": [
+  "bind/teatime_spr.bin"
+ ],
+ "sel_tea_item_icon_acc_1_kiridashi.uvr": [
+  "bind/teatime_spr.bin"
+ ],
+ "sel_tea_item_icon_acc_2_kiridashi.uvr": [
+  "bind/teatime_spr.bin"
+ ],
+ "sel_tea_item_icon_azusa_kiridashi.uvr": [
+  "bind/teatime_std.bin"
+ ],
+ "sel_tea_item_icon_food_kiridashi.uvr": [
+  "bind/teatime_spr.bin"
+ ],
+ "sel_tea_item_icon_interior_kiridashi.uvr": [
+  "bind/teatime_spr.bin"
+ ],
+ "sel_tea_item_icon_mio_kiridashi.uvr": [
+  "bind/teatime_std.bin"
+ ],
+ "sel_tea_item_icon_nodoka_kiridash.uvr": [
+  "bind/teatime_std.bin"
+ ],
+ "sel_tea_item_icon_ritsu_kiridashi.uvr": [
+  "bind/teatime_std.bin"
+ ],
+ "sel_tea_item_icon_sawako_kiridashi.uvr": [
+  "bind/teatime_std.bin"
+ ],
+ "sel_tea_item_icon_tsumugi_kiridashi.uvr": [
+  "bind/teatime_std.bin"
+ ],
+ "sel_tea_item_icon_ui_kiridashi.uvr": [
+  "bind/teatime_std.bin"
+ ],
+ "sel_tea_item_icon_yui_kiridashi.uvr": [
+  "bind/teatime_std.bin"
+ ],
+ "sel_tea_item_kiridashi.uvr": [
+  "bind/teatime_spr.bin"
+ ],
+ "sel_tea_item_koumoku_kiridashi.uvr": [
+  "bind/teatime_spr.bin"
+ ],
+ "sel_tea_item_tutorial_1_kiridashi.uvr": [
+  "bind/teatime_item.bin"
+ ],
+ "sel_tea_item_tutorial_2_kiridashi.uvr": [
+  "bind/teatime_item.bin"
+ ],
+ "sel_tea_item_tutorial_3_kiridashi.uvr": [
+  "bind/teatime_item.bin"
+ ],
+ "sel_tea_item_yazirushi_kiridashi.uvr": [
+  "bind/teatime_std.bin"
+ ],
+ "sel_tea_kiridashi.uvr": [
+  "bind/teatime_spr.bin"
+ ],
+ "sel_tea_kisekae_tutorial_1_kiridashi.uvr": [
+  "bind/teatime_kisekae.bin"
+ ],
+ "sel_tea_kisekae_tutorial_2_kiridashi.uvr": [
+  "bind/teatime_kisekae.bin"
+ ],
+ "sel_tea_kisekae_tutorial_3_kiridashi.uvr": [
+  "bind/teatime_kisekae.bin"
+ ],
+ "sel_tea_kisekae_tutorial_4_kiridashi.uvr": [
+  "bind/teatime_kisekae.bin"
+ ],
+ "sel_tea_system_tutorial_1_kiridashi.uvr": [
+  "bind/teatime_item.bin"
+ ],
+ "sel_tea_system_tutorial_2_kiridashi.uvr": [
+  "bind/teatime_item.bin"
+ ],
+ "sel_tea_tokei_tutorial_1_kiridashi.uvr": [
+  "bind/teatime_tokei.bin"
+ ],
+ "sel_tea_tokei_tutorial_2_kiridashi.uvr": [
+  "bind/teatime_tokei.bin"
+ ],
+ "sel_tea_tokei_tutorial_3_kiridashi.uvr": [
+  "bind/teatime_tokei.bin"
+ ],
+ "sel_tea_tokei_tutorial_4_kiridashi.uvr": [
+  "bind/teatime_tokei.bin"
+ ],
+ "sel_tea_tushin_tutorial_1_kiridashi.uvr": [
+  "bind/teatime_tushin.bin"
+ ],
+ "sel_tea_tushin_tutorial_2_kiridashi.uvr": [
+  "bind/teatime_tushin.bin"
+ ],
+ "sel_tea_tushin_tutorial_3_kiridashi.uvr": [
+  "bind/teatime_tushin.bin"
+ ],
+ "sel_tea_tushin_tutorial_4_kiridashi.uvr": [
+  "bind/teatime_tushin.bin"
+ ],
+ "sel_tea_tushin_tutorial_5_kiridashi.uvr": [
+  "bind/teatime_tushin.bin"
+ ],
+ "sel_tea_tutorial_ensou_yazirushi.uvr": [
+  "bind/teatime_spr.bin"
+ ],
+ "sel_tea_utaou_tutorial_1_kiridashi.uvr": [
+  "bind/teatime_utaou.bin"
+ ],
+ "sel_tea_utaou_tutorial_2_kiridashi.uvr": [
+  "bind/teatime_utaou.bin"
+ ],
+ "sel_tea_utaou_tutorial_3_kiridashi.uvr": [
+  "bind/teatime_utaou.bin"
+ ],
+ "sel_tea_utaou_tutorial_4_kiridashi.uvr": [
+  "bind/teatime_utaou.bin"
+ ],
+ "sel_tea_utaou_tutorial_5_kiridashi.uvr": [
+  "bind/teatime_utaou.bin"
+ ],
+ "sel_tea_utaou_tutorial_6_kiridashi.uvr": [
+  "bind/teatime_utaou.bin"
+ ],
+ "sel_timer_moji_kiridashi_az.uvr": [
+  "bind/tokei_no.bin"
+ ],
+ "sel_timer_moji_kiridashi_mi.uvr": [
+  "bind/tokei_mi.bin"
+ ],
+ "sel_timer_moji_kiridashi_mu.uvr": [
+  "bind/tokei_mu.bin"
+ ],
+ "sel_timer_moji_kiridashi_no.uvr": [
+  "bind/tokei_no.bin"
+ ],
+ "sel_timer_moji_kiridashi_ri.uvr": [
+  "bind/tokei_ri.bin"
+ ],
+ "sel_timer_moji_kiridashi_sa.uvr": [
+  "bind/tokei_sa.bin"
+ ],
+ "sel_timer_moji_kiridashi_ui.uvr": [
+  "bind/tokei_ui.bin"
+ ],
+ "sel_timer_moji_kiridashi_yu.uvr": [
+  "bind/tokei_yu.bin"
+ ],
+ "sel_timer_widow_kiridashi_az.uvr": [
+  "bind/tokei_no.bin"
+ ],
+ "sel_timer_widow_kiridashi_mi.uvr": [
+  "bind/tokei_mi.bin"
+ ],
+ "sel_timer_widow_kiridashi_mu.uvr": [
+  "bind/tokei_mu.bin"
+ ],
+ "sel_timer_widow_kiridashi_no.uvr": [
+  "bind/tokei_no.bin"
+ ],
+ "sel_timer_widow_kiridashi_ri.uvr": [
+  "bind/tokei_ri.bin"
+ ],
+ "sel_timer_widow_kiridashi_sa.uvr": [
+  "bind/tokei_sa.bin"
+ ],
+ "sel_timer_widow_kiridashi_ui.uvr": [
+  "bind/tokei_ui.bin"
+ ],
+ "sel_timer_widow_kiridashi_yu.uvr": [
+  "bind/tokei_yu.bin"
+ ],
+ "sel_tushin_kiridashi.uvr": [
+  "bind/static.bin"
+ ],
+ "sel_utaou_bg_201.uvr": [
+  "bind/mrg_pv_pack.bin"
+ ],
+ "sel_utaou_bg_202.uvr": [
+  "bind/mrg_pv_pack.bin"
+ ],
+ "sel_utaou_bg_203.uvr": [
+  "bind/mrg_pv_pack.bin"
+ ],
+ "sel_utaou_bg_204.uvr": [
+  "bind/mrg_pv_pack.bin"
+ ],
+ "sel_utaou_bg_205.uvr": [
+  "bind/mrg_pv_pack.bin"
+ ],
+ "sel_utaou_bg_206.uvr": [
+  "bind/mrg_pv_pack.bin"
+ ],
+ "sel_utaou_bg_207.uvr": [
+  "bind/mrg_pv_pack.bin"
+ ],
+ "sel_utaou_bg_208.uvr": [
+  "bind/mrg_pv_pack.bin"
+ ],
+ "sel_utaou_bg_209.uvr": [
+  "bind/mrg_pv_pack.bin"
+ ],
+ "sel_utaou_bg_210.uvr": [
+  "bind/mrg_pv_pack.bin"
+ ],
+ "sel_utaou_bg_211.uvr": [
+  "bind/mrg_pv_pack.bin"
+ ],
+ "sel_utaou_bg_212.uvr": [
+  "bind/mrg_pv_pack.bin"
+ ],
+ "sel_utaou_bg_213.uvr": [
+  "bind/mrg_pv_pack.bin"
+ ],
+ "sel_utaou_bg_214.uvr": [
+  "bind/mrg_pv_pack.bin"
+ ],
+ "sel_utaou_bg_215.uvr": [
+  "bind/mrg_pv_pack.bin"
+ ],
+ "sel_utaou_bg_216.uvr": [
+  "bind/mrg_pv_pack.bin"
+ ],
+ "sel_utaou_bg_217.uvr": [
+  "bind/mrg_pv_pack.bin"
+ ],
+ "sel_utaou_bg_218.uvr": [
+  "bind/mrg_pv_pack.bin"
+ ],
+ "sel_utaou_bg_219.uvr": [
+  "bind/mrg_pv_pack.bin"
+ ],
+ "sel_utaou_kiridashi.uvr": [
+  "bind/mrg_pv_preview.bin"
+ ],
+ "sel_utaou_song_kiridashi.uvr": [
+  "bind/mrg_pv_stand.bin"
+ ],
+ "sel_utaou_stage_kiridashi_1.uvr": [
+  "bind/mrg_pv_mode_select.bin"
+ ],
+ "sel_utaou_stage_kiridashi_2.uvr": [
+  "bind/mrg_pv_pack.bin"
+ ],
+ "sel_utaou_title_kiridashi.uvr": [
+  "bind/mrg_pv_preview.bin"
+ ],
+ "tea_time_event_image_01_kiridashi.uvr": [
+  "bind/teatime_nomal_event_0602.bin"
+ ],
+ "tea_time_event_image_02_kiridashi.uvr": [
+  "bind/teatime_nomal_event_0904.bin"
+ ],
+ "tea_time_event_image_03_2_kiridashi.uvr": [
+  "bind/teatime_nomal_event_1005.bin"
+ ],
+ "tea_time_event_image_03_kiridashi.uvr": [
+  "bind/teatime_nomal_event_1005.bin"
+ ],
+ "tea_time_event_image_04_kiridashi.uvr": [
+  "bind/teatime_nomal_event_9925.bin"
+ ],
+ "tea_time_event_image_05_kiridashi.uvr": [
+  "bind/teatime_nomal_event_9928.bin"
+ ],
+ "tea_time_event_image_06_kiridashi.uvr": [
+  "bind/teatime_kisekae.bin"
+ ],
+ "tea_time_event_image_07_kiridashi.uvr": [
+  "bind/teatime_nomal_event_0304.bin"
+ ],
+ "tea_time_event_image_08_kiridashi.uvr": [
+  "bind/teatime_nomal_event_0402.bin"
+ ],
+ "tea_time_event_image_09_kiridashi.uvr": [
+  "bind/teatime_nomal_event_0404.bin"
+ ],
+ "tea_time_event_image_10_kiridashi.uvr": [
+  "bind/teatime_nomal_event_1005.bin"
+ ],
+ "tea_time_event_image_11_kiridashi.uvr": [
+  "bind/teatime_nomal_event_0902.bin"
+ ],
+ "tea_time_event_image_12_kiridashi.uvr": [
+  "bind/teatime_ensou.bin"
+ ],
+ "tea_time_event_image_13_kiridashi.uvr": [
+  "bind/teatime_ensou.bin"
+ ],
+ "tea_time_fukidashi_kiridashi.uvr": [
+  "bind/teatime_spr.bin"
+ ],
+ "ui_body01_sd.uvr": [
+  "bind/tt_chr_ui_body01_hair01.bin"
+ ],
+ "ui_face_sd.uvr": [
+  "bind/tt_chr_ui_body02_hair01.bin"
+ ],
+ "ui_hair01_sd.uvr": [
+  "bind/tt_chr_ui_body02_hair01.bin"
+ ],
+ "white.uvr": [
+  "bind/mrg_pv_stage10.bin"
+ ],
+ "yamaha_hipgig.uvr": [
+  "bind/chr_RI_std.bin"
+ ],
+ "yamaha_hipgig_01.uvr": [
+  "bind/teatime_chr.bin"
+ ],
+ "yamaha_hipgig_02.uvr": [
+  "bind/teatime_chr.bin"
+ ],
+ "yui_body01.uvr": [
+  "bind/chr_YU_body01.bin"
+ ],
+ "yui_body01_sd.uvr": [
+  "bind/tt_chr_yui_body01_hair01.bin"
+ ],
+ "yui_body02.uvr": [
+  "bind/chr_YU_body02.bin"
+ ],
+ "yui_body02_sd.uvr": [
+  "bind/tt_chr_yui_body02_hair01.bin"
+ ],
+ "yui_body03.uvr": [
+  "bind/chr_YU_body03.bin"
+ ],
+ "yui_body03_sd.uvr": [
+  "bind/tt_chr_yui_body03_hair01.bin"
+ ],
+ "yui_body04.uvr": [
+  "bind/chr_YU_body04.bin"
+ ],
+ "yui_body05.uvr": [
+  "bind/chr_YU_body05.bin"
+ ],
+ "yui_body06.uvr": [
+  "bind/chr_YU_body06.bin"
+ ],
+ "yui_body07.uvr": [
+  "bind/chr_YU_body07.bin"
+ ],
+ "yui_body08.uvr": [
+  "bind/chr_YU_body08.bin"
+ ],
+ "yui_body09.uvr": [
+  "bind/chr_YU_body09.bin"
+ ],
+ "yui_body10.uvr": [
+  "bind/chr_YU_body10.bin"
+ ],
+ "yui_body11.uvr": [
+  "bind/chr_YU_body11.bin"
+ ],
+ "yui_body12.uvr": [
+  "bind/chr_YU_body12.bin"
+ ],
+ "yui_body13.uvr": [
+  "bind/chr_YU_body13.bin"
+ ],
+ "yui_body14.uvr": [
+  "bind/chr_YU_body14.bin"
+ ],
+ "yui_body15.uvr": [
+  "bind/chr_YU_body15.bin"
+ ],
+ "yui_body16.uvr": [
+  "bind/chr_YU_body16.bin"
+ ],
+ "yui_body17.uvr": [
+  "bind/chr_YU_body17.bin"
+ ],
+ "yui_body18.uvr": [
+  "bind/chr_YU_body18.bin"
+ ],
+ "yui_body19.uvr": [
+  "bind/chr_YU_body19.bin"
+ ],
+ "yui_body20.uvr": [
+  "bind/chr_YU_body20.bin"
+ ],
+ "yui_body21.uvr": [
+  "bind/chr_YU_body21.bin"
+ ],
+ "yui_body22.uvr": [
+  "bind/chr_YU_body22.bin"
+ ],
+ "yui_face01.uvr": [
+  "bind/chr_YU_std.bin"
+ ],
+ "yui_face02.uvr": [
+  "bind/chr_YU_std.bin"
+ ],
+ "yui_face_sd.uvr": [
+  "bind/tt_chr_yui_body03_hair01.bin"
+ ],
+ "yui_guitar.uvr": [
+  "bind/teatime_chr.bin"
+ ],
+ "yui_guitar_01.uvr": [
+  "bind/chr_YU_std.bin"
+ ],
+ "yui_guiter_02.uvr": [
+  "bind/chr_YU_std.bin"
+ ],
+ "yui_hair01_a.uvr": [
+  "bind/chr_YU_hair01.bin"
+ ],
+ "yui_hair01_b.uvr": [
+  "bind/chr_YU_hair01.bin"
+ ],
+ "yui_hair02_a.uvr": [
+  "bind/chr_YU_hair02.bin"
+ ],
+ "yui_hair02_b.uvr": [
+  "bind/chr_YU_hair02.bin"
+ ],
+ "yui_hair03_a.uvr": [
+  "bind/chr_YU_hair03.bin"
+ ],
+ "yui_hair03_b.uvr": [
+  "bind/chr_YU_hair03.bin"
+ ],
+ "yui_hair04.uvr": [
+  "bind/chr_YU_hair04.bin"
+ ],
+ "yui_hair05_a.uvr": [
+  "bind/chr_YU_std.bin"
+ ],
+ "yui_hair_sd.uvr": [
+  "bind/tt_chr_yui_body03_hair01.bin"
+ ],
+ "yui_hi.uvr": [
+  "bind/chr_YU_std.bin"
+ ],
+ "yui_skin01.uvr": [
+  "bind/chr_YU_body04.bin"
+ ]
+}

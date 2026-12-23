@@ -30,6 +30,10 @@ public:
         std::function<void(bool)> set_auto_video;
         std::atomic<bool>* show_fps = nullptr;
         std::atomic<int>*position = nullptr, *size = nullptr, *style = nullptr;
+        // Game languages installed (ids of ContentMount), the one running and
+        // the one saved for the next start; changing it needs a restart.
+        std::vector<std::string> game_languages;
+        std::string running_language, saved_language;
     };
     enum Key { Up, Down, Left, Right, Accept, Back };
     Hooks hooks;
@@ -42,6 +46,7 @@ public:
         fps_ = m.fps.load(); scale_ = m.scale.load();
         in_song_ = m.in_song.load(); network_ = m.network.load();
         row_ = main_row_ = 0; page_ = Page::Main;
+        game_language_ = hooks.saved_language.empty() ? hooks.running_language : hooks.saved_language;
         m.set_open(true);
         changed();
     }
@@ -140,11 +145,12 @@ public:
         for (const HBRUSH b : {panel, edge, pick}) DeleteObject(b);
     }
 private:
-    enum class Item { Resume, AutoVideo, Fps, Scale, Screen, Stats, Controls, Online, Report, Exit, StatSwitch, Position, Size, Style, Back, ConfirmExit };
+    enum class Item { Resume, AutoVideo, Fps, Scale, Screen, UiLanguage, GameLanguage, Stats, Controls, Online, Report, Exit, StatSwitch, Position, Size, Style, Back, ConfirmExit };
     struct Row { Item item; std::wstring label, value; unsigned stat = 0; };
     Page page_ = Page::Closed;
     int row_ = 0, main_row_ = 0; // main_row_: where the main page was left
     unsigned fps_ = 30, scale_ = 1, shown_second_ = 0;
+    std::string game_language_; // chosen in this menu (or saved before)
     bool in_song_ = false, network_ = false;
     std::uint64_t countdown_end_ = 0;
     std::vector<RECT> hit_;
@@ -168,6 +174,8 @@ private:
     std::wstring message() const {
         if (page_ == Page::Exit) return tr(L"Se perderá lo que no hayas guardado en el juego.", L"Anything you have not saved in the game will be lost.");
         if (page_ == Page::Main && network_) return tr(L"Partida en red: el juego sigue en marcha mientras el menú está abierto.", L"Network play: the game keeps running while this menu is open.");
+        if (page_ == Page::Main && !game_language_.empty() && game_language_ != hooks.running_language)
+            return tr(L"El idioma del juego cambiará la próxima vez que empiece: sal al lanzador y pulsa Jugar.", L"The game language changes the next time it starts: exit to the launcher and press Play.");
         if (page_ == Page::Controls) return tr(
             L"Flechas: cruceta   ·   I J K L: stick\nS: Triángulo   X: Círculo   Z: Cruz   A: Cuadrado\nQ: L   W: R   Intro: START   Retroceso: SELECT\n"
             L"La barra inferior del juego indica qué botón confirma y cuál vuelve.\n\nF1 o START + SELECT (1 s): este menú\nF3: mostrar u ocultar los FPS\nF8: jugar online\nF11 o Alt + Intro: pantalla completa\n\nEstas son las teclas originales. Puedes cambiarlas en el lanzador.",
@@ -176,6 +184,15 @@ private:
         return {};
     }
     static const wchar_t* on_off(bool on) { return on ? tr(L"Sí", L"On") : tr(L"No", L"Off"); }
+public:
+    // Name of a game language (a ContentMount id) in the interface language.
+    static std::wstring language_name(const std::string& id) {
+        if (id == "ja") return tr(L"Japonés (original)", L"Japanese (original)");
+        if (id == "en") return L"English";
+        if (id == "es") return L"Español";
+        return std::wstring(id.begin(), id.end());
+    }
+private:
     std::vector<Row> rows() const {
         const auto back = Row{Item::Back, tr(L"Volver", L"Back"), {}};
         switch (page_) {
@@ -188,6 +205,9 @@ private:
             if (GameMenu::instance().scale_limit.load() > 1) // the CPU renderer has only one
                 list.push_back({Item::Scale, tr(L"Resolución interna", L"Internal resolution"), std::to_wstring(scale_) + L"×  " + std::to_wstring(scale_ * 272) + L"p"});
             list.push_back({Item::Screen, tr(L"Pantalla completa", L"Full screen"), on_off(hooks.fullscreen && hooks.fullscreen())});
+            list.push_back({Item::UiLanguage, tr(L"Idioma de la interfaz", L"Interface language"), ui_language().load() == UiLanguage::English ? L"English" : L"Español"});
+            if (hooks.game_languages.size() > 1)
+                list.push_back({Item::GameLanguage, tr(L"Idioma del juego", L"Game language"), language_name(game_language_)});
             list.push_back({Item::Stats, tr(L"Estadísticas en pantalla…", L"On-screen statistics…"), {}});
             list.push_back({Item::Controls, tr(L"Controles…", L"Controls…"), {}});
             list.push_back({Item::Online, tr(L"Jugar online…", L"Online play…"), {}});
@@ -230,6 +250,21 @@ private:
         case Item::Online: if (hooks.online) hooks.online(); break;
         case Item::Report: if (hooks.report) hooks.report(); break;
         case Item::Screen: if (hooks.set_fullscreen && hooks.fullscreen) hooks.set_fullscreen(!hooks.fullscreen()); break;
+        case Item::UiLanguage: { // at once: every text is picked when drawn
+            const auto next = ui_language().load() == UiLanguage::English ? UiLanguage::Spanish : UiLanguage::English;
+            ui_language().store(next);
+            save(kUiLanguageKey, ui_language_id(next));
+            break;
+        }
+        case Item::GameLanguage: {
+            const auto& ids = hooks.game_languages;
+            const int count = int(ids.size());
+            int at = 0;
+            for (int i = 0; i < count; ++i) if (ids[std::size_t(i)] == game_language_) at = i;
+            game_language_ = ids[std::size_t((at + step + count) % count)];
+            save("language", game_language_);
+            break;
+        }
         case Item::AutoVideo:
             if (hooks.auto_video && hooks.set_auto_video) hooks.set_auto_video(!hooks.auto_video());
             break;

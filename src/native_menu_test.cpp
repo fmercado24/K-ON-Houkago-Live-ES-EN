@@ -157,9 +157,46 @@ void game_menu_video() {
         menu.close();
     }
 }
+void game_menu_languages() {
+    auto& shared = kon::GameMenu::instance();
+    shared.open = false; shared.paused = false; shared.in_song = false; shared.network = false;
+    shared.fps = 30; shared.scale = 1; shared.scale_limit = 1;
+    const auto previous = kon::ui_language().load();
+    kon::ui_language().store(kon::UiLanguage::Spanish);
+    std::vector<std::pair<std::string, std::string>> saved;
+    kon::WindowsGameMenu menu;
+    menu.hooks.save = [&](const std::string& k, const std::string& v) { saved.emplace_back(k, v); };
+    menu.hooks.game_languages = {"en", "es", "ja"};
+    menu.hooks.running_language = "es";
+    menu.open();
+    // Resume, FPS, full screen, interface language, game language.
+    for (int i = 0; i < 3; ++i) menu.key(kon::WindowsGameMenu::Down, 0);
+    menu.key(kon::WindowsGameMenu::Right, 0);
+    check(kon::ui_language().load() == kon::UiLanguage::English, "interface language changes at once");
+    check(!saved.empty() && saved.back() == std::pair<std::string, std::string>{"ui_language", "en"}, "interface language is saved");
+    menu.key(kon::WindowsGameMenu::Down, 0);
+    menu.key(kon::WindowsGameMenu::Right, 0);
+    check(saved.back() == std::pair<std::string, std::string>{"language", "ja"}, "game language steps to the next one and is saved");
+    menu.key(kon::WindowsGameMenu::Left, 0);
+    menu.key(kon::WindowsGameMenu::Left, 0);
+    check(saved.back() == std::pair<std::string, std::string>{"language", "en"}, "game language steps back");
+    check(kon::WindowsGameMenu::language_name("es") == L"Español", "language names");
+    menu.close();
+    // With one game language there is nothing to choose.
+    kon::WindowsGameMenu single;
+    single.hooks.game_languages = {"ja"};
+    single.hooks.save = [&](const std::string& k, const std::string& v) { saved.emplace_back(k, v); };
+    single.open();
+    for (int i = 0; i < 4; ++i) single.key(kon::WindowsGameMenu::Down, 0);
+    saved.clear();
+    single.key(kon::WindowsGameMenu::Right, 0); // statistics page, no setting
+    check(saved.empty(), "no game language row with a single language");
+    single.close();
+    kon::ui_language().store(previous);
+}
 } // namespace
 int main() {
-    menu_buttons(); speed(); reports(); stats_unavailable(); game_menu_video();
+    menu_buttons(); speed(); reports(); stats_unavailable(); game_menu_video(); game_menu_languages();
     if (!failures) std::puts("PASS native_menu_test");
     return failures != 0;
 }

@@ -79,6 +79,9 @@ public:
     unsigned width()const{return width_;}
     unsigned height()const{return height_;}
     std::size_t decoded_texel_count()const{return static_cast<std::size_t>(width_)*height_;}
+    // Replacements (texture mods, language packs) and button glyphs exist only
+    // in the cached decode: such a texture must not be sampled directly.
+    bool needs_cached_decode()const{return glyph_candidate(width_,height_) || TextureMods::instance().active();}
     // Content token of the cached decode (0: not from a token-tracking cache).
     // Process-wide so tokens never collide between caches; 0 means unknown.
     static std::uint32_t next_decoded_token(){static std::atomic<std::uint32_t> counter{0};auto token=++counter;if(!token)token=++counter;return token;}

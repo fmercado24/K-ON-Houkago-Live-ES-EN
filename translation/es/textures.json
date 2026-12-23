@@ -1,0 +1,12263 @@
+{
+ "_comment": "Texts drawn into sprite textures (tools/kon_texture_text.py). Sprites are ids of the executable sprite table; keep = pixels kept at the left of the sprite (button badge).",
+ "sel_common_kiridashi.uvr": {
+  "style": {
+   "color": "ffffff",
+   "fit_ink": true,
+   "fit_ink_extra": 3
+  },
+  "sprites": {
+   "0x86e": {
+    "keep": 26,
+    "text": "OK"
+   },
+   "0x86f": {
+    "keep": 27,
+    "text": "Atrás"
+   },
+   "0x870": {
+    "keep": 26,
+    "text": "Elegir"
+   },
+   "0x874": {
+    "keep": 19,
+    "text": "Objetos"
+   },
+   "0x875": {
+    "keep": 19,
+    "text": "Mostrar menú"
+   },
+   "0x876": {
+    "keep": 19,
+    "text": "Ocultar menú"
+   },
+   "0x877": {
+    "keep": 52,
+    "text": "Girar"
+   },
+   "0x87b": {
+    "keep": 26,
+    "text": "Empezar"
+   },
+   "0x883": {
+    "keep": 26,
+    "text": "Cambio"
+   },
+   "0x884": {
+    "keep": 48,
+    "text": "Ocultar menú"
+   },
+   "0x885": {
+    "keep": 56,
+    "text": "Mostrar menú"
+   },
+   "0x886": {
+    "keep": 24,
+    "text": "Zoom"
+   },
+   "0x887": {
+    "keep": 66,
+    "text": "Subir/bajar"
+   },
+   "0x888": {
+    "keep": 16,
+    "text": "Seguir"
+   },
+   "0x889": {
+    "keep": 41,
+    "text": "Seguir"
+   },
+   "0x88b": {
+    "keep": 28,
+    "text": "Personaje"
+   },
+   "0x88c": {
+    "keep": 31,
+    "text": "Vista previa"
+   },
+   "0x88d": {
+    "keep": 27,
+    "text": "Borrar"
+   },
+   "0x88e": {
+    "keep": 26,
+    "text": "Elegir"
+   },
+   "0x88f": {
+    "keep": 26,
+    "text": "Elegir"
+   },
+   "0x890": {
+    "keep": 22,
+    "text": "Salir del reloj"
+   },
+   "0x891": {
+    "keep": 25,
+    "text": "¡Dar la hora!"
+   },
+   "0x892": {
+    "keep": 48,
+    "text": "Pose de grupo"
+   },
+   "0x893": {
+    "keep": 26,
+    "text": "Oír"
+   },
+   "0x894": {
+    "keep": 26,
+    "text": "Oír"
+   },
+   "0x895": {
+    "keep": 25,
+    "text": "Canción"
+   },
+   "0x896": {
+    "keep": 18,
+    "text": "Cambiar pose"
+   },
+   "0x897": {
+    "keep": 43,
+    "text": "Edición"
+   },
+   "0x898": {
+    "keep": 25,
+    "text": "Mover cursor"
+   },
+   "0x899": {
+    "keep": 25,
+    "text": "Mover cursor"
+   },
+   "0x89b": {
+    "keep": 17,
+    "text": "Ver/ocultar menú"
+   },
+   "0x89c": {
+    "keep": 26,
+    "text": "Probar"
+   },
+   "0x89d": {
+    "keep": 44,
+    "text": "Foto"
+   },
+   "0x89e": {
+    "keep": 42,
+    "text": "Pose individual"
+   }
+  }
+ },
+ "atr_title_2_kiridashi.uvr": {
+  "style": {
+   "color": "ffffff",
+   "align": "center"
+  },
+  "sprites": {
+   "0x36": {
+    "text": "Empezar"
+   },
+   "0x37": {
+    "text": "Empezar",
+    "glow": 2
+   },
+   "0x38": {
+    "text": "Continuar"
+   },
+   "0x39": {
+    "text": "Continuar",
+    "glow": 2
+   },
+   "0x3a": {
+    "text": "Instalar"
+   },
+   "0x3b": {
+    "text": "Instalar",
+    "glow": 2
+   }
+  }
+ },
+ "sel_common_system_window.uvr": {
+  "style": {
+   "color": "ffffff",
+   "outline": "242424",
+   "outline_px": 1,
+   "scale": 1.15
+  },
+  "sprites": {
+   "0x8af": {
+    "text": "Seguir",
+    "keep": 51
+   },
+   "0x8b0": {
+    "text": "Cancelar",
+    "keep": 26
+   }
+  }
+ },
+ "sel_common_load_save_kiridashi.uvr": {
+  "style": {
+   "color": "ffffff",
+   "outline": "000000",
+   "outline_px": 2,
+   "bold": true,
+   "scale": 1.25,
+   "align": "center"
+  },
+  "sprites": {
+   "0x842": {
+    "text": "Se están",
+    "align": "right"
+   },
+   "0x846": {
+    "text": "los datos",
+    "rotate": "cw",
+    "align": "left"
+   },
+   "0x843": {
+    "text": "guardando",
+    "scale": 1.1
+   },
+   "0x847": {
+    "text": "revisando",
+    "scale": 1.1
+   },
+   "0x844": {
+    "text": "cargando",
+    "scale": 1.1
+   },
+   "0x845": {
+    "text": "borrando",
+    "scale": 1.1
+   }
+  }
+ },
+ "sel_save.uvr": {
+  "style": {
+   "color": "ffffff",
+   "outline": "000000",
+   "outline_px": 1,
+   "scale": 1.15
+  },
+  "sprites": {
+   "0xacf": {
+    "text": "Crea unos datos de guardado nuevos"
+   },
+   "0xac7": {
+    "text": "Cargar:",
+    "align": "right"
+   },
+   "0xac8": {
+    "text": "Guardar:",
+    "align": "right"
+   },
+   "0xac9": {
+    "text": " elige los datos"
+   }
+  }
+ },
+ "sel_tea_kiridashi.uvr": {
+  "style": {
+   "color": "fffca7",
+   "outline": "23211b",
+   "outline_px": 2,
+   "scale": 1.0,
+   "align": "center"
+  },
+  "sprites": {
+   "0xb78": {
+    "text": "¡Tocar!"
+   },
+   "0xb79": {
+    "text": "¡Conectar!"
+   },
+   "0xb7a": {
+    "text": "¡Cantar!"
+   },
+   "0xb7b": {
+    "text": "¡Vestir!"
+   },
+   "0xb7c": {
+    "text": "¡Reloj!"
+   },
+   "0xb7d": {
+    "text": "¡Título!"
+   },
+   "0xb7e": {
+    "text": "¡Guardar!"
+   },
+   "0xb7f": {
+    "text": "¡Ajustes!"
+   },
+   "0xb80": {
+    "text": "¡Álbum!"
+   },
+   "0xb88": {
+    "text": "¡Tocar!",
+    "color": "ffffff",
+    "outline": "202020",
+    "outline_px": 1,
+    "inpaint": [
+     0,
+     20,
+     49,
+     14
+    ],
+    "erase": [
+     49,
+     20,
+     11,
+     14
+    ],
+    "keep": 3,
+    "right": 3,
+    "top": 19,
+    "bottom": 21
+   },
+   "0xb89": {
+    "text": "¡Conectar!",
+    "color": "ffffff",
+    "outline": "202020",
+    "outline_px": 1,
+    "inpaint": [
+     0,
+     20,
+     49,
+     14
+    ],
+    "erase": [
+     49,
+     20,
+     11,
+     14
+    ],
+    "keep": 3,
+    "right": 3,
+    "top": 19,
+    "bottom": 21
+   },
+   "0xb8a": {
+    "text": "¡Cantar!",
+    "color": "ffffff",
+    "outline": "202020",
+    "outline_px": 1,
+    "inpaint": [
+     0,
+     20,
+     49,
+     14
+    ],
+    "erase": [
+     49,
+     20,
+     11,
+     14
+    ],
+    "keep": 3,
+    "right": 3,
+    "top": 19,
+    "bottom": 21
+   },
+   "0xb8b": {
+    "text": "¡Vestir!",
+    "color": "ffffff",
+    "outline": "202020",
+    "outline_px": 1,
+    "inpaint": [
+     0,
+     20,
+     49,
+     14
+    ],
+    "erase": [
+     49,
+     20,
+     11,
+     14
+    ],
+    "keep": 3,
+    "right": 3,
+    "top": 19,
+    "bottom": 21
+   },
+   "0xb8c": {
+    "text": "¡Reloj!",
+    "color": "ffffff",
+    "outline": "202020",
+    "outline_px": 1,
+    "inpaint": [
+     0,
+     20,
+     49,
+     14
+    ],
+    "erase": [
+     49,
+     20,
+     11,
+     14
+    ],
+    "keep": 3,
+    "right": 3,
+    "top": 19,
+    "bottom": 21
+   },
+   "0xb98": {
+    "text": "¡Título!",
+    "color": "ffffff",
+    "outline": "202020",
+    "outline_px": 1,
+    "inpaint": [
+     0,
+     20,
+     49,
+     14
+    ],
+    "erase": [
+     49,
+     20,
+     11,
+     14
+    ],
+    "keep": 3,
+    "right": 3,
+    "top": 19,
+    "bottom": 21
+   },
+   "0xb97": {
+    "text": "¡Guardar!",
+    "color": "ffffff",
+    "outline": "202020",
+    "outline_px": 1,
+    "inpaint": [
+     0,
+     20,
+     49,
+     14
+    ],
+    "erase": [
+     49,
+     20,
+     11,
+     14
+    ],
+    "keep": 3,
+    "right": 3,
+    "top": 19,
+    "bottom": 21
+   },
+   "0xb96": {
+    "text": "¡Ajustes!",
+    "color": "ffffff",
+    "outline": "202020",
+    "outline_px": 1,
+    "inpaint": [
+     0,
+     20,
+     49,
+     14
+    ],
+    "erase": [
+     49,
+     20,
+     11,
+     14
+    ],
+    "keep": 3,
+    "right": 3,
+    "top": 19,
+    "bottom": 21
+   },
+   "0xb95": {
+    "text": "¡Álbum!",
+    "color": "ffffff",
+    "outline": "202020",
+    "outline_px": 1,
+    "inpaint": [
+     0,
+     20,
+     49,
+     14
+    ],
+    "erase": [
+     49,
+     20,
+     11,
+     14
+    ],
+    "keep": 3,
+    "right": 3,
+    "top": 19,
+    "bottom": 21
+   }
+  }
+ },
+ "sel_tea_system_tutorial_1_kiridashi.uvr": {
+  "style": {
+   "color": "ffffff",
+   "outline": "5a1020",
+   "outline_px": 1,
+   "line_height": 16,
+   "keep": 3
+  },
+  "sprites": {
+   "0xbc5": {
+    "text": "En el modo ¡Tocar! te unes al club de música\nligera del Sakuragaoka y tocas con la banda."
+   },
+   "0xbc6": {
+    "text": "Elige la parte que quieras: guitarra solista,\nguitarra rítmica, bajo, teclado o batería."
+   },
+   "0xbc7": {
+    "text": "Si terminas con buena puntuación, dicen que hay\npremios estupendos.\n¡Toca mucho y busca el récord!"
+   },
+   "0xbc8": {
+    "text": "Los objetos que consigas en el modo ¡Tocar!\npuedes dárselos a las chicas que están aquí."
+   },
+   "0xbc9": {
+    "text": "Abre la lista de objetos con △ y elige a quién\ndárselo. Prueba a darle un \"Pastel\" a Yui."
+   },
+   "0xbca": {
+    "text": "Al darles un objeto, las chicas reaccionan."
+   },
+   "0xbcb": {
+    "text": "Según a quién se lo des y la situación,\npuede ocurrir un evento.\n¡Prueba cosas distintas!"
+   },
+   "0xbcc": {
+    "text": "La comida se gasta al usarla, pero puedes\nvolver a conseguirla jugando a ¡Tocar!\nNo te preocupes."
+   },
+   "0xbcd": {
+    "text": "Dicen que entre los objetos hay algunos\nraros que cuesta mucho conseguir."
+   },
+   "0xbce": {
+    "text": "Sobre el modo ¡Álbum!",
+    "align": "center"
+   }
+  }
+ },
+ "sel_tea_system_tutorial_2_kiridashi.uvr": {
+  "style": {
+   "color": "ffffff",
+   "outline": "5a1020",
+   "outline_px": 1,
+   "line_height": 16,
+   "keep": 3
+  },
+  "sprites": {
+   "0xbcf": {
+    "text": "Se ha añadido un modo nuevo",
+    "align": "center"
+   },
+   "0xbd0": {
+    "text": "En ¡Conectar! podéis reuniros de 2 a 5\npersonas y jugar juntos en red."
+   },
+   "0xbd1": {
+    "text": "Comprueba que la conexión de red\nestá activada."
+   },
+   "0xbd2": {
+    "text": "Escribe el nombre de usuario que\nusarás en ¡Conectar!"
+   },
+   "0xbd3": {
+    "text": "Puedes cambiar el nombre de usuario\ncuando quieras en ¡Ajustes!"
+   },
+   "0xbd4": {
+    "text": "Modo ¡Vestir! desbloqueado",
+    "align": "center"
+   },
+   "0xbd5": {
+    "text": "En este modo puedes cambiar el peinado, la ropa\ny los accesorios que se usan en ¡Tocar!"
+   },
+   "0xbd6": {
+    "text": "Elige ¡Vestir! en el menú del club\npara cambiarte de ropa."
+   },
+   "0xbd7": {
+    "text": "Los peinados y la ropa nuevos se\nconsiguen en el modo ¡Tocar!"
+   },
+   "0xbd8": {
+    "text": "¡Prueba con distintas canciones y partes!",
+    "align": "center"
+   },
+   "0xbd9": {
+    "text": "En ¡Cantar! puedes crear tu propio vídeo con\ntemas instrumentales y otros materiales.\n¡Y luego canta a gusto con tu vídeo!"
+   },
+   "0xbda": {
+    "text": "¡Canta tus canciones favoritas con tu\nvídeo original de fondo!"
+   }
+  }
+ },
+ "sel_tea_ensou_tutorial_1_kiridashi.uvr": {
+  "style": {
+   "color": "ffffff",
+   "outline": "010101",
+   "outline_px": 1
+  },
+  "rects": [
+   {
+    "rect": [
+     10,
+     7,
+     148,
+     18
+    ],
+    "text": "Lo básico",
+    "background": "e0264d",
+    "scale": 1.2,
+    "outline_px": 2,
+    "spacing": 1
+   },
+   {
+    "rect": [
+     36,
+     28,
+     333,
+     34
+    ],
+    "text": "Fíjate bien en cómo se mueve la barra de ritmo\ny pulsa los botones al compás de las notas.",
+    "background": "ffe901",
+    "line_height": 15,
+    "erase": [
+     0,
+     0,
+     252,
+     34
+    ]
+   },
+   {
+    "rect": [
+     288,
+     28,
+     81,
+     26
+    ],
+    "text": "",
+    "background": "ffe901"
+   },
+   {
+    "rect": [
+     297,
+     68,
+     88,
+     20
+    ],
+    "text": "¡Pulsa aquí!",
+    "bubble": [
+     -8,
+     -16,
+     105,
+     62
+    ],
+    "color": "20dcdd",
+    "align": "center",
+    "line_height": 13
+   },
+   {
+    "rect": [
+     376,
+     69,
+     7,
+     16
+    ],
+    "text": "",
+    "background": "ffffff"
+   },
+   {
+    "rect": [
+     24,
+     125,
+     74,
+     27
+    ],
+    "text": "Barra de\nritmo",
+    "bubble": [
+     -6,
+     -8,
+     86,
+     56
+    ],
+    "color": "fe9201",
+    "align": "center",
+    "line_height": 13
+   },
+   {
+    "rect": [
+     121,
+     140,
+     40,
+     19
+    ],
+    "text": "Nota",
+    "bubble": [
+     -8,
+     -7,
+     57,
+     38
+    ],
+    "color": "fe9201",
+    "align": "center",
+    "line_height": 13,
+    "bubble_oval": [
+     0,
+     1,
+     43,
+     16
+    ]
+   }
+  ]
+ },
+ "sel_tea_ensou_tutorial_2_kiridashi.uvr": {
+  "style": {
+   "color": "ffffff",
+   "outline": "010101",
+   "outline_px": 1
+  },
+  "rects": [
+   {
+    "rect": [
+     10,
+     7,
+     148,
+     18
+    ],
+    "text": "Los combos",
+    "background": "e0264d",
+    "scale": 1.2,
+    "outline_px": 2,
+    "spacing": 1
+   },
+   {
+    "rect": [
+     36,
+     27,
+     333,
+     37
+    ],
+    "text": "¡Si sigues pulsando a buen ritmo, harás combos\ny ganarás puntos extra!",
+    "background": "ffe901",
+    "line_height": 15
+   }
+  ]
+ },
+ "sel_tea_ensou_tutorial_3_kiridashi.uvr": {
+  "style": {
+   "color": "ffffff",
+   "outline": "010101",
+   "outline_px": 1
+  },
+  "rects": [
+   {
+    "rect": [
+     10,
+     7,
+     148,
+     18
+    ],
+    "text": "Las notas (1)",
+    "background": "e0264d",
+    "scale": 1.2,
+    "outline_px": 2,
+    "spacing": 1
+   },
+   {
+    "rect": [
+     36,
+     28,
+     333,
+     27
+    ],
+    "text": "¡Aparecen notas de muchos tipos!",
+    "background": "ffe901",
+    "line_height": 15
+   },
+   {
+    "rect": [
+     36,
+     66,
+     156,
+     26
+    ],
+    "text": "Nota larga",
+    "background": "f9c211",
+    "scale": 1.3,
+    "align": "center",
+    "outline_px": 2,
+    "spacing": 1
+   },
+   {
+    "rect": [
+     213,
+     66,
+     156,
+     26
+    ],
+    "text": "Nota doble",
+    "background": "f9c211",
+    "scale": 1.3,
+    "align": "center",
+    "outline_px": 2,
+    "spacing": 1
+   },
+   {
+    "rect": [
+     86,
+     103,
+     96,
+     28
+    ],
+    "text": "Mantén pulsado\nhasta el final",
+    "bubble": [
+     -9,
+     -6,
+     112,
+     56
+    ],
+    "color": "fe9201",
+    "align": "center",
+    "line_height": 13,
+    "bubble_oval": [
+     -4,
+     -3,
+     104,
+     36
+    ]
+   },
+   {
+    "rect": [
+     292,
+     160,
+     97,
+     22
+    ],
+    "text": "¡Pulsa a la vez!",
+    "bubble": [
+     -10,
+     -21,
+     114,
+     56
+    ],
+    "color": "59e79e",
+    "align": "center",
+    "line_height": 13
+   }
+  ]
+ },
+ "sel_tea_ensou_tutorial_4_kiridashi.uvr": {
+  "style": {
+   "color": "ffffff",
+   "outline": "010101",
+   "outline_px": 1
+  },
+  "rects": [
+   {
+    "rect": [
+     10,
+     7,
+     148,
+     18
+    ],
+    "text": "Las notas (2)",
+    "background": "e0264d",
+    "scale": 1.2,
+    "outline_px": 2,
+    "spacing": 1
+   },
+   {
+    "rect": [
+     163,
+     28,
+     205,
+     26
+    ],
+    "text": "¡Este botón es la señal del MC!",
+    "background": "ffe901",
+    "line_height": 15
+   },
+   {
+    "rect": [
+     166,
+     59,
+     100,
+     29
+    ],
+    "text": "¡Púlsalo\ncuanto quieras!",
+    "bubble": [
+     -23,
+     -9,
+     132,
+     48
+    ],
+    "color": "59e79e",
+    "align": "center",
+    "line_height": 13
+   },
+   {
+    "rect": [
+     37,
+     108,
+     333,
+     19
+    ],
+    "text": "¡Pulsa los botones a tiempo y anima el concierto!",
+    "background": "ffe901",
+    "line_height": 15
+   },
+   {
+    "rect": [
+     34,
+     146,
+     98,
+     33
+    ],
+    "text": "¡Un MC que\nno habías oído!",
+    "bubble": [
+     -10,
+     -6,
+     130,
+     46
+    ],
+    "color": "fe9201",
+    "align": "center",
+    "line_height": 13
+   },
+   {
+    "rect": [
+     293,
+     147,
+     82,
+     20
+    ],
+    "text": "MC rara",
+    "bubble": [
+     -11,
+     -11,
+     104,
+     48
+    ],
+    "color": "fe9201",
+    "align": "center",
+    "line_height": 13
+   },
+   {
+    "rect": [
+     40,
+     190,
+     330,
+     14
+    ],
+    "text": "¡Lo que dice el MC cambia cada vez!",
+    "background": "e0264d",
+    "outline": "9a1838",
+    "outline_px": 1,
+    "align": "center"
+   }
+  ]
+ },
+ "sel_tea_ensou_tutorial_5_kiridashi.uvr": {
+  "style": {
+   "color": "ffffff",
+   "outline": "010101",
+   "outline_px": 1
+  },
+  "rects": [
+   {
+    "rect": [
+     10,
+     7,
+     160,
+     18
+    ],
+    "text": "La tensión (1)",
+    "background": "e0264d",
+    "scale": 1.2,
+    "outline_px": 2,
+    "spacing": 1
+   },
+   {
+    "rect": [
+     36,
+     30,
+     333,
+     45
+    ],
+    "text": "Si sigues pulsando a tiempo, la tensión sube;\nsi sigues fallando, la tensión baja.",
+    "background": "ffe901",
+    "line_height": 15
+   }
+  ]
+ },
+ "sel_tea_ensou_tutorial_6_kiridashi.uvr": {
+  "style": {
+   "color": "ffffff",
+   "outline": "010101",
+   "outline_px": 1
+  },
+  "rects": [
+   {
+    "rect": [
+     10,
+     7,
+     160,
+     18
+    ],
+    "text": "La tensión (2)",
+    "background": "e0264d",
+    "scale": 1.2,
+    "outline_px": 2,
+    "spacing": 1
+   },
+   {
+    "rect": [
+     36,
+     30,
+     333,
+     45
+    ],
+    "text": "Si la tensión baja demasiado, la partida de\n¡Tocar! se acaba en ese momento. ¡Cuidado!",
+    "background": "ffe901",
+    "line_height": 15
+   }
+  ]
+ },
+ "sel_tea_album_tutorial_1_kiridashi.uvr": {
+  "style": {
+   "color": "ffffff",
+   "outline": "010101",
+   "outline_px": 1
+  },
+  "rects": [
+   {
+    "rect": [
+     37,
+     26,
+     332,
+     45
+    ],
+    "text": "En ¡Álbum! repasas los recuerdos del club de música ligera.\nTambién puedes ver cómo conseguir trajes, objetos y más.",
+    "background": "ffe901",
+    "line_height": 15
+   }
+  ]
+ },
+ "sel_tea_album_tutorial_2_kiridashi.uvr": {
+  "style": {
+   "color": "ffffff",
+   "outline": "010101",
+   "outline_px": 1
+  },
+  "rects": [
+   {
+    "rect": [
+     108,
+     26,
+     252,
+     45
+    ],
+    "text": "¡Consulta cómo conseguir\ntrajes, objetos y más!",
+    "background": "ffe901",
+    "line_height": 15
+   },
+   {
+    "rect": [
+     246,
+     130,
+     114,
+     40
+    ],
+    "text": "Revísalo a menudo y\nconsigue los objetos\nque buscas.",
+    "erase": [
+     -3,
+     0,
+     117,
+     40
+    ],
+    "background": "ffffff",
+    "color": "000000",
+    "outline": null,
+    "line_height": 13
+   },
+   {
+    "rect": [
+     172,
+     82,
+     126,
+     31
+    ],
+    "text": "¡Al lado ya se ve\ncómo conseguirlo!",
+    "bubble": [
+     -14,
+     -9,
+     155,
+     58
+    ],
+    "color": "b4f03c",
+    "align": "center",
+    "line_height": 13,
+    "bubble_oval": [
+     -5,
+     -3,
+     138,
+     39
+    ]
+   },
+   {
+    "rect": [
+     50,
+     156,
+     62,
+     22
+    ],
+    "text": "¡Conseguido!",
+    "bubble": [
+     -10,
+     -13,
+     82,
+     50
+    ],
+    "color": "ffd000",
+    "align": "center",
+    "line_height": 13
+   }
+  ]
+ },
+ "sel_tea_album_tutorial_3_kiridashi.uvr": {
+  "style": {
+   "color": "ffffff",
+   "outline": "010101",
+   "outline_px": 1
+  },
+  "rects": [
+   {
+    "rect": [
+     109,
+     26,
+     251,
+     45
+    ],
+    "text": "¡Mira la lista de eventos que\nocurren en el menú del club!",
+    "background": "ffe901",
+    "line_height": 15
+   },
+   {
+    "rect": [
+     240,
+     110,
+     126,
+     54
+    ],
+    "text": "Al jugar se revelan las\ncondiciones de algunos\neventos pendientes.\nEchad un vistazo a veces.",
+    "erase": [
+     -3,
+     0,
+     129,
+     54
+    ],
+    "background": "ffffff",
+    "color": "000000",
+    "outline": null,
+    "line_height": 13
+   }
+  ]
+ },
+ "sel_tea_album_tutorial_4_kiridashi.uvr": {
+  "style": {
+   "color": "ffffff",
+   "outline": "010101",
+   "outline_px": 1
+  },
+  "rects": [
+   {
+    "rect": [
+     102,
+     27,
+     265,
+     44
+    ],
+    "text": "¡Puedes ver las imágenes\nque consigas en el juego!",
+    "background": "ffe901",
+    "line_height": 15
+   },
+   {
+    "rect": [
+     102,
+     81,
+     265,
+     45
+    ],
+    "text": "¡Puedes escuchar los sonidos\nque consigas en el juego!",
+    "background": "ffe901",
+    "line_height": 15
+   },
+   {
+    "rect": [
+     102,
+     136,
+     265,
+     44
+    ],
+    "text": "¡Puedes escuchar las voces de MC\nde Ho-kago Tea Time!",
+    "background": "ffe901",
+    "line_height": 15
+   }
+  ]
+ },
+ "sel_tea_item_tutorial_1_kiridashi.uvr": {
+  "style": {
+   "color": "ffffff",
+   "outline": "010101",
+   "outline_px": 1
+  },
+  "rects": [
+   {
+    "rect": [
+     37,
+     26,
+     332,
+     45
+    ],
+    "text": "Los objetos de comida se pueden usar en este menú\ndel club y también en ¡Tocar!",
+    "background": "ffe901",
+    "line_height": 15
+   }
+  ]
+ },
+ "sel_tea_item_tutorial_2_kiridashi.uvr": {
+  "style": {
+   "color": "ffffff",
+   "outline": "010101",
+   "outline_px": 1
+  },
+  "rects": [
+   {
+    "rect": [
+     37,
+     26,
+     332,
+     45
+    ],
+    "text": "Los objetos que lleves a ¡Tocar! se usan con L o R,\ny su efecto dura un tiempo.",
+    "background": "ffe901",
+    "line_height": 15
+   },
+   {
+    "rect": [
+     66,
+     137,
+     76,
+     30
+    ],
+    "text": "Objeto que\nllevas",
+    "bubble": [
+     -11,
+     -13,
+     98,
+     56
+    ],
+    "color": "60e0a0",
+    "align": "center",
+    "line_height": 13,
+    "bubble_oval": [
+     -5,
+     1,
+     86,
+     36
+    ]
+   }
+  ]
+ },
+ "sel_tea_item_tutorial_3_kiridashi.uvr": {
+  "style": {
+   "color": "ffffff",
+   "outline": "010101",
+   "outline_px": 1
+  },
+  "rects": [
+   {
+    "rect": [
+     37,
+     26,
+     332,
+     45
+    ],
+    "text": "Los objetos tienen efectos muy variados.\n¡Prueba cosas distintas!",
+    "background": "ffe901",
+    "line_height": 15
+   },
+   {
+    "rect": [
+     132,
+     83,
+     177,
+     28
+    ],
+    "text": "Aparecen más notas.\n¡Úsalo bien para puntuar alto!",
+    "erase": [
+     -3,
+     0,
+     180,
+     28
+    ],
+    "background": "ffffff",
+    "color": "000000",
+    "outline": null,
+    "line_height": 13
+   },
+   {
+    "rect": [
+     132,
+     120,
+     177,
+     28
+    ],
+    "text": "Aparecen menos notas.\n¡Ideal para las partes difíciles!",
+    "erase": [
+     -3,
+     0,
+     180,
+     28
+    ],
+    "background": "ffffff",
+    "color": "000000",
+    "outline": null,
+    "line_height": 13
+   },
+   {
+    "rect": [
+     132,
+     157,
+     177,
+     29
+    ],
+    "text": "Es más fácil mantener el combo.\nPara cuando no hay manera.",
+    "erase": [
+     -3,
+     0,
+     180,
+     29
+    ],
+    "background": "ffffff",
+    "color": "000000",
+    "outline": null,
+    "line_height": 13
+   }
+  ]
+ },
+ "sel_tea_tokei_tutorial_1_kiridashi.uvr": {
+  "style": {
+   "color": "ffffff",
+   "outline": "010101",
+   "outline_px": 1
+  },
+  "rects": [
+   {
+    "rect": [
+     37,
+     26,
+     332,
+     45
+    ],
+    "text": "En el modo ¡Reloj!, ¡los personajes te dicen la hora!\nUna monada de reloj de mesa.",
+    "background": "ffe901",
+    "line_height": 15
+   },
+   {
+    "rect": [
+     25,
+     145,
+     100,
+     34
+    ],
+    "text": "Muestra la hora\ndel sistema",
+    "bubble": [
+     -17,
+     -27,
+     134,
+     76
+    ],
+    "color": "fe9201",
+    "align": "center",
+    "line_height": 13
+   }
+  ]
+ },
+ "sel_tea_tokei_tutorial_2_kiridashi.uvr": {
+  "style": {
+   "color": "ffffff",
+   "outline": "010101",
+   "outline_px": 1
+  },
+  "rects": [
+   {
+    "rect": [
+     37,
+     26,
+     332,
+     45
+    ],
+    "text": "¡Hay 8 personajes para elegir, o uno al azar!\nElige a tu favorita y personalízalo.",
+    "background": "ffe901",
+    "line_height": 15
+   }
+  ]
+ },
+ "sel_tea_tokei_tutorial_3_kiridashi.uvr": {
+  "style": {
+   "color": "ffffff",
+   "outline": "010101",
+   "outline_px": 1
+  },
+  "rects": [
+   {
+    "rect": [
+     37,
+     26,
+     332,
+     45
+    ],
+    "text": "¡También hay alarma! Te avisa cuando llega la hora.\nLa voz quizá cambie según la hora y el personaje...",
+    "background": "ffe901",
+    "line_height": 15
+   },
+   {
+    "rect": [
+     235,
+     145,
+     134,
+     40
+    ],
+    "text": "Si la pantalla te\ndeslumbra, usa el\nmodo descanso.",
+    "erase": [
+     -3,
+     0,
+     137,
+     40
+    ],
+    "background": "ffffff",
+    "color": "000000",
+    "outline": null,
+    "line_height": 13
+   },
+   {
+    "rect": [
+     168,
+     84,
+     124,
+     34
+    ],
+    "text": "¡Activa la alarma\ny pon la hora!",
+    "bubble": [
+     -20,
+     -13,
+     172,
+     72
+    ],
+    "color": "b4f03c",
+    "align": "center",
+    "line_height": 13
+   }
+  ]
+ },
+ "sel_tea_tokei_tutorial_4_kiridashi.uvr": {
+  "style": {
+   "color": "ffffff",
+   "outline": "010101",
+   "outline_px": 1
+  },
+  "rects": [
+   {
+    "rect": [
+     37,
+     26,
+     332,
+     45
+    ],
+    "text": "Si configuras tu cumpleaños,\n¡quizá pase algo bueno!",
+    "background": "ffe901",
+    "line_height": 15
+   }
+  ]
+ },
+ "sel_tea_tushin_tutorial_1_kiridashi.uvr": {
+  "style": {
+   "color": "ffffff",
+   "outline": "010101",
+   "outline_px": 1
+  },
+  "rects": [
+   {
+    "rect": [
+     37,
+     26,
+     332,
+     45
+    ],
+    "text": "En ¡Conectar!, elige si formas una banda como líder\no si te unes a una como miembro.",
+    "background": "ffea00",
+    "line_height": 15
+   }
+  ]
+ },
+ "sel_tea_tushin_tutorial_2_kiridashi.uvr": {
+  "style": {
+   "color": "ffffff",
+   "outline": "010101",
+   "outline_px": 1
+  },
+  "rects": [
+   {
+    "rect": [
+     37,
+     26,
+     332,
+     45
+    ],
+    "text": "Los iconos que salen al tocar son la tensión de los demás.\nSi la de todos baja demasiado, la actuación termina.",
+    "background": "ffe901",
+    "line_height": 15
+   },
+   {
+    "rect": [
+     42,
+     83,
+     140,
+     22
+    ],
+    "text": "Tensión de los demás",
+    "background": "d22247",
+    "color": "b4f03c",
+    "align": "center"
+   },
+   {
+    "rect": [
+     208,
+     127,
+     26,
+     20
+    ],
+    "text": "Alta",
+    "background": "d22247",
+    "color": "ff6a20",
+    "align": "center"
+   },
+   {
+    "rect": [
+     355,
+     127,
+     36,
+     20
+    ],
+    "text": "Baja",
+    "background": "d22247",
+    "color": "20dcdd",
+    "align": "center"
+   },
+   {
+    "rect": [
+     40,
+     170,
+     330,
+     19
+    ],
+    "text": "¡Colaborad para que el concierto salga bien!",
+    "background": "d22247",
+    "outline": "9a1838",
+    "outline_px": 1,
+    "align": "center"
+   }
+  ]
+ },
+ "sel_tea_tushin_tutorial_3_kiridashi.uvr": {
+  "style": {
+   "color": "ffffff",
+   "outline": "010101",
+   "outline_px": 1
+  },
+  "rects": [
+   {
+    "rect": [
+     37,
+     26,
+     332,
+     45
+    ],
+    "text": "Si aparece un corazón en pantalla al tocar, ¡es una\noportunidad extra! Entras en el modo \"Cagayake!\".",
+    "background": "ffe901",
+    "line_height": 15
+   },
+   {
+    "rect": [
+     28,
+     86,
+     104,
+     36
+    ],
+    "text": "¡El combo de todos\nllena el corazón!",
+    "bubble": [
+     -16,
+     -14,
+     140,
+     84
+    ],
+    "color": "60e0a0",
+    "align": "center",
+    "line_height": 13
+   },
+   {
+    "rect": [
+     270,
+     140,
+     112,
+     34
+    ],
+    "text": "¡Bonus de puntos\nsegún lo lleno!",
+    "bubble": [
+     -12,
+     -27,
+     135,
+     80
+    ],
+    "color": "ffd000",
+    "align": "center",
+    "line_height": 13
+   }
+  ]
+ },
+ "sel_tea_tushin_tutorial_4_kiridashi.uvr": {
+  "style": {
+   "color": "ffffff",
+   "outline": "010101",
+   "outline_px": 1
+  },
+  "rects": [
+   {
+    "rect": [
+     37,
+     26,
+     332,
+     45
+    ],
+    "text": "En ¡Conectar!, en lugar del MC de ¡Tocar!,\ntodos los miembros hacen un \"MC de banda\".",
+    "background": "ffe901",
+    "line_height": 15
+   },
+   {
+    "rect": [
+     40,
+     95,
+     112,
+     36
+    ],
+    "text": "¡El MC de banda\ntiene de 2 a 5 frases!",
+    "bubble": [
+     -16,
+     -15,
+     142,
+     78
+    ],
+    "color": "b4f03c",
+    "align": "center",
+    "line_height": 13
+   },
+   {
+    "rect": [
+     270,
+     113,
+     92,
+     40
+    ],
+    "text": "¡Si todos pulsan,\nsale bien!",
+    "bubble": [
+     -14,
+     -9,
+     116,
+     74
+    ],
+    "color": "ffd000",
+    "align": "center",
+    "line_height": 13
+   }
+  ]
+ },
+ "sel_tea_tushin_tutorial_5_kiridashi.uvr": {
+  "style": {
+   "color": "ffffff",
+   "outline": "010101",
+   "outline_px": 1
+  },
+  "rects": [
+   {
+    "rect": [
+     37,
+     26,
+     332,
+     45
+    ],
+    "text": "El resultado de ¡Conectar! depende de la \"puntuación\nde banda\", que refleja cómo toca cada miembro.",
+    "background": "ffe901",
+    "line_height": 15
+   },
+   {
+    "rect": [
+     234,
+     103,
+     145,
+     66
+    ],
+    "text": "También consigues trajes\ny desbloqueas modos: si\nte atascas tú solo,\n¡juega con amigos!",
+    "erase": [
+     -3,
+     0,
+     148,
+     66
+    ],
+    "background": "ffffff",
+    "color": "000000",
+    "outline": null,
+    "line_height": 13
+   }
+  ]
+ },
+ "sel_tea_utaou_tutorial_1_kiridashi.uvr": {
+  "style": {
+   "color": "ffffff",
+   "outline": "010101",
+   "outline_px": 1
+  },
+  "rects": [
+   {
+    "rect": [
+     37,
+     26,
+     332,
+     33
+    ],
+    "text": "Primero, elige la canción y el escenario del vídeo.",
+    "background": "ffe901",
+    "line_height": 15
+   }
+  ]
+ },
+ "sel_tea_utaou_tutorial_2_kiridashi.uvr": {
+  "style": {
+   "color": "ffffff",
+   "outline": "010101",
+   "outline_px": 1
+  },
+  "rects": [
+   {
+    "rect": [
+     37,
+     26,
+     332,
+     33
+    ],
+    "text": "Después, registra los materiales que usarás.",
+    "background": "ffe901",
+    "line_height": 15
+   },
+   {
+    "rect": [
+     272,
+     98,
+     112,
+     32
+    ],
+    "text": "¡Elige hasta que\nse llene la barra!",
+    "bubble": [
+     -13,
+     -12,
+     140,
+     70
+    ],
+    "color": "ffd000",
+    "align": "center",
+    "line_height": 13,
+    "bubble_oval": [
+     -6,
+     -4,
+     126,
+     33
+    ]
+   }
+  ]
+ },
+ "sel_tea_utaou_tutorial_3_kiridashi.uvr": {
+  "style": {
+   "color": "ffffff",
+   "outline": "010101",
+   "outline_px": 1
+  },
+  "rects": [
+   {
+    "rect": [
+     37,
+     26,
+     332,
+     33
+    ],
+    "text": "¡Con los materiales elegidos, a editar! Colócalos\nsiguiendo el desarrollo de la canción.",
+    "background": "ffe901",
+    "line_height": 15
+   },
+   {
+    "rect": [
+     32,
+     113,
+     56,
+     20
+    ],
+    "text": "Material",
+    "bubble": [
+     -9,
+     -9,
+     71,
+     38
+    ],
+    "color": "ffd000",
+    "align": "center",
+    "line_height": 13
+   },
+   {
+    "rect": [
+     170,
+     157,
+     62,
+     17
+    ],
+    "text": "Canción",
+    "inpaint": [
+     0,
+     0,
+     62,
+     17
+    ],
+    "color": "ffe000",
+    "align": "center"
+   }
+  ]
+ },
+ "sel_tea_utaou_tutorial_4_kiridashi.uvr": {
+  "style": {
+   "color": "ffffff",
+   "outline": "010101",
+   "outline_px": 1
+  },
+  "rects": [
+   {
+    "rect": [
+     37,
+     26,
+     332,
+     45
+    ],
+    "text": "Pon el cursor donde quieras colocar el material\ny elige qué insertar.",
+    "background": "ffe901",
+    "line_height": 15,
+    "erase": [
+     0,
+     0,
+     332,
+     39
+    ]
+   },
+   {
+    "rect": [
+     112,
+     72,
+     120,
+     46
+    ],
+    "text": "Pon el cursor\ndonde quieras\ny pulsa ○",
+    "bubble": [
+     -14,
+     -9,
+     148,
+     66
+    ],
+    "color": "ffd000",
+    "align": "center",
+    "line_height": 13
+   },
+   {
+    "rect": [
+     262,
+     147,
+     128,
+     40
+    ],
+    "text": "¡Elige entre los\nmovimientos\nregistrados!",
+    "bubble": [
+     -16,
+     -11,
+     158,
+     60
+    ],
+    "color": "20dcdd",
+    "align": "center",
+    "line_height": 13
+   }
+  ]
+ },
+ "sel_tea_utaou_tutorial_5_kiridashi.uvr": {
+  "style": {
+   "color": "ffffff",
+   "outline": "010101",
+   "outline_px": 1
+  },
+  "rects": [
+   {
+    "rect": [
+     37,
+     26,
+     332,
+     45
+    ],
+    "text": "¡Pulsa ○ otra vez y quedará colocado!\nPuedes cambiar la posición después.",
+    "background": "ffe901",
+    "line_height": 15
+   },
+   {
+    "rect": [
+     102,
+     142,
+     48,
+     16
+    ],
+    "text": "Duración",
+    "bubble": [
+     -10,
+     -8,
+     68,
+     37
+    ],
+    "color": "fe9201",
+    "align": "center",
+    "line_height": 13
+   },
+   {
+    "rect": [
+     244,
+     133,
+     146,
+     34
+    ],
+    "text": "¡Puedes reajustarlo\naunque ya esté puesto!",
+    "bubble": [
+     -18,
+     -19,
+     178,
+     65
+    ],
+    "color": "b4f03c",
+    "align": "center",
+    "line_height": 13,
+    "bubble_oval": [
+     -11,
+     -4,
+     168,
+     41
+    ]
+   }
+  ]
+ },
+ "sel_tea_utaou_tutorial_6_kiridashi.uvr": {
+  "style": {
+   "color": "ffffff",
+   "outline": "010101",
+   "outline_px": 1
+  },
+  "rects": [
+   {
+    "rect": [
+     37,
+     26,
+     332,
+     45
+    ],
+    "text": "Algunos materiales permiten cambiar su duración.\nOjo: hay cosas que no se pueden poner a la vez.",
+    "background": "ffe901",
+    "line_height": 15
+   },
+   {
+    "rect": [
+     100,
+     150,
+     100,
+     34
+    ],
+    "text": "¡También cambias\nla duración!",
+    "bubble": [
+     -12,
+     -14,
+     126,
+     58
+    ],
+    "color": "ffd000",
+    "align": "center",
+    "line_height": 13
+   },
+   {
+    "rect": [
+     266,
+     150,
+     122,
+     36
+    ],
+    "text": "En las zonas moradas\nno se pone material",
+    "bubble": [
+     -16,
+     -14,
+     152,
+     60
+    ],
+    "color": "b4f03c",
+    "align": "center",
+    "line_height": 13,
+    "bubble_oval": [
+     -9,
+     2,
+     140,
+     37
+    ]
+   }
+  ]
+ },
+ "sel_option.uvr": {
+  "style": {
+   "color": "auto",
+   "outline": "auto",
+   "align": "center",
+   "bold": true,
+   "outline_px": 2,
+   "spacing": 1
+  },
+  "sprites": {
+   "0x9dd": {
+    "text": "Perfil"
+   },
+   "0x9de": {
+    "text": "Sonido"
+   },
+   "0x9df": {
+    "text": "Instalar"
+   },
+   "0x9e0": {
+    "text": "Sonido botón"
+   },
+   "0x9e1": {
+    "text": "Autoguardado"
+   },
+   "0x9e2": {
+    "text": "Velocidad texto"
+   },
+   "0x9e5": {
+    "text": "Normal"
+   },
+   "0x9e6": {
+    "text": "Lenta"
+   },
+   "0x9e7": {
+    "text": "Rápida"
+   },
+   "0x9e8": {
+    "text": "Título"
+   },
+   "0x9ee": {
+    "text": "Nombre"
+   },
+   "0x9f9": {
+    "text": "Música",
+    "bold": false,
+    "outline_px": 1,
+    "spacing": 0
+   },
+   "0x9fc": {
+    "text": "Efectos",
+    "bold": false,
+    "outline_px": 1,
+    "spacing": 0
+   },
+   "0x9fa": {
+    "text": "Mi parte",
+    "bold": false,
+    "outline_px": 1,
+    "spacing": 0
+   },
+   "0x9fb": {
+    "text": "Las demás",
+    "bold": false,
+    "outline_px": 1,
+    "spacing": 0
+   },
+   "0x9fd": {
+    "text": "Voces",
+    "bold": false,
+    "outline_px": 1,
+    "spacing": 0
+   },
+   "0x9fe": {
+    "text": "¡Ajustes!",
+    "color": "df163a",
+    "outline": null,
+    "bold": true,
+    "scale": 1.05,
+    "spacing": 0,
+    "letter_colors": [
+     "df163a",
+     "59b939",
+     "61beb7",
+     "63539b",
+     "ff84a4"
+    ]
+   },
+   "0xa07": {
+    "text": "Elegir título"
+   }
+  }
+ },
+ "sel_music_bar_title.uvr": {
+  "style": {
+   "color": "auto",
+   "outline": "auto",
+   "align": "center",
+   "bold": true,
+   "scale": 1.3
+  },
+  "sprites": {
+   "0xada": {
+    "text": "Al azar",
+    "gradient": null,
+    "color": "ff0000",
+    "outline": "fffbd3",
+    "outline_px": 2,
+    "outline2": null
+   },
+   "0xadb": {
+    "text": "Fuwa Fuwa Time",
+    "gradient": [
+     "6692af",
+     "8ecaf3"
+    ],
+    "color": "8ecaf3",
+    "outline": "000000",
+    "outline_px": 2,
+    "outline2": null
+   },
+   "0xade": {
+    "text": "Fude Pen ~Ball Pen~",
+    "gradient": null,
+    "color": "ffffff",
+    "outline": "000000",
+    "outline_px": 2,
+    "outline2": null
+   },
+   "0xadf": {
+    "text": "Watashi no Koi wa Hotchkiss",
+    "gradient": null,
+    "color": "f80080",
+    "outline": "f8f8f8",
+    "outline_px": 2,
+    "outline2": "808080",
+    "outline2_px": 1
+   },
+   "0xae0": {
+    "text": "Curry Nochi Rice",
+    "gradient": null,
+    "color": "ff9c02",
+    "outline": "000000",
+    "outline_px": 2,
+    "outline2": null
+   },
+   "0xae1": {
+    "text": "Gitah ni Kubittake",
+    "gradient": [
+     "f8d898",
+     "f81088"
+    ],
+    "outline": "303030",
+    "outline_px": 1,
+    "outline2": null
+   },
+   "0xae3": {
+    "text": "Mezase Happy 100%↑↑↑",
+    "gradient": [
+     "f0c830",
+     "f86800"
+    ],
+    "outline": "f8f8f8",
+    "outline_px": 2,
+    "outline2": "000000",
+    "outline2_px": 1
+   },
+   "0xae5": {
+    "text": "Watashi wa Watashi no Michi o Iku",
+    "gradient": [
+     "d8f808",
+     "00d8f0"
+    ],
+    "outline": "000000",
+    "outline_px": 2,
+    "outline2": null
+   },
+   "0xae7": {
+    "text": "Jajauma Way To Go",
+    "gradient": null,
+    "color": "b098f8",
+    "outline": "000000",
+    "outline_px": 2,
+    "outline2": null
+   },
+   "0xae8": {
+    "text": "Dear My Keys ~Kenban no Mahou~",
+    "gradient": null,
+    "color": "f8f8f8",
+    "outline": "e87078",
+    "outline_px": 2,
+    "outline2": null
+   },
+   "0xaea": {
+    "text": "\"Let's Go\"",
+    "gradient": null,
+    "color": "f80000",
+    "outline": "f8f8d0",
+    "outline_px": 2,
+    "outline2": "000000",
+    "outline2_px": 1
+   },
+   "0xaeb": {
+    "text": "Girly Storm Shissou Stick",
+    "gradient": [
+     "e8f000",
+     "f87810"
+    ],
+    "outline": "000000",
+    "outline_px": 2,
+    "outline2": null
+   }
+  }
+ },
+ "sel_item_song_03_kiridashi.uvr": {
+  "style": {
+   "color": "auto",
+   "outline": "auto",
+   "align": "center",
+   "bold": true,
+   "scale": 1.3
+  },
+  "sprites": {
+   "0xaa6": {
+    "text": "Fuwa Fuwa Time",
+    "gradient": [
+     "6692af",
+     "8ecaf3"
+    ],
+    "color": "8ecaf3",
+    "outline": "000000",
+    "outline_px": 2,
+    "outline2": null,
+    "scale": 1.6
+   }
+  }
+ },
+ "sel_item_song_04_kiridashi.uvr": {
+  "style": {
+   "color": "auto",
+   "outline": "auto",
+   "align": "center",
+   "bold": true,
+   "scale": 1.3
+  },
+  "sprites": {
+   "0xaa7": {
+    "text": "Watashi no Koi wa Hotchkiss",
+    "gradient": null,
+    "color": "f80080",
+    "outline": "f8f8f8",
+    "outline_px": 2,
+    "outline2": "808080",
+    "outline2_px": 1,
+    "scale": 1.6
+   }
+  }
+ },
+ "sel_item_song_05_kiridashi.uvr": {
+  "style": {
+   "color": "auto",
+   "outline": "auto",
+   "align": "center",
+   "bold": true,
+   "scale": 1.3
+  },
+  "sprites": {
+   "0xaa8": {
+    "text": "Fude Pen ~Ball Pen~",
+    "gradient": null,
+    "color": "ffffff",
+    "outline": "000000",
+    "outline_px": 2,
+    "outline2": null,
+    "scale": 1.6
+   }
+  }
+ },
+ "sel_item_song_06_kiridashi.uvr": {
+  "style": {
+   "color": "auto",
+   "outline": "auto",
+   "align": "center",
+   "bold": true,
+   "scale": 1.3
+  },
+  "sprites": {
+   "0xaa9": {
+    "text": "Curry Nochi Rice",
+    "gradient": null,
+    "color": "ff9c02",
+    "outline": "000000",
+    "outline_px": 2,
+    "outline2": null,
+    "scale": 1.6
+   }
+  }
+ },
+ "sel_item_song_07_kiridashi.uvr": {
+  "style": {
+   "color": "auto",
+   "outline": "auto",
+   "align": "center",
+   "bold": true,
+   "scale": 1.3
+  },
+  "sprites": {
+   "0xaaa": {
+    "text": "\"Let's Go\"",
+    "gradient": null,
+    "color": "f80000",
+    "outline": "f8f8d0",
+    "outline_px": 2,
+    "outline2": "000000",
+    "outline2_px": 1,
+    "scale": 1.6
+   }
+  }
+ },
+ "sel_item_song_10_kiridashi.uvr": {
+  "style": {
+   "color": "auto",
+   "outline": "auto",
+   "align": "center",
+   "bold": true,
+   "scale": 1.3
+  },
+  "sprites": {
+   "0xaad": {
+    "text": "Gitah ni Kubittake",
+    "gradient": [
+     "f8d898",
+     "f81088"
+    ],
+    "outline": "303030",
+    "outline_px": 1,
+    "outline2": null,
+    "scale": 1.6
+   }
+  }
+ },
+ "sel_item_song_14_kiridashi.uvr": {
+  "style": {
+   "color": "auto",
+   "outline": "auto",
+   "align": "center",
+   "bold": true,
+   "scale": 1.3
+  },
+  "sprites": {
+   "0xab1": {
+    "text": "Jajauma Way To Go",
+    "gradient": null,
+    "color": "b098f8",
+    "outline": "000000",
+    "outline_px": 2,
+    "outline2": null,
+    "scale": 1.6
+   }
+  }
+ },
+ "sel_item_song_15_kiridashi.uvr": {
+  "style": {
+   "color": "auto",
+   "outline": "auto",
+   "align": "center",
+   "bold": true,
+   "scale": 1.3
+  },
+  "sprites": {
+   "0xab2": {
+    "text": "Watashi wa Watashi no Michi o Iku",
+    "gradient": [
+     "d8f808",
+     "00d8f0"
+    ],
+    "outline": "000000",
+    "outline_px": 2,
+    "outline2": null,
+    "scale": 1.6
+   }
+  }
+ },
+ "sel_item_song_16_kiridashi.uvr": {
+  "style": {
+   "color": "auto",
+   "outline": "auto",
+   "align": "center",
+   "bold": true,
+   "scale": 1.3
+  },
+  "sprites": {
+   "0xab3": {
+    "text": "Dear My Keys ~Kenban no Mahou~",
+    "gradient": null,
+    "color": "f8f8f8",
+    "outline": "e87078",
+    "outline_px": 2,
+    "outline2": null,
+    "scale": 1.6
+   }
+  }
+ },
+ "sel_item_song_18_kiridashi.uvr": {
+  "style": {
+   "color": "auto",
+   "outline": "auto",
+   "align": "center",
+   "bold": true,
+   "scale": 1.3
+  },
+  "sprites": {
+   "0xab5": {
+    "text": "Girly Storm Shissou Stick",
+    "gradient": [
+     "e8f000",
+     "f87810"
+    ],
+    "outline": "000000",
+    "outline_px": 2,
+    "outline2": null,
+    "scale": 1.6
+   }
+  }
+ },
+ "sel_item_song_19_kiridashi.uvr": {
+  "style": {
+   "color": "auto",
+   "outline": "auto",
+   "align": "center",
+   "bold": true,
+   "scale": 1.3
+  },
+  "sprites": {
+   "0xab6": {
+    "text": "Mezase Happy 100%↑↑↑",
+    "gradient": [
+     "f0c830",
+     "f86800"
+    ],
+    "outline": "f8f8f8",
+    "outline_px": 2,
+    "outline2": "000000",
+    "outline2_px": 1,
+    "scale": 1.6
+   }
+  }
+ },
+ "sel_chara_song_kiridashi.uvr": {
+  "style": {
+   "color": "auto",
+   "outline": "auto",
+   "align": "center",
+   "bold": true,
+   "scale": 1.3
+  },
+  "sprites": {
+   "0x7fb": {
+    "text": "Fuwa Fuwa Time",
+    "gradient": [
+     "6692af",
+     "8ecaf3"
+    ],
+    "color": "8ecaf3",
+    "outline": "000000",
+    "outline_px": 2,
+    "outline2": null,
+    "scale": 1.0
+   },
+   "0x7fc": {
+    "text": "Watashi no Koi wa Hotchkiss",
+    "gradient": null,
+    "color": "f80080",
+    "outline": "f8f8f8",
+    "outline_px": 2,
+    "outline2": "808080",
+    "outline2_px": 1,
+    "scale": 1.0
+   },
+   "0x7fd": {
+    "text": "Fude Pen ~Ball Pen~",
+    "gradient": null,
+    "color": "ffffff",
+    "outline": "000000",
+    "outline_px": 2,
+    "outline2": null,
+    "scale": 1.0
+   },
+   "0x7fe": {
+    "text": "Curry Nochi Rice",
+    "gradient": null,
+    "color": "ff9c02",
+    "outline": "000000",
+    "outline_px": 2,
+    "outline2": null,
+    "scale": 1.0
+   },
+   "0x7ff": {
+    "text": "\"Let's Go\"",
+    "gradient": null,
+    "color": "f80000",
+    "outline": "f8f8d0",
+    "outline_px": 2,
+    "outline2": "000000",
+    "outline2_px": 1,
+    "scale": 1.0
+   },
+   "0x802": {
+    "text": "Gitah ni Kubittake",
+    "gradient": [
+     "f8d898",
+     "f81088"
+    ],
+    "outline": "303030",
+    "outline_px": 1,
+    "outline2": null,
+    "scale": 1.0
+   },
+   "0x806": {
+    "text": "Jajauma Way To Go",
+    "gradient": null,
+    "color": "b098f8",
+    "outline": "000000",
+    "outline_px": 2,
+    "outline2": null,
+    "scale": 1.0
+   },
+   "0x807": {
+    "text": "Watashi wa Watashi no Michi o Iku",
+    "gradient": [
+     "d8f808",
+     "00d8f0"
+    ],
+    "outline": "000000",
+    "outline_px": 2,
+    "outline2": null,
+    "scale": 1.0
+   },
+   "0x808": {
+    "text": "Dear My Keys ~Kenban no Mahou~",
+    "gradient": null,
+    "color": "f8f8f8",
+    "outline": "e87078",
+    "outline_px": 2,
+    "outline2": null,
+    "scale": 1.0
+   },
+   "0x80a": {
+    "text": "Girly Storm Shissou Stick",
+    "gradient": [
+     "e8f000",
+     "f87810"
+    ],
+    "outline": "000000",
+    "outline_px": 2,
+    "outline2": null,
+    "scale": 1.0
+   },
+   "0x80b": {
+    "text": "Mezase Happy 100%↑↑↑",
+    "gradient": [
+     "f0c830",
+     "f86800"
+    ],
+    "outline": "f8f8f8",
+    "outline_px": 2,
+    "outline2": "000000",
+    "outline2_px": 1,
+    "scale": 1.0
+   }
+  }
+ },
+ "cp_result_song_kiridashi.uvr": {
+  "style": {
+   "color": "auto",
+   "outline": "auto",
+   "align": "center",
+   "bold": true,
+   "scale": 1.3
+  },
+  "sprites": {
+   "0x5bb": {
+    "text": "Fuwa Fuwa Time",
+    "gradient": [
+     "6692af",
+     "8ecaf3"
+    ],
+    "color": "8ecaf3",
+    "outline": "000000",
+    "outline_px": 2,
+    "outline2": null,
+    "scale": 1.0
+   },
+   "0x5bc": {
+    "text": "Watashi no Koi wa Hotchkiss",
+    "gradient": null,
+    "color": "f80080",
+    "outline": "f8f8f8",
+    "outline_px": 2,
+    "outline2": "808080",
+    "outline2_px": 1,
+    "scale": 1.0
+   },
+   "0x5bd": {
+    "text": "Fude Pen ~Ball Pen~",
+    "gradient": null,
+    "color": "ffffff",
+    "outline": "000000",
+    "outline_px": 2,
+    "outline2": null,
+    "scale": 1.0
+   },
+   "0x5be": {
+    "text": "Curry Nochi Rice",
+    "gradient": null,
+    "color": "ff9c02",
+    "outline": "000000",
+    "outline_px": 2,
+    "outline2": null,
+    "scale": 1.0
+   },
+   "0x5bf": {
+    "text": "\"Let's Go\"",
+    "gradient": null,
+    "color": "f80000",
+    "outline": "f8f8d0",
+    "outline_px": 2,
+    "outline2": "000000",
+    "outline2_px": 1,
+    "scale": 1.0
+   },
+   "0x5c2": {
+    "text": "Gitah ni Kubittake",
+    "gradient": [
+     "f8d898",
+     "f81088"
+    ],
+    "outline": "303030",
+    "outline_px": 1,
+    "outline2": null,
+    "scale": 1.0
+   },
+   "0x5c6": {
+    "text": "Jajauma Way To Go",
+    "gradient": null,
+    "color": "b098f8",
+    "outline": "000000",
+    "outline_px": 2,
+    "outline2": null,
+    "scale": 1.0
+   },
+   "0x5c7": {
+    "text": "Watashi wa Watashi no Michi o Iku",
+    "gradient": [
+     "d8f808",
+     "00d8f0"
+    ],
+    "outline": "000000",
+    "outline_px": 2,
+    "outline2": null,
+    "scale": 1.0
+   },
+   "0x5c8": {
+    "text": "Dear My Keys ~Kenban no Mahou~",
+    "gradient": null,
+    "color": "f8f8f8",
+    "outline": "e87078",
+    "outline_px": 2,
+    "outline2": null,
+    "scale": 1.0
+   },
+   "0x5ca": {
+    "text": "Girly Storm Shissou Stick",
+    "gradient": [
+     "e8f000",
+     "f87810"
+    ],
+    "outline": "000000",
+    "outline_px": 2,
+    "outline2": null,
+    "scale": 1.0
+   },
+   "0x5cb": {
+    "text": "Mezase Happy 100%↑↑↑",
+    "gradient": [
+     "f0c830",
+     "f86800"
+    ],
+    "outline": "f8f8f8",
+    "outline_px": 2,
+    "outline2": "000000",
+    "outline2_px": 1,
+    "scale": 1.0
+   }
+  }
+ },
+ "sel_utaou_song_kiridashi.uvr": {
+  "style": {
+   "color": "auto",
+   "outline": "auto",
+   "align": "center",
+   "bold": true,
+   "scale": 1.3
+  },
+  "sprites": {
+   "0xdff": {
+    "text": "Fuwa Fuwa Time",
+    "gradient": [
+     "6692af",
+     "8ecaf3"
+    ],
+    "color": "8ecaf3",
+    "outline": "000000",
+    "outline_px": 2,
+    "outline2": null,
+    "scale": 1.0
+   },
+   "0xe00": {
+    "text": "Watashi no Koi wa Hotchkiss",
+    "gradient": null,
+    "color": "f80080",
+    "outline": "f8f8f8",
+    "outline_px": 2,
+    "outline2": "808080",
+    "outline2_px": 1,
+    "scale": 1.0
+   },
+   "0xe01": {
+    "text": "Fude Pen ~Ball Pen~",
+    "gradient": null,
+    "color": "ffffff",
+    "outline": "000000",
+    "outline_px": 2,
+    "outline2": null,
+    "scale": 1.0
+   },
+   "0xe02": {
+    "text": "Curry Nochi Rice",
+    "gradient": null,
+    "color": "ff9c02",
+    "outline": "000000",
+    "outline_px": 2,
+    "outline2": null,
+    "scale": 1.0
+   },
+   "0xe03": {
+    "text": "\"Let's Go\"",
+    "gradient": null,
+    "color": "f80000",
+    "outline": "f8f8d0",
+    "outline_px": 2,
+    "outline2": "000000",
+    "outline2_px": 1,
+    "scale": 1.0
+   },
+   "0xe06": {
+    "text": "Gitah ni Kubittake",
+    "gradient": [
+     "f8d898",
+     "f81088"
+    ],
+    "outline": "303030",
+    "outline_px": 1,
+    "outline2": null,
+    "scale": 1.0
+   },
+   "0xe0a": {
+    "text": "Jajauma Way To Go",
+    "gradient": null,
+    "color": "b098f8",
+    "outline": "000000",
+    "outline_px": 2,
+    "outline2": null,
+    "scale": 1.0
+   },
+   "0xe0b": {
+    "text": "Watashi wa Watashi no Michi o Iku",
+    "gradient": [
+     "d8f808",
+     "00d8f0"
+    ],
+    "outline": "000000",
+    "outline_px": 2,
+    "outline2": null,
+    "scale": 1.0
+   },
+   "0xe0c": {
+    "text": "Dear My Keys ~Kenban no Mahou~",
+    "gradient": null,
+    "color": "f8f8f8",
+    "outline": "e87078",
+    "outline_px": 2,
+    "outline2": null,
+    "scale": 1.0
+   },
+   "0xe0e": {
+    "text": "Girly Storm Shissou Stick",
+    "gradient": [
+     "e8f000",
+     "f87810"
+    ],
+    "outline": "000000",
+    "outline_px": 2,
+    "outline2": null,
+    "scale": 1.0
+   },
+   "0xe0f": {
+    "text": "Mezase Happy 100%↑↑↑",
+    "gradient": [
+     "f0c830",
+     "f86800"
+    ],
+    "outline": "f8f8f8",
+    "outline_px": 2,
+    "outline2": "000000",
+    "outline2_px": 1,
+    "scale": 1.0
+   }
+  }
+ },
+ "sel_album_sou_bgm.uvr": {
+  "style": {
+   "color": "auto",
+   "outline": "auto",
+   "align": "center",
+   "bold": true,
+   "scale": 1.3
+  },
+  "sprites": {
+   "0x685": {
+    "text": "Una broma ligera",
+    "bold": true,
+    "gradient": null
+   },
+   "0x686": {
+    "text": "El sueño de aquel día",
+    "bold": true,
+    "gradient": null
+   },
+   "0x687": {
+    "text": "Por ti, despistado",
+    "bold": true,
+    "gradient": null
+   },
+   "0x688": {
+    "text": "Tarde tranquila",
+    "bold": true,
+    "gradient": null
+   },
+   "0x689": {
+    "text": "Azul brillante",
+    "bold": true,
+    "gradient": null
+   },
+   "0x68a": {
+    "text": "¡El as para llegar a tiempo!",
+    "bold": true,
+    "gradient": null
+   },
+   "0x68b": {
+    "text": "Nata, nata, nata",
+    "bold": true,
+    "gradient": null
+   },
+   "0x68d": {
+    "text": "La melancolía del olvidadizo",
+    "bold": true,
+    "gradient": null
+   },
+   "0x68e": {
+    "text": "Chiffon de lunares",
+    "bold": true,
+    "gradient": null
+   },
+   "0x692": {
+    "text": "Café con tres de azúcar",
+    "bold": true,
+    "gradient": null
+   },
+   "0x693": {
+    "text": "Kendama-kun",
+    "bold": true,
+    "gradient": null
+   },
+   "0x698": {
+    "text": "Fuwa Fuwa Time",
+    "gradient": [
+     "6692af",
+     "8ecaf3"
+    ],
+    "color": "8ecaf3",
+    "outline": "000000",
+    "outline_px": 2,
+    "outline2": null,
+    "scale": 1.1
+   },
+   "0x699": {
+    "text": "Watashi no Koi wa Hotchkiss",
+    "gradient": null,
+    "color": "f80080",
+    "outline": "f8f8f8",
+    "outline_px": 2,
+    "outline2": "808080",
+    "outline2_px": 1,
+    "scale": 1.1
+   },
+   "0x69a": {
+    "text": "Fude Pen ~Ball Pen~",
+    "gradient": null,
+    "color": "ffffff",
+    "outline": "000000",
+    "outline_px": 2,
+    "outline2": null,
+    "scale": 1.1
+   },
+   "0x69b": {
+    "text": "Curry Nochi Rice",
+    "gradient": null,
+    "color": "ff9c02",
+    "outline": "000000",
+    "outline_px": 2,
+    "outline2": null,
+    "scale": 1.1
+   },
+   "0x69c": {
+    "text": "\"Let's Go\"",
+    "gradient": null,
+    "color": "f80000",
+    "outline": "f8f8d0",
+    "outline_px": 2,
+    "outline2": "000000",
+    "outline2_px": 1,
+    "scale": 1.1
+   },
+   "0x69f": {
+    "text": "Gitah ni Kubittake",
+    "gradient": [
+     "f8d898",
+     "f81088"
+    ],
+    "outline": "303030",
+    "outline_px": 1,
+    "outline2": null,
+    "scale": 1.1
+   },
+   "0x6a3": {
+    "text": "Jajauma Way To Go",
+    "gradient": null,
+    "color": "b098f8",
+    "outline": "000000",
+    "outline_px": 2,
+    "outline2": null,
+    "scale": 1.1
+   },
+   "0x6a4": {
+    "text": "Watashi wa Watashi no Michi o Iku",
+    "gradient": [
+     "d8f808",
+     "00d8f0"
+    ],
+    "outline": "000000",
+    "outline_px": 2,
+    "outline2": null,
+    "scale": 1.1
+   },
+   "0x6a5": {
+    "text": "Dear My Keys ~Kenban no Mahou~",
+    "gradient": null,
+    "color": "f8f8f8",
+    "outline": "e87078",
+    "outline_px": 2,
+    "outline2": null,
+    "scale": 1.1
+   },
+   "0x6a7": {
+    "text": "Girly Storm Shissou Stick",
+    "gradient": [
+     "e8f000",
+     "f87810"
+    ],
+    "outline": "000000",
+    "outline_px": 2,
+    "outline2": null,
+    "scale": 1.1
+   },
+   "0x6a8": {
+    "text": "Mezase Happy 100%↑↑↑",
+    "gradient": [
+     "f0c830",
+     "f86800"
+    ],
+    "outline": "f8f8f8",
+    "outline_px": 2,
+    "outline2": "000000",
+    "outline2_px": 1,
+    "scale": 1.1
+   }
+  }
+ },
+ "sel_music_kiridashi.uvr": {
+  "style": {
+   "color": "df163a",
+   "outline": null,
+   "align": "center",
+   "bold": true,
+   "scale": 1.5,
+   "letter_colors": [
+    "df163a",
+    "59b939",
+    "61beb7",
+    "63539b",
+    "ff84a4"
+   ],
+   "gradient": null
+  },
+  "sprites": {
+   "0xb13": {
+    "text": "¡Tocar!"
+   },
+   "0xb27": {
+    "text": "¡Conectar!"
+   }
+  }
+ },
+ "sel_music_stage.uvr": {
+  "style": {
+   "color": "eedd44",
+   "outline": "000000",
+   "align": "center",
+   "bold": true,
+   "scale": 1.2,
+   "outline_px": 1,
+   "outline2": null,
+   "gradient": null
+  },
+  "sprites": {
+   "0xb28": {
+    "text": "Club"
+   },
+   "0xb29": {
+    "text": "Calle comercial"
+   },
+   "0xb2a": {
+    "text": "Auditorio"
+   },
+   "0xb2b": {
+    "text": "Parada de bus"
+   },
+   "0xb2c": {
+    "text": "Entrada"
+   },
+   "0xb2d": {
+    "text": "Sala de conciertos"
+   },
+   "0xb2e": {
+    "text": "Chalet de Mugi"
+   },
+   "0xb2f": {
+    "text": "Club al atardecer"
+   },
+   "0xb30": {
+    "text": "Rock Cliff"
+   },
+   "0xb31": {
+    "text": "White Stage"
+   },
+   "0xb32": {
+    "text": "Pink Rainbow"
+   },
+   "0xb33": {
+    "text": "Rolling Star"
+   },
+   "0xb34": {
+    "text": "Daydream"
+   },
+   "0xb35": {
+    "text": "Set AZUSA"
+   },
+   "0xb36": {
+    "text": "Lovely Room"
+   },
+   "0xb37": {
+    "text": "Colorful Box"
+   },
+   "0xb38": {
+    "text": "Big Drum"
+   },
+   "0xb39": {
+    "text": "Candy Light"
+   },
+   "0xb3a": {
+    "text": "Playa"
+   }
+  }
+ },
+ "sel_item_mongon_kiridashi.uvr": {
+  "style": {
+   "color": "ffffff",
+   "outline": "020202",
+   "align": "center",
+   "bold": true,
+   "outline_px": 1
+  },
+  "sprites": {
+   "0xa7c": {
+    "text": "Club"
+   },
+   "0xa7d": {
+    "text": "Calle comercial"
+   },
+   "0xa7e": {
+    "text": "Auditorio"
+   },
+   "0xa7f": {
+    "text": "Parada de bus"
+   },
+   "0xa80": {
+    "text": "Entrada"
+   },
+   "0xa81": {
+    "text": "Sala de conciertos"
+   },
+   "0xa82": {
+    "text": "Chalet de Mugi"
+   },
+   "0xa83": {
+    "text": "Club al atardecer"
+   },
+   "0xa84": {
+    "text": "Rock Cliff"
+   },
+   "0xa85": {
+    "text": "White Stage"
+   },
+   "0xa86": {
+    "text": "Pink Rainbow"
+   },
+   "0xa87": {
+    "text": "Rolling Star"
+   },
+   "0xa88": {
+    "text": "Daydream"
+   },
+   "0xa89": {
+    "text": "Set AZUSA"
+   },
+   "0xa8a": {
+    "text": "Lovely Room"
+   },
+   "0xa8b": {
+    "text": "Colorful Box"
+   },
+   "0xa8c": {
+    "text": "Big Drum"
+   },
+   "0xa8d": {
+    "text": "Candy Light"
+   },
+   "0xa8e": {
+    "text": "Playa"
+   },
+   "0xa98": {
+    "text": "No usar objetos",
+    "color": "101010",
+    "outline": null,
+    "bold": false
+   },
+   "0xa99": {
+    "text": "Los BAD no rompen el combo",
+    "color": "101010",
+    "outline": null,
+    "bold": false
+   },
+   "0xa9a": {
+    "text": "La tensión no baja",
+    "color": "101010",
+    "outline": null,
+    "bold": false
+   },
+   "0xa9b": {
+    "text": "Menos botones",
+    "color": "101010",
+    "outline": null,
+    "bold": false
+   },
+   "0xa9c": {
+    "text": "Más botones",
+    "color": "101010",
+    "outline": null,
+    "bold": false
+   },
+   "0xa9d": {
+    "text": "Más puntos, pero el juicio es más estricto",
+    "color": "101010",
+    "outline": null,
+    "bold": false
+   },
+   "0xa9e": {
+    "text": "El efecto especial sale siempre",
+    "color": "101010",
+    "outline": null,
+    "bold": false
+   },
+   "0xa9f": {
+    "text": "Toca solo",
+    "color": "101010",
+    "outline": null,
+    "bold": false
+   },
+   "0xaa0": {
+    "text": "¡Vale cualquier botón!",
+    "color": "101010",
+    "outline": null,
+    "bold": false
+   },
+   "0xaa1": {
+    "text": "Más botones hasta el final",
+    "color": "101010",
+    "outline": null,
+    "bold": false
+   },
+   "0xaa2": {
+    "text": "Partitura oculta",
+    "scale": 1.4
+   },
+   "0xa8f": {
+    "text": "Nada",
+    "scale": 1.6
+   },
+   "0xa90": {
+    "text": "Chocolate",
+    "scale": 1.6
+   },
+   "0xa91": {
+    "text": "Helado",
+    "scale": 1.6
+   },
+   "0xa92": {
+    "text": "Taiyaki",
+    "scale": 1.6
+   },
+   "0xa93": {
+    "text": "Pastel",
+    "scale": 1.6
+   },
+   "0xa94": {
+    "text": "Galletas",
+    "scale": 1.6
+   },
+   "0xa95": {
+    "text": "Tarta",
+    "scale": 1.6
+   },
+   "0xa96": {
+    "text": "Chucherías",
+    "scale": 1.6
+   },
+   "0xa97": {
+    "text": "Leche de fresa",
+    "scale": 1.6
+   }
+  }
+ },
+ "sel_item_etc_kiridashi.uvr": {
+  "style": {
+   "color": "ffffff",
+   "outline": "303030",
+   "align": "left",
+   "keep": 24,
+   "bold": true,
+   "scale": 1.1,
+   "outline_px": 1,
+   "gradient": null
+  },
+  "sprites": {
+   "0xa43": {
+    "text": "Elegir"
+   },
+   "0xa44": {
+    "text": "Aceptar"
+   },
+   "0xa45": {
+    "text": "Volver"
+   },
+   "0xa5b": {
+    "text": "¡Tocar!",
+    "color": "df163a",
+    "outline": null,
+    "bold": true,
+    "align": "center",
+    "scale": 1.5,
+    "letter_colors": [
+     "df163a",
+     "59b939",
+     "61beb7",
+     "63539b",
+     "ff84a4"
+    ],
+    "gradient": null,
+    "keep": 0
+   },
+   "0xa5f": {
+    "text": "¡Conectar!",
+    "color": "df163a",
+    "outline": null,
+    "bold": true,
+    "align": "center",
+    "scale": 1.5,
+    "letter_colors": [
+     "df163a",
+     "59b939",
+     "61beb7",
+     "63539b",
+     "ff84a4"
+    ],
+    "gradient": null,
+    "keep": 0
+   }
+  }
+ },
+ "sel_opt_tsu_shougou_001.uvr": {
+  "style": {
+   "color": "auto",
+   "outline": "auto",
+   "align": "left",
+   "bold": true
+  },
+  "sprites": {
+   "0xa20": {
+    "text": "Banda recién formada"
+   }
+  }
+ },
+ "cp_result_music_kiridashi.uvr": {
+  "style": {
+   "color": "auto",
+   "outline": "auto",
+   "align": "center"
+  },
+  "sprites": {
+   "0x592": {
+    "text": "Aporte",
+    "bold": true,
+    "scale": 1.6,
+    "align": "left"
+   },
+   "0x59e": {
+    "text": "¡Tocar!",
+    "color": "df163a",
+    "outline": null,
+    "bold": true,
+    "align": "center",
+    "scale": 1.5,
+    "letter_colors": [
+     "df163a",
+     "59b939",
+     "61beb7",
+     "63539b",
+     "ff84a4"
+    ],
+    "gradient": null
+   },
+   "0x5b8": {
+    "text": "¡Conectar!",
+    "color": "df163a",
+    "outline": null,
+    "bold": true,
+    "align": "center",
+    "scale": 1.5,
+    "letter_colors": [
+     "df163a",
+     "59b939",
+     "61beb7",
+     "63539b",
+     "ff84a4"
+    ],
+    "gradient": null
+   }
+  }
+ },
+ "cp_result_item_voice_kiridashi.uvr": {
+  "rects": [
+   {
+    "rect": [
+     150,
+     38,
+     212,
+     50
+    ],
+    "background": "d22247",
+    "color": "ffffff",
+    "outline": null,
+    "bold": true,
+    "align": "center",
+    "line_height": 18,
+    "scale": 1.15,
+    "text": "Voz conseguida:\n\"¡Me encanta K-ON!\""
+   }
+  ]
+ },
+ "sel_common_load_tape_kiridashi_2.uvr": {
+  "rects": [
+   {
+    "rect": [
+     194,
+     54,
+     100,
+     44
+    ],
+    "background": "e0fcf8",
+    "color": "202020",
+    "outline": null,
+    "align": "center",
+    "scale": 1.7,
+    "text": "¡Cargando!"
+   }
+  ]
+ },
+ "sel_common_load_tape_kiridashi_3.uvr": {
+  "rects": [
+   {
+    "rect": [
+     194,
+     54,
+     100,
+     44
+    ],
+    "background": "e0fcf8",
+    "color": "202020",
+    "outline": null,
+    "align": "center",
+    "scale": 1.7,
+    "text": "¡Cargando!"
+   }
+  ]
+ },
+ "cp_eff_filter_up.uvr": {
+  "style": {
+   "color": "auto",
+   "outline": "auto",
+   "align": "center",
+   "bold": true,
+   "scale": 2.0,
+   "outline_px": 2,
+   "spacing": 1
+  },
+  "sprites": {
+   "0x332": {
+    "text": "¡Sube la tensión!"
+   }
+  }
+ },
+ "cp_eff_filter_down.uvr": {
+  "style": {
+   "color": "auto",
+   "outline": "auto",
+   "align": "center",
+   "bold": true,
+   "scale": 2.0,
+   "outline_px": 2,
+   "spacing": 1
+  },
+  "sprites": {
+   "0x331": {
+    "text": "¡Baja la tensión!"
+   }
+  }
+ },
+ "sel_tea_item_kiridashi.uvr": {
+  "style": {
+   "color": "ffffff",
+   "outline": "303030",
+   "align": "center",
+   "bold": true,
+   "scale": 1.3,
+   "outline_px": 2,
+   "gradient": null
+  },
+  "sprites": {
+   "0xc57": {
+    "text": "Comida"
+   },
+   "0xc58": {
+    "text": "Objetos"
+   },
+   "0xc59": {
+    "text": "Muebles"
+   },
+   "0xc5a": {
+    "text": "Correo"
+   }
+  }
+ },
+ "sel_tea_item_koumoku_kiridashi.uvr": {
+  "style": {
+   "color": "ffffff",
+   "outline": "303030",
+   "align": "center",
+   "bold": true,
+   "outline_px": 1,
+   "gradient": null
+  },
+  "sprites": {
+   "0xcad": {
+    "text": "Yui"
+   },
+   "0xcae": {
+    "text": "Mio"
+   },
+   "0xcaf": {
+    "text": "Tsumugi"
+   },
+   "0xcb0": {
+    "text": "Ritsu"
+   },
+   "0xcb1": {
+    "text": "Azusa"
+   },
+   "0xcb2": {
+    "text": "Profe Sawako"
+   },
+   "0xcb3": {
+    "text": "Nodoka"
+   },
+   "0xcb4": {
+    "text": "Ui"
+   }
+  }
+ },
+ "sel_timer_widow_kiridashi_az.uvr": {
+  "style": {
+   "color": "auto",
+   "outline": "auto",
+   "align": "center",
+   "bold": true,
+   "gradient": null,
+   "spacing": 1
+  },
+  "rects": [
+   {
+    "rect": [
+     256,
+     0,
+     112,
+     16
+    ],
+    "text": "Personaje",
+    "align": "left"
+   },
+   {
+    "rect": [
+     256,
+     16,
+     112,
+     16
+    ],
+    "text": "Alarma",
+    "erase": [
+     0,
+     0,
+     68,
+     16
+    ],
+    "right": 44,
+    "align": "left"
+   },
+   {
+    "rect": [
+     256,
+     32,
+     112,
+     16
+    ],
+    "text": "Cumpleaños",
+    "align": "left"
+   },
+   {
+    "rect": [
+     368,
+     0,
+     112,
+     16
+    ],
+    "text": "Descanso",
+    "align": "left"
+   },
+   {
+    "rect": [
+     368,
+     16,
+     112,
+     16
+    ],
+    "text": "Salir de ¡Reloj!",
+    "align": "left"
+   },
+   {
+    "rect": [
+     368,
+     32,
+     112,
+     16
+    ],
+    "text": "Hora",
+    "align": "left"
+   },
+   {
+    "rect": [
+     256,
+     128,
+     64,
+     32
+    ],
+    "text": "Yui",
+    "scale": 1.35
+   },
+   {
+    "rect": [
+     320,
+     128,
+     64,
+     32
+    ],
+    "text": "Mio",
+    "scale": 1.35
+   },
+   {
+    "rect": [
+     384,
+     128,
+     64,
+     32
+    ],
+    "text": "Azusa",
+    "scale": 1.35
+   },
+   {
+    "rect": [
+     256,
+     160,
+     64,
+     32
+    ],
+    "text": "Sawako",
+    "scale": 1.35
+   },
+   {
+    "rect": [
+     320,
+     160,
+     64,
+     32
+    ],
+    "text": "Al azar",
+    "scale": 1.35
+   },
+   {
+    "rect": [
+     306,
+     340,
+     64,
+     32
+    ],
+    "text": "Tsumugi",
+    "scale": 1.35
+   },
+   {
+    "rect": [
+     370,
+     340,
+     64,
+     32
+    ],
+    "text": "Nodoka",
+    "scale": 1.35
+   },
+   {
+    "rect": [
+     434,
+     340,
+     64,
+     32
+    ],
+    "text": "Ui",
+    "scale": 1.35
+   },
+   {
+    "rect": [
+     306,
+     372,
+     64,
+     32
+    ],
+    "text": "Ritsu",
+    "scale": 1.35
+   }
+  ]
+ },
+ "sel_timer_moji_kiridashi_az.uvr": {
+  "style": {
+   "color": "ffffff",
+   "outline": "7a7a7a",
+   "outline_px": 1,
+   "align": "center",
+   "bold": true,
+   "scale": 1.2
+  },
+  "rects": [
+   {
+    "rect": [
+     160,
+     464,
+     32,
+     32
+    ],
+    "text": "Do"
+   },
+   {
+    "rect": [
+     192,
+     464,
+     32,
+     32
+    ],
+    "text": "Lu"
+   },
+   {
+    "rect": [
+     224,
+     464,
+     32,
+     32
+    ],
+    "text": "Ma"
+   },
+   {
+    "rect": [
+     256,
+     464,
+     32,
+     32
+    ],
+    "text": "Mi"
+   },
+   {
+    "rect": [
+     288,
+     464,
+     32,
+     32
+    ],
+    "text": "Ju"
+   },
+   {
+    "rect": [
+     320,
+     464,
+     32,
+     32
+    ],
+    "text": "Vi"
+   },
+   {
+    "rect": [
+     352,
+     464,
+     32,
+     32
+    ],
+    "text": "Sá"
+   }
+  ]
+ },
+ "sel_timer_widow_kiridashi_mi.uvr": {
+  "style": {
+   "color": "auto",
+   "outline": "auto",
+   "align": "center",
+   "bold": true,
+   "gradient": null,
+   "spacing": 1
+  },
+  "rects": [
+   {
+    "rect": [
+     256,
+     0,
+     112,
+     16
+    ],
+    "text": "Personaje",
+    "align": "left"
+   },
+   {
+    "rect": [
+     256,
+     16,
+     112,
+     16
+    ],
+    "text": "Alarma",
+    "erase": [
+     0,
+     0,
+     68,
+     16
+    ],
+    "right": 44,
+    "align": "left"
+   },
+   {
+    "rect": [
+     256,
+     32,
+     112,
+     16
+    ],
+    "text": "Cumpleaños",
+    "align": "left"
+   },
+   {
+    "rect": [
+     368,
+     0,
+     112,
+     16
+    ],
+    "text": "Descanso",
+    "align": "left"
+   },
+   {
+    "rect": [
+     368,
+     16,
+     112,
+     16
+    ],
+    "text": "Salir de ¡Reloj!",
+    "align": "left"
+   },
+   {
+    "rect": [
+     368,
+     32,
+     112,
+     16
+    ],
+    "text": "Hora",
+    "align": "left"
+   },
+   {
+    "rect": [
+     256,
+     128,
+     64,
+     32
+    ],
+    "text": "Yui",
+    "scale": 1.35
+   },
+   {
+    "rect": [
+     320,
+     128,
+     64,
+     32
+    ],
+    "text": "Mio",
+    "scale": 1.35
+   },
+   {
+    "rect": [
+     384,
+     128,
+     64,
+     32
+    ],
+    "text": "Azusa",
+    "scale": 1.35
+   },
+   {
+    "rect": [
+     256,
+     160,
+     64,
+     32
+    ],
+    "text": "Sawako",
+    "scale": 1.35
+   },
+   {
+    "rect": [
+     320,
+     160,
+     64,
+     32
+    ],
+    "text": "Al azar",
+    "scale": 1.35
+   },
+   {
+    "rect": [
+     306,
+     340,
+     64,
+     32
+    ],
+    "text": "Tsumugi",
+    "scale": 1.35
+   },
+   {
+    "rect": [
+     370,
+     340,
+     64,
+     32
+    ],
+    "text": "Nodoka",
+    "scale": 1.35
+   },
+   {
+    "rect": [
+     434,
+     340,
+     64,
+     32
+    ],
+    "text": "Ui",
+    "scale": 1.35
+   },
+   {
+    "rect": [
+     306,
+     372,
+     64,
+     32
+    ],
+    "text": "Ritsu",
+    "scale": 1.35
+   }
+  ]
+ },
+ "sel_timer_moji_kiridashi_mi.uvr": {
+  "style": {
+   "color": "ffffff",
+   "outline": "7a7a7a",
+   "outline_px": 1,
+   "align": "center",
+   "bold": true,
+   "scale": 1.2
+  },
+  "rects": [
+   {
+    "rect": [
+     160,
+     464,
+     32,
+     32
+    ],
+    "text": "Do"
+   },
+   {
+    "rect": [
+     192,
+     464,
+     32,
+     32
+    ],
+    "text": "Lu"
+   },
+   {
+    "rect": [
+     224,
+     464,
+     32,
+     32
+    ],
+    "text": "Ma"
+   },
+   {
+    "rect": [
+     256,
+     464,
+     32,
+     32
+    ],
+    "text": "Mi"
+   },
+   {
+    "rect": [
+     288,
+     464,
+     32,
+     32
+    ],
+    "text": "Ju"
+   },
+   {
+    "rect": [
+     320,
+     464,
+     32,
+     32
+    ],
+    "text": "Vi"
+   },
+   {
+    "rect": [
+     352,
+     464,
+     32,
+     32
+    ],
+    "text": "Sá"
+   }
+  ]
+ },
+ "sel_timer_widow_kiridashi_mu.uvr": {
+  "style": {
+   "color": "auto",
+   "outline": "auto",
+   "align": "center",
+   "bold": true,
+   "gradient": null,
+   "spacing": 1
+  },
+  "rects": [
+   {
+    "rect": [
+     256,
+     0,
+     112,
+     16
+    ],
+    "text": "Personaje",
+    "align": "left"
+   },
+   {
+    "rect": [
+     256,
+     16,
+     112,
+     16
+    ],
+    "text": "Alarma",
+    "erase": [
+     0,
+     0,
+     68,
+     16
+    ],
+    "right": 44,
+    "align": "left"
+   },
+   {
+    "rect": [
+     256,
+     32,
+     112,
+     16
+    ],
+    "text": "Cumpleaños",
+    "align": "left"
+   },
+   {
+    "rect": [
+     368,
+     0,
+     112,
+     16
+    ],
+    "text": "Descanso",
+    "align": "left"
+   },
+   {
+    "rect": [
+     368,
+     16,
+     112,
+     16
+    ],
+    "text": "Salir de ¡Reloj!",
+    "align": "left"
+   },
+   {
+    "rect": [
+     368,
+     32,
+     112,
+     16
+    ],
+    "text": "Hora",
+    "align": "left"
+   },
+   {
+    "rect": [
+     256,
+     128,
+     64,
+     32
+    ],
+    "text": "Yui",
+    "scale": 1.35
+   },
+   {
+    "rect": [
+     320,
+     128,
+     64,
+     32
+    ],
+    "text": "Mio",
+    "scale": 1.35
+   },
+   {
+    "rect": [
+     384,
+     128,
+     64,
+     32
+    ],
+    "text": "Azusa",
+    "scale": 1.35
+   },
+   {
+    "rect": [
+     256,
+     160,
+     64,
+     32
+    ],
+    "text": "Sawako",
+    "scale": 1.35
+   },
+   {
+    "rect": [
+     320,
+     160,
+     64,
+     32
+    ],
+    "text": "Al azar",
+    "scale": 1.35
+   },
+   {
+    "rect": [
+     306,
+     340,
+     64,
+     32
+    ],
+    "text": "Tsumugi",
+    "scale": 1.35
+   },
+   {
+    "rect": [
+     370,
+     340,
+     64,
+     32
+    ],
+    "text": "Nodoka",
+    "scale": 1.35
+   },
+   {
+    "rect": [
+     434,
+     340,
+     64,
+     32
+    ],
+    "text": "Ui",
+    "scale": 1.35
+   },
+   {
+    "rect": [
+     306,
+     372,
+     64,
+     32
+    ],
+    "text": "Ritsu",
+    "scale": 1.35
+   }
+  ]
+ },
+ "sel_timer_moji_kiridashi_mu.uvr": {
+  "style": {
+   "color": "ffffff",
+   "outline": "7a7a7a",
+   "outline_px": 1,
+   "align": "center",
+   "bold": true,
+   "scale": 1.2
+  },
+  "rects": [
+   {
+    "rect": [
+     160,
+     464,
+     32,
+     32
+    ],
+    "text": "Do"
+   },
+   {
+    "rect": [
+     192,
+     464,
+     32,
+     32
+    ],
+    "text": "Lu"
+   },
+   {
+    "rect": [
+     224,
+     464,
+     32,
+     32
+    ],
+    "text": "Ma"
+   },
+   {
+    "rect": [
+     256,
+     464,
+     32,
+     32
+    ],
+    "text": "Mi"
+   },
+   {
+    "rect": [
+     288,
+     464,
+     32,
+     32
+    ],
+    "text": "Ju"
+   },
+   {
+    "rect": [
+     320,
+     464,
+     32,
+     32
+    ],
+    "text": "Vi"
+   },
+   {
+    "rect": [
+     352,
+     464,
+     32,
+     32
+    ],
+    "text": "Sá"
+   }
+  ]
+ },
+ "sel_timer_widow_kiridashi_no.uvr": {
+  "style": {
+   "color": "auto",
+   "outline": "auto",
+   "align": "center",
+   "bold": true,
+   "gradient": null,
+   "spacing": 1
+  },
+  "rects": [
+   {
+    "rect": [
+     256,
+     0,
+     112,
+     16
+    ],
+    "text": "Personaje",
+    "align": "left"
+   },
+   {
+    "rect": [
+     256,
+     16,
+     112,
+     16
+    ],
+    "text": "Alarma",
+    "erase": [
+     0,
+     0,
+     68,
+     16
+    ],
+    "right": 44,
+    "align": "left"
+   },
+   {
+    "rect": [
+     256,
+     32,
+     112,
+     16
+    ],
+    "text": "Cumpleaños",
+    "align": "left"
+   },
+   {
+    "rect": [
+     368,
+     0,
+     112,
+     16
+    ],
+    "text": "Descanso",
+    "align": "left"
+   },
+   {
+    "rect": [
+     368,
+     16,
+     112,
+     16
+    ],
+    "text": "Salir de ¡Reloj!",
+    "align": "left"
+   },
+   {
+    "rect": [
+     368,
+     32,
+     112,
+     16
+    ],
+    "text": "Hora",
+    "align": "left"
+   },
+   {
+    "rect": [
+     256,
+     128,
+     64,
+     32
+    ],
+    "text": "Yui",
+    "scale": 1.35
+   },
+   {
+    "rect": [
+     320,
+     128,
+     64,
+     32
+    ],
+    "text": "Mio",
+    "scale": 1.35
+   },
+   {
+    "rect": [
+     384,
+     128,
+     64,
+     32
+    ],
+    "text": "Azusa",
+    "scale": 1.35
+   },
+   {
+    "rect": [
+     256,
+     160,
+     64,
+     32
+    ],
+    "text": "Sawako",
+    "scale": 1.35
+   },
+   {
+    "rect": [
+     320,
+     160,
+     64,
+     32
+    ],
+    "text": "Al azar",
+    "scale": 1.35
+   },
+   {
+    "rect": [
+     306,
+     340,
+     64,
+     32
+    ],
+    "text": "Tsumugi",
+    "scale": 1.35
+   },
+   {
+    "rect": [
+     370,
+     340,
+     64,
+     32
+    ],
+    "text": "Nodoka",
+    "scale": 1.35
+   },
+   {
+    "rect": [
+     434,
+     340,
+     64,
+     32
+    ],
+    "text": "Ui",
+    "scale": 1.35
+   },
+   {
+    "rect": [
+     306,
+     372,
+     64,
+     32
+    ],
+    "text": "Ritsu",
+    "scale": 1.35
+   }
+  ]
+ },
+ "sel_timer_moji_kiridashi_no.uvr": {
+  "style": {
+   "color": "ffffff",
+   "outline": "7a7a7a",
+   "outline_px": 1,
+   "align": "center",
+   "bold": true,
+   "scale": 1.2
+  },
+  "rects": [
+   {
+    "rect": [
+     160,
+     464,
+     32,
+     32
+    ],
+    "text": "Do"
+   },
+   {
+    "rect": [
+     192,
+     464,
+     32,
+     32
+    ],
+    "text": "Lu"
+   },
+   {
+    "rect": [
+     224,
+     464,
+     32,
+     32
+    ],
+    "text": "Ma"
+   },
+   {
+    "rect": [
+     256,
+     464,
+     32,
+     32
+    ],
+    "text": "Mi"
+   },
+   {
+    "rect": [
+     288,
+     464,
+     32,
+     32
+    ],
+    "text": "Ju"
+   },
+   {
+    "rect": [
+     320,
+     464,
+     32,
+     32
+    ],
+    "text": "Vi"
+   },
+   {
+    "rect": [
+     352,
+     464,
+     32,
+     32
+    ],
+    "text": "Sá"
+   }
+  ]
+ },
+ "sel_timer_widow_kiridashi_ri.uvr": {
+  "style": {
+   "color": "auto",
+   "outline": "auto",
+   "align": "center",
+   "bold": true,
+   "gradient": null,
+   "spacing": 1
+  },
+  "rects": [
+   {
+    "rect": [
+     256,
+     0,
+     112,
+     16
+    ],
+    "text": "Personaje",
+    "align": "left"
+   },
+   {
+    "rect": [
+     256,
+     16,
+     112,
+     16
+    ],
+    "text": "Alarma",
+    "erase": [
+     0,
+     0,
+     68,
+     16
+    ],
+    "right": 44,
+    "align": "left"
+   },
+   {
+    "rect": [
+     256,
+     32,
+     112,
+     16
+    ],
+    "text": "Cumpleaños",
+    "align": "left"
+   },
+   {
+    "rect": [
+     368,
+     0,
+     112,
+     16
+    ],
+    "text": "Descanso",
+    "align": "left"
+   },
+   {
+    "rect": [
+     368,
+     16,
+     112,
+     16
+    ],
+    "text": "Salir de ¡Reloj!",
+    "align": "left"
+   },
+   {
+    "rect": [
+     368,
+     32,
+     112,
+     16
+    ],
+    "text": "Hora",
+    "align": "left"
+   },
+   {
+    "rect": [
+     256,
+     128,
+     64,
+     32
+    ],
+    "text": "Yui",
+    "scale": 1.35
+   },
+   {
+    "rect": [
+     320,
+     128,
+     64,
+     32
+    ],
+    "text": "Mio",
+    "scale": 1.35
+   },
+   {
+    "rect": [
+     384,
+     128,
+     64,
+     32
+    ],
+    "text": "Azusa",
+    "scale": 1.35
+   },
+   {
+    "rect": [
+     256,
+     160,
+     64,
+     32
+    ],
+    "text": "Sawako",
+    "scale": 1.35
+   },
+   {
+    "rect": [
+     320,
+     160,
+     64,
+     32
+    ],
+    "text": "Al azar",
+    "scale": 1.35
+   },
+   {
+    "rect": [
+     306,
+     340,
+     64,
+     32
+    ],
+    "text": "Tsumugi",
+    "scale": 1.35
+   },
+   {
+    "rect": [
+     370,
+     340,
+     64,
+     32
+    ],
+    "text": "Nodoka",
+    "scale": 1.35
+   },
+   {
+    "rect": [
+     434,
+     340,
+     64,
+     32
+    ],
+    "text": "Ui",
+    "scale": 1.35
+   },
+   {
+    "rect": [
+     306,
+     372,
+     64,
+     32
+    ],
+    "text": "Ritsu",
+    "scale": 1.35
+   }
+  ]
+ },
+ "sel_timer_moji_kiridashi_ri.uvr": {
+  "style": {
+   "color": "ffffff",
+   "outline": "7a7a7a",
+   "outline_px": 1,
+   "align": "center",
+   "bold": true,
+   "scale": 1.2
+  },
+  "rects": [
+   {
+    "rect": [
+     160,
+     464,
+     32,
+     32
+    ],
+    "text": "Do"
+   },
+   {
+    "rect": [
+     192,
+     464,
+     32,
+     32
+    ],
+    "text": "Lu"
+   },
+   {
+    "rect": [
+     224,
+     464,
+     32,
+     32
+    ],
+    "text": "Ma"
+   },
+   {
+    "rect": [
+     256,
+     464,
+     32,
+     32
+    ],
+    "text": "Mi"
+   },
+   {
+    "rect": [
+     288,
+     464,
+     32,
+     32
+    ],
+    "text": "Ju"
+   },
+   {
+    "rect": [
+     320,
+     464,
+     32,
+     32
+    ],
+    "text": "Vi"
+   },
+   {
+    "rect": [
+     352,
+     464,
+     32,
+     32
+    ],
+    "text": "Sá"
+   }
+  ]
+ },
+ "sel_timer_widow_kiridashi_sa.uvr": {
+  "style": {
+   "color": "auto",
+   "outline": "auto",
+   "align": "center",
+   "bold": true,
+   "gradient": null,
+   "spacing": 1
+  },
+  "rects": [
+   {
+    "rect": [
+     256,
+     0,
+     112,
+     16
+    ],
+    "text": "Personaje",
+    "align": "left"
+   },
+   {
+    "rect": [
+     256,
+     16,
+     112,
+     16
+    ],
+    "text": "Alarma",
+    "erase": [
+     0,
+     0,
+     68,
+     16
+    ],
+    "right": 44,
+    "align": "left"
+   },
+   {
+    "rect": [
+     256,
+     32,
+     112,
+     16
+    ],
+    "text": "Cumpleaños",
+    "align": "left"
+   },
+   {
+    "rect": [
+     368,
+     0,
+     112,
+     16
+    ],
+    "text": "Descanso",
+    "align": "left"
+   },
+   {
+    "rect": [
+     368,
+     16,
+     112,
+     16
+    ],
+    "text": "Salir de ¡Reloj!",
+    "align": "left"
+   },
+   {
+    "rect": [
+     368,
+     32,
+     112,
+     16
+    ],
+    "text": "Hora",
+    "align": "left"
+   },
+   {
+    "rect": [
+     256,
+     128,
+     64,
+     32
+    ],
+    "text": "Yui",
+    "scale": 1.35
+   },
+   {
+    "rect": [
+     320,
+     128,
+     64,
+     32
+    ],
+    "text": "Mio",
+    "scale": 1.35
+   },
+   {
+    "rect": [
+     384,
+     128,
+     64,
+     32
+    ],
+    "text": "Azusa",
+    "scale": 1.35
+   },
+   {
+    "rect": [
+     256,
+     160,
+     64,
+     32
+    ],
+    "text": "Sawako",
+    "scale": 1.35
+   },
+   {
+    "rect": [
+     320,
+     160,
+     64,
+     32
+    ],
+    "text": "Al azar",
+    "scale": 1.35
+   },
+   {
+    "rect": [
+     306,
+     340,
+     64,
+     32
+    ],
+    "text": "Tsumugi",
+    "scale": 1.35
+   },
+   {
+    "rect": [
+     370,
+     340,
+     64,
+     32
+    ],
+    "text": "Nodoka",
+    "scale": 1.35
+   },
+   {
+    "rect": [
+     434,
+     340,
+     64,
+     32
+    ],
+    "text": "Ui",
+    "scale": 1.35
+   },
+   {
+    "rect": [
+     306,
+     372,
+     64,
+     32
+    ],
+    "text": "Ritsu",
+    "scale": 1.35
+   }
+  ]
+ },
+ "sel_timer_moji_kiridashi_sa.uvr": {
+  "style": {
+   "color": "ffffff",
+   "outline": "7a7a7a",
+   "outline_px": 1,
+   "align": "center",
+   "bold": true,
+   "scale": 1.2
+  },
+  "rects": [
+   {
+    "rect": [
+     160,
+     464,
+     32,
+     32
+    ],
+    "text": "Do"
+   },
+   {
+    "rect": [
+     192,
+     464,
+     32,
+     32
+    ],
+    "text": "Lu"
+   },
+   {
+    "rect": [
+     224,
+     464,
+     32,
+     32
+    ],
+    "text": "Ma"
+   },
+   {
+    "rect": [
+     256,
+     464,
+     32,
+     32
+    ],
+    "text": "Mi"
+   },
+   {
+    "rect": [
+     288,
+     464,
+     32,
+     32
+    ],
+    "text": "Ju"
+   },
+   {
+    "rect": [
+     320,
+     464,
+     32,
+     32
+    ],
+    "text": "Vi"
+   },
+   {
+    "rect": [
+     352,
+     464,
+     32,
+     32
+    ],
+    "text": "Sá"
+   }
+  ]
+ },
+ "sel_timer_widow_kiridashi_ui.uvr": {
+  "style": {
+   "color": "auto",
+   "outline": "auto",
+   "align": "center",
+   "bold": true,
+   "gradient": null,
+   "spacing": 1
+  },
+  "rects": [
+   {
+    "rect": [
+     256,
+     0,
+     112,
+     16
+    ],
+    "text": "Personaje",
+    "align": "left"
+   },
+   {
+    "rect": [
+     256,
+     16,
+     112,
+     16
+    ],
+    "text": "Alarma",
+    "erase": [
+     0,
+     0,
+     68,
+     16
+    ],
+    "right": 44,
+    "align": "left"
+   },
+   {
+    "rect": [
+     256,
+     32,
+     112,
+     16
+    ],
+    "text": "Cumpleaños",
+    "align": "left"
+   },
+   {
+    "rect": [
+     368,
+     0,
+     112,
+     16
+    ],
+    "text": "Descanso",
+    "align": "left"
+   },
+   {
+    "rect": [
+     368,
+     16,
+     112,
+     16
+    ],
+    "text": "Salir de ¡Reloj!",
+    "align": "left"
+   },
+   {
+    "rect": [
+     368,
+     32,
+     112,
+     16
+    ],
+    "text": "Hora",
+    "align": "left"
+   },
+   {
+    "rect": [
+     256,
+     128,
+     64,
+     32
+    ],
+    "text": "Yui",
+    "scale": 1.35
+   },
+   {
+    "rect": [
+     320,
+     128,
+     64,
+     32
+    ],
+    "text": "Mio",
+    "scale": 1.35
+   },
+   {
+    "rect": [
+     384,
+     128,
+     64,
+     32
+    ],
+    "text": "Azusa",
+    "scale": 1.35
+   },
+   {
+    "rect": [
+     256,
+     160,
+     64,
+     32
+    ],
+    "text": "Sawako",
+    "scale": 1.35
+   },
+   {
+    "rect": [
+     320,
+     160,
+     64,
+     32
+    ],
+    "text": "Al azar",
+    "scale": 1.35
+   },
+   {
+    "rect": [
+     306,
+     340,
+     64,
+     32
+    ],
+    "text": "Tsumugi",
+    "scale": 1.35
+   },
+   {
+    "rect": [
+     370,
+     340,
+     64,
+     32
+    ],
+    "text": "Nodoka",
+    "scale": 1.35
+   },
+   {
+    "rect": [
+     434,
+     340,
+     64,
+     32
+    ],
+    "text": "Ui",
+    "scale": 1.35
+   },
+   {
+    "rect": [
+     306,
+     372,
+     64,
+     32
+    ],
+    "text": "Ritsu",
+    "scale": 1.35
+   }
+  ]
+ },
+ "sel_timer_moji_kiridashi_ui.uvr": {
+  "style": {
+   "color": "ffffff",
+   "outline": "7a7a7a",
+   "outline_px": 1,
+   "align": "center",
+   "bold": true,
+   "scale": 1.2
+  },
+  "rects": [
+   {
+    "rect": [
+     160,
+     464,
+     32,
+     32
+    ],
+    "text": "Do"
+   },
+   {
+    "rect": [
+     192,
+     464,
+     32,
+     32
+    ],
+    "text": "Lu"
+   },
+   {
+    "rect": [
+     224,
+     464,
+     32,
+     32
+    ],
+    "text": "Ma"
+   },
+   {
+    "rect": [
+     256,
+     464,
+     32,
+     32
+    ],
+    "text": "Mi"
+   },
+   {
+    "rect": [
+     288,
+     464,
+     32,
+     32
+    ],
+    "text": "Ju"
+   },
+   {
+    "rect": [
+     320,
+     464,
+     32,
+     32
+    ],
+    "text": "Vi"
+   },
+   {
+    "rect": [
+     352,
+     464,
+     32,
+     32
+    ],
+    "text": "Sá"
+   }
+  ]
+ },
+ "sel_timer_widow_kiridashi_yu.uvr": {
+  "style": {
+   "color": "auto",
+   "outline": "auto",
+   "align": "center",
+   "bold": true,
+   "gradient": null,
+   "spacing": 1
+  },
+  "rects": [
+   {
+    "rect": [
+     256,
+     0,
+     112,
+     16
+    ],
+    "text": "Personaje",
+    "align": "left"
+   },
+   {
+    "rect": [
+     256,
+     16,
+     112,
+     16
+    ],
+    "text": "Alarma",
+    "erase": [
+     0,
+     0,
+     68,
+     16
+    ],
+    "right": 44,
+    "align": "left"
+   },
+   {
+    "rect": [
+     256,
+     32,
+     112,
+     16
+    ],
+    "text": "Cumpleaños",
+    "align": "left"
+   },
+   {
+    "rect": [
+     368,
+     0,
+     112,
+     16
+    ],
+    "text": "Descanso",
+    "align": "left"
+   },
+   {
+    "rect": [
+     368,
+     16,
+     112,
+     16
+    ],
+    "text": "Salir de ¡Reloj!",
+    "align": "left"
+   },
+   {
+    "rect": [
+     368,
+     32,
+     112,
+     16
+    ],
+    "text": "Hora",
+    "align": "left"
+   },
+   {
+    "rect": [
+     256,
+     128,
+     64,
+     32
+    ],
+    "text": "Yui",
+    "scale": 1.35
+   },
+   {
+    "rect": [
+     320,
+     128,
+     64,
+     32
+    ],
+    "text": "Mio",
+    "scale": 1.35
+   },
+   {
+    "rect": [
+     384,
+     128,
+     64,
+     32
+    ],
+    "text": "Azusa",
+    "scale": 1.35
+   },
+   {
+    "rect": [
+     256,
+     160,
+     64,
+     32
+    ],
+    "text": "Sawako",
+    "scale": 1.35
+   },
+   {
+    "rect": [
+     320,
+     160,
+     64,
+     32
+    ],
+    "text": "Al azar",
+    "scale": 1.35
+   },
+   {
+    "rect": [
+     306,
+     340,
+     64,
+     32
+    ],
+    "text": "Tsumugi",
+    "scale": 1.35
+   },
+   {
+    "rect": [
+     370,
+     340,
+     64,
+     32
+    ],
+    "text": "Nodoka",
+    "scale": 1.35
+   },
+   {
+    "rect": [
+     434,
+     340,
+     64,
+     32
+    ],
+    "text": "Ui",
+    "scale": 1.35
+   },
+   {
+    "rect": [
+     306,
+     372,
+     64,
+     32
+    ],
+    "text": "Ritsu",
+    "scale": 1.35
+   }
+  ]
+ },
+ "sel_timer_moji_kiridashi_yu.uvr": {
+  "style": {
+   "color": "ffffff",
+   "outline": "7a7a7a",
+   "outline_px": 1,
+   "align": "center",
+   "bold": true,
+   "scale": 1.2
+  },
+  "rects": [
+   {
+    "rect": [
+     160,
+     464,
+     32,
+     32
+    ],
+    "text": "Do"
+   },
+   {
+    "rect": [
+     192,
+     464,
+     32,
+     32
+    ],
+    "text": "Lu"
+   },
+   {
+    "rect": [
+     224,
+     464,
+     32,
+     32
+    ],
+    "text": "Ma"
+   },
+   {
+    "rect": [
+     256,
+     464,
+     32,
+     32
+    ],
+    "text": "Mi"
+   },
+   {
+    "rect": [
+     288,
+     464,
+     32,
+     32
+    ],
+    "text": "Ju"
+   },
+   {
+    "rect": [
+     320,
+     464,
+     32,
+     32
+    ],
+    "text": "Vi"
+   },
+   {
+    "rect": [
+     352,
+     464,
+     32,
+     32
+    ],
+    "text": "Sá"
+   }
+  ]
+ },
+ "sel_tushin_kiridashi.uvr": {
+  "style": {
+   "color": "auto",
+   "outline": "auto",
+   "align": "center"
+  },
+  "sprites": {
+   "0xcb5": {
+    "text": "¡Conectar!",
+    "color": "df163a",
+    "outline": null,
+    "bold": true,
+    "align": "center",
+    "scale": 1.5,
+    "letter_colors": [
+     "df163a",
+     "59b939",
+     "61beb7",
+     "63539b",
+     "ff84a4"
+    ],
+    "gradient": null
+   },
+   "0xcb6": {
+    "text": "Nombre",
+    "color": "505050",
+    "outline": null,
+    "gradient": null
+   },
+   "0xcb8": {
+    "text": "Título",
+    "color": "505050",
+    "outline": null,
+    "gradient": null
+   },
+   "0xcba": {
+    "text": "Reúne miembros como líder",
+    "color": "ffffff",
+    "outline": "303030",
+    "outline_px": 1,
+    "outline2": null,
+    "gradient": null,
+    "bold": true
+   },
+   "0xcbb": {
+    "text": "Busca una banda a la que unirte",
+    "color": "ffffff",
+    "outline": "303030",
+    "outline_px": 1,
+    "outline2": null,
+    "gradient": null,
+    "bold": true
+   },
+   "0xcef": {
+    "text": "¡Encantada!",
+    "color": "ff3c7c",
+    "outline": "ffffff",
+    "outline_px": 1,
+    "outline2": null,
+    "gradient": null,
+    "align": "left"
+   },
+   "0xcf0": {
+    "text": "¡Me esforzaré!",
+    "color": "ff3c7c",
+    "outline": "ffffff",
+    "outline_px": 1,
+    "outline2": null,
+    "gradient": null,
+    "align": "left"
+   },
+   "0xcf1": {
+    "text": "¡Vamos allá!",
+    "color": "ff3c7c",
+    "outline": "ffffff",
+    "outline_px": 1,
+    "outline2": null,
+    "gradient": null,
+    "align": "left"
+   },
+   "0xcf2": {
+    "text": "Espera un poco~",
+    "color": "ff3c7c",
+    "outline": "ffffff",
+    "outline_px": 1,
+    "outline2": null,
+    "gradient": null,
+    "align": "left"
+   },
+   "0xcf3": {
+    "text": "¡Empecemos ya!",
+    "color": "ff3c7c",
+    "outline": "ffffff",
+    "outline_px": 1,
+    "outline2": null,
+    "gradient": null,
+    "align": "left"
+   },
+   "0xd19": {
+    "text": "Conectando",
+    "color": "ffffff",
+    "outline": "000000",
+    "outline_px": 2,
+    "outline2": null,
+    "gradient": null,
+    "bold": true,
+    "scale": 1.6
+   },
+   "0xd28": {
+    "text": "Buscando miembros para la banda",
+    "color": "ffffff",
+    "outline": "303030",
+    "outline_px": 1,
+    "outline2": null,
+    "gradient": null,
+    "bold": true,
+    "align": "left"
+   },
+   "0xcc6": {
+    "text": "Banda 01",
+    "color": "ffffff",
+    "outline": "303030",
+    "outline_px": 1,
+    "outline2": null,
+    "gradient": null,
+    "align": "left"
+   },
+   "0xcc7": {
+    "text": "Banda 02",
+    "color": "ffffff",
+    "outline": "303030",
+    "outline_px": 1,
+    "outline2": null,
+    "gradient": null,
+    "align": "left"
+   },
+   "0xcc8": {
+    "text": "Banda 03",
+    "color": "ffffff",
+    "outline": "303030",
+    "outline_px": 1,
+    "outline2": null,
+    "gradient": null,
+    "align": "left"
+   },
+   "0xcc9": {
+    "text": "Banda 04",
+    "color": "ffffff",
+    "outline": "303030",
+    "outline_px": 1,
+    "outline2": null,
+    "gradient": null,
+    "align": "left"
+   },
+   "0xcca": {
+    "text": "Banda 05",
+    "color": "ffffff",
+    "outline": "303030",
+    "outline_px": 1,
+    "outline2": null,
+    "gradient": null,
+    "align": "left"
+   },
+   "0xccb": {
+    "text": "Banda 06",
+    "color": "ffffff",
+    "outline": "303030",
+    "outline_px": 1,
+    "outline2": null,
+    "gradient": null,
+    "align": "left"
+   },
+   "0xccc": {
+    "text": "Banda 07",
+    "color": "ffffff",
+    "outline": "303030",
+    "outline_px": 1,
+    "outline2": null,
+    "gradient": null,
+    "align": "left"
+   },
+   "0xccd": {
+    "text": "Banda 08",
+    "color": "ffffff",
+    "outline": "303030",
+    "outline_px": 1,
+    "outline2": null,
+    "gradient": null,
+    "align": "left"
+   },
+   "0xcce": {
+    "text": "Banda 09",
+    "color": "ffffff",
+    "outline": "303030",
+    "outline_px": 1,
+    "outline2": null,
+    "gradient": null,
+    "align": "left"
+   },
+   "0xccf": {
+    "text": "Banda 10",
+    "color": "ffffff",
+    "outline": "303030",
+    "outline_px": 1,
+    "outline2": null,
+    "gradient": null,
+    "align": "left"
+   },
+   "0xcd0": {
+    "text": "Banda 11",
+    "color": "ffffff",
+    "outline": "303030",
+    "outline_px": 1,
+    "outline2": null,
+    "gradient": null,
+    "align": "left"
+   },
+   "0xcd1": {
+    "text": "Banda 12",
+    "color": "ffffff",
+    "outline": "303030",
+    "outline_px": 1,
+    "outline2": null,
+    "gradient": null,
+    "align": "left"
+   },
+   "0xcd2": {
+    "text": "Banda 13",
+    "color": "ffffff",
+    "outline": "303030",
+    "outline_px": 1,
+    "outline2": null,
+    "gradient": null,
+    "align": "left"
+   },
+   "0xcd3": {
+    "text": "Banda 14",
+    "color": "ffffff",
+    "outline": "303030",
+    "outline_px": 1,
+    "outline2": null,
+    "gradient": null,
+    "align": "left"
+   },
+   "0xcd4": {
+    "text": "Banda 15",
+    "color": "ffffff",
+    "outline": "303030",
+    "outline_px": 1,
+    "outline2": null,
+    "gradient": null,
+    "align": "left"
+   },
+   "0xcd5": {
+    "text": "Banda 16",
+    "color": "ffffff",
+    "outline": "303030",
+    "outline_px": 1,
+    "outline2": null,
+    "gradient": null,
+    "align": "left"
+   },
+   "0xcdc": {
+    "text": "1 pers.",
+    "color": "ffffff",
+    "outline": "303030",
+    "outline_px": 1,
+    "outline2": null,
+    "gradient": null,
+    "scale": 0.9
+   },
+   "0xcdd": {
+    "text": "2 pers.",
+    "color": "ffffff",
+    "outline": "303030",
+    "outline_px": 1,
+    "outline2": null,
+    "gradient": null,
+    "scale": 0.9
+   },
+   "0xcde": {
+    "text": "3 pers.",
+    "color": "ffffff",
+    "outline": "303030",
+    "outline_px": 1,
+    "outline2": null,
+    "gradient": null,
+    "scale": 0.9
+   },
+   "0xcdf": {
+    "text": "4 pers.",
+    "color": "ffffff",
+    "outline": "303030",
+    "outline_px": 1,
+    "outline2": null,
+    "gradient": null,
+    "scale": 0.9
+   },
+   "0xce0": {
+    "text": "5 pers.",
+    "color": "ffffff",
+    "outline": "303030",
+    "outline_px": 1,
+    "outline2": null,
+    "gradient": null,
+    "scale": 0.9
+   }
+  }
+ },
+ "sel_utaou_kiridashi.uvr": {
+  "style": {
+   "color": "auto",
+   "outline": "auto",
+   "align": "center",
+   "bold": true
+  },
+  "sprites": {
+   "0xd63": {
+    "text": "¡Cámara!",
+    "color": "ff3c8c",
+    "outline": "ffffff",
+    "outline_px": 2,
+    "outline2": null,
+    "gradient": null,
+    "bold": true,
+    "align": "center",
+    "angle": 24
+   },
+   "0xd64": {
+    "text": "¡Voz!",
+    "color": "ff3c8c",
+    "outline": "ffffff",
+    "outline_px": 2,
+    "outline2": null,
+    "gradient": null,
+    "bold": true,
+    "align": "center",
+    "angle": 24
+   },
+   "0xd65": {
+    "text": "¡Efecto!",
+    "color": "ff3c8c",
+    "outline": "ffffff",
+    "outline_px": 2,
+    "outline2": null,
+    "gradient": null,
+    "bold": true,
+    "align": "center",
+    "angle": 24
+   },
+   "0xdeb": {
+    "text": "¡Cantar!",
+    "color": "df163a",
+    "outline": null,
+    "bold": true,
+    "align": "center",
+    "scale": 1.2,
+    "letter_colors": [
+     "df163a",
+     "59b939",
+     "61beb7",
+     "63539b",
+     "ff84a4"
+    ],
+    "gradient": null
+   },
+   "0xd53": {
+    "text": "Movimiento",
+    "color": "ffffff",
+    "outline": "000000",
+    "outline_px": 1,
+    "outline2": null,
+    "gradient": null,
+    "scale": 0.9
+   },
+   "0xde6": {
+    "text": "Aceptar",
+    "color": "505050",
+    "outline": null,
+    "gradient": null
+   },
+   "0xde4": {
+    "text": "A edición",
+    "color": "505050",
+    "outline": null,
+    "gradient": null
+   },
+   "0xde7": {
+    "text": "Aceptar",
+    "color": "ffffff",
+    "outline": "303030",
+    "outline_px": 1,
+    "outline2": null,
+    "gradient": null
+   },
+   "0xde5": {
+    "text": "A edición",
+    "color": "ffffff",
+    "outline": "303030",
+    "outline_px": 1,
+    "outline2": null,
+    "gradient": null
+   },
+   "0xdec": {
+    "text": "Selección de modo",
+    "color": "ffffff",
+    "outline": "303030",
+    "outline_px": 1,
+    "outline2": null,
+    "gradient": null,
+    "align": "right"
+   },
+   "0xded": {
+    "text": "Crear pack de material",
+    "color": "ffffff",
+    "outline": "303030",
+    "outline_px": 1,
+    "outline2": null,
+    "gradient": null,
+    "align": "right"
+   },
+   "0xdee": {
+    "text": "Edición principal",
+    "color": "ffffff",
+    "outline": "303030",
+    "outline_px": 1,
+    "outline2": null,
+    "gradient": null,
+    "align": "right"
+   }
+  }
+ },
+ "sel_utaou_title_kiridashi.uvr": {
+  "style": {
+   "color": "ffffff",
+   "outline": "303030",
+   "outline_px": 1,
+   "bold": true,
+   "align": "left"
+  },
+  "rects": [
+   {
+    "rect": [
+     25,
+     48,
+     32,
+     14
+    ],
+    "text": "Ver"
+   },
+   {
+    "rect": [
+     90,
+     48,
+     36,
+     14
+    ],
+    "text": "Volver"
+   }
+  ]
+ },
+ "sel_isyou_edit_kiridashi.uvr": {
+  "style": {
+   "color": "ffffff",
+   "outline": "303030",
+   "align": "center",
+   "outline_px": 1,
+   "outline2": null,
+   "gradient": null,
+   "bold": true
+  },
+  "sprites": {
+   "0x95c": {
+    "text": "Peinado"
+   },
+   "0x95d": {
+    "text": "Ropa"
+   },
+   "0x95e": {
+    "text": "Accesorio"
+   },
+   "0x95f": {
+    "text": "Mis sets"
+   },
+   "0x960": {
+    "text": "Peinado"
+   },
+   "0x961": {
+    "text": "Ropa"
+   },
+   "0x962": {
+    "text": "Accesorio"
+   },
+   "0x963": {
+    "text": "Mis sets"
+   },
+   "0x975": {
+    "text": "Probando",
+    "color": "505050",
+    "outline": null,
+    "gradient": null
+   },
+   "0x980": {
+    "text": "Set de Yui"
+   },
+   "0x981": {
+    "text": "Set de Mio"
+   },
+   "0x982": {
+    "text": "Set de Ritsu"
+   },
+   "0x983": {
+    "text": "Set de Mugi"
+   },
+   "0x984": {
+    "text": "Set de Azusa"
+   },
+   "0x985": {
+    "text": "Guardar",
+    "color": "505050",
+    "outline": null,
+    "gradient": null
+   },
+   "0x986": {
+    "text": "Cargar",
+    "color": "505050",
+    "outline": null,
+    "gradient": null
+   },
+   "0x987": {
+    "text": "Borrar",
+    "color": "505050",
+    "outline": null,
+    "gradient": null
+   },
+   "0x988": {
+    "text": "Renombrar",
+    "color": "505050",
+    "outline": null,
+    "gradient": null
+   },
+   "0x98a": {
+    "text": "¡Vestir!",
+    "color": "df163a",
+    "outline": null,
+    "bold": true,
+    "align": "center",
+    "scale": 1.5,
+    "letter_colors": [
+     "df163a",
+     "59b939",
+     "61beb7",
+     "63539b",
+     "ff84a4"
+    ],
+    "gradient": null
+   },
+   "0x9be": {
+    "text": "¡Cantar!",
+    "color": "df163a",
+    "outline": null,
+    "bold": true,
+    "align": "center",
+    "scale": 1.5,
+    "letter_colors": [
+     "df163a",
+     "59b939",
+     "61beb7",
+     "63539b",
+     "ff84a4"
+    ],
+    "gradient": null
+   },
+   "0x9a6": {
+    "text": "Probando",
+    "color": "auto",
+    "outline": "auto",
+    "scale": 1.5
+   },
+   "0x9b9": {
+    "text": "Registrar"
+   },
+   "0x9ba": {
+    "text": "Cargar"
+   },
+   "0x9bb": {
+    "text": "Borrar"
+   },
+   "0x9bc": {
+    "text": "Renombrar"
+   },
+   "0x9bd": {
+    "text": "Objetos en uso",
+    "align": "left"
+   }
+  }
+ },
+ "sel_album.uvr": {
+  "style": {
+   "color": "ffffff",
+   "outline": "303030",
+   "align": "left",
+   "outline_px": 1,
+   "outline2": null,
+   "gradient": null,
+   "bold": true,
+   "scale": 1.8
+  },
+  "sprites": {
+   "0x628": {
+    "text": "Ver",
+    "keep": 22
+   },
+   "0x629": {
+    "text": "Oír",
+    "keep": 22
+   },
+   "0x61d": {
+    "text": "¡Álbum!",
+    "color": "df163a",
+    "outline": null,
+    "bold": true,
+    "align": "center",
+    "scale": 1.5,
+    "letter_colors": [
+     "df163a",
+     "59b939",
+     "61beb7",
+     "63539b",
+     "ff84a4"
+    ],
+    "gradient": null
+   }
+  }
+ },
+ "sel_tea_item_icon_azusa_kiridashi.uvr": {
+  "style": {
+   "gradient": [
+    "eff900",
+    "ffa900"
+   ],
+   "outline": "000000",
+   "outline_px": 2,
+   "outline2": "ffffff",
+   "outline2_px": 2,
+   "bold": true,
+   "align": "center",
+   "scale": 1.9,
+   "spacing": 1
+  },
+  "rects": [
+   {
+    "rect": [
+     0,
+     0,
+     128,
+     64
+    ],
+    "text": "Azusa"
+   }
+  ]
+ },
+ "sel_tea_item_icon_mio_kiridashi.uvr": {
+  "style": {
+   "gradient": [
+    "eff900",
+    "ffa900"
+   ],
+   "outline": "000000",
+   "outline_px": 2,
+   "outline2": "ffffff",
+   "outline2_px": 2,
+   "bold": true,
+   "align": "center",
+   "scale": 1.9,
+   "spacing": 1
+  },
+  "rects": [
+   {
+    "rect": [
+     0,
+     0,
+     128,
+     64
+    ],
+    "text": "Mio"
+   }
+  ]
+ },
+ "sel_tea_item_icon_nodoka_kiridash.uvr": {
+  "style": {
+   "gradient": [
+    "eff900",
+    "ffa900"
+   ],
+   "outline": "000000",
+   "outline_px": 2,
+   "outline2": "ffffff",
+   "outline2_px": 2,
+   "bold": true,
+   "align": "center",
+   "scale": 1.9,
+   "spacing": 1
+  },
+  "rects": [
+   {
+    "rect": [
+     0,
+     0,
+     128,
+     64
+    ],
+    "text": "Nodoka"
+   }
+  ]
+ },
+ "sel_tea_item_icon_ritsu_kiridashi.uvr": {
+  "style": {
+   "gradient": [
+    "eff900",
+    "ffa900"
+   ],
+   "outline": "000000",
+   "outline_px": 2,
+   "outline2": "ffffff",
+   "outline2_px": 2,
+   "bold": true,
+   "align": "center",
+   "scale": 1.9,
+   "spacing": 1
+  },
+  "rects": [
+   {
+    "rect": [
+     0,
+     0,
+     128,
+     64
+    ],
+    "text": "Ritsu"
+   }
+  ]
+ },
+ "sel_tea_item_icon_sawako_kiridashi.uvr": {
+  "style": {
+   "gradient": [
+    "eff900",
+    "ffa900"
+   ],
+   "outline": "000000",
+   "outline_px": 2,
+   "outline2": "ffffff",
+   "outline2_px": 2,
+   "bold": true,
+   "align": "center",
+   "scale": 1.9,
+   "spacing": 1
+  },
+  "rects": [
+   {
+    "rect": [
+     0,
+     0,
+     128,
+     64
+    ],
+    "text": "Sawako"
+   }
+  ]
+ },
+ "sel_tea_item_icon_tsumugi_kiridashi.uvr": {
+  "style": {
+   "gradient": [
+    "eff900",
+    "ffa900"
+   ],
+   "outline": "000000",
+   "outline_px": 2,
+   "outline2": "ffffff",
+   "outline2_px": 2,
+   "bold": true,
+   "align": "center",
+   "scale": 1.9,
+   "spacing": 1
+  },
+  "rects": [
+   {
+    "rect": [
+     0,
+     0,
+     128,
+     64
+    ],
+    "text": "Tsumugi"
+   }
+  ]
+ },
+ "sel_tea_item_icon_ui_kiridashi.uvr": {
+  "style": {
+   "gradient": [
+    "eff900",
+    "ffa900"
+   ],
+   "outline": "000000",
+   "outline_px": 2,
+   "outline2": "ffffff",
+   "outline2_px": 2,
+   "bold": true,
+   "align": "center",
+   "scale": 1.9,
+   "spacing": 1
+  },
+  "rects": [
+   {
+    "rect": [
+     0,
+     0,
+     128,
+     64
+    ],
+    "text": "Ui"
+   }
+  ]
+ },
+ "sel_tea_item_icon_yui_kiridashi.uvr": {
+  "style": {
+   "gradient": [
+    "eff900",
+    "ffa900"
+   ],
+   "outline": "000000",
+   "outline_px": 2,
+   "outline2": "ffffff",
+   "outline2_px": 2,
+   "bold": true,
+   "align": "center",
+   "scale": 1.9,
+   "spacing": 1
+  },
+  "rects": [
+   {
+    "rect": [
+     0,
+     0,
+     128,
+     64
+    ],
+    "text": "Yui"
+   }
+  ]
+ },
+ "sel_tea_kisekae_tutorial_1_kiridashi.uvr": {
+  "rects": [
+   {
+    "rect": [
+     36,
+     48,
+     328,
+     100
+    ],
+    "background": "ffffff",
+    "color": "8c8c8c",
+    "outline": null,
+    "align": "center",
+    "scale": 2.4,
+    "line_height": 40,
+    "text": "Tutorial de\n¡Vestir! 1"
+   }
+  ]
+ },
+ "sel_tea_kisekae_tutorial_2_kiridashi.uvr": {
+  "rects": [
+   {
+    "rect": [
+     36,
+     48,
+     328,
+     100
+    ],
+    "background": "ffffff",
+    "color": "8c8c8c",
+    "outline": null,
+    "align": "center",
+    "scale": 2.4,
+    "line_height": 40,
+    "text": "Tutorial de\n¡Vestir! 2"
+   }
+  ]
+ },
+ "sel_tea_kisekae_tutorial_3_kiridashi.uvr": {
+  "rects": [
+   {
+    "rect": [
+     36,
+     48,
+     328,
+     100
+    ],
+    "background": "ffffff",
+    "color": "8c8c8c",
+    "outline": null,
+    "align": "center",
+    "scale": 2.4,
+    "line_height": 40,
+    "text": "Tutorial de\n¡Vestir! 3"
+   }
+  ]
+ },
+ "sel_tea_kisekae_tutorial_4_kiridashi.uvr": {
+  "rects": [
+   {
+    "rect": [
+     36,
+     48,
+     328,
+     100
+    ],
+    "background": "ffffff",
+    "color": "8c8c8c",
+    "outline": null,
+    "align": "center",
+    "scale": 2.4,
+    "line_height": 40,
+    "text": "Tutorial de\n¡Vestir! 4"
+   }
+  ]
+ },
+ "cp_title_music_00_mongon.uvr": {
+  "style": {
+   "color": "fdeef3",
+   "outline": "e8708f",
+   "outline_px": 1,
+   "align": "left",
+   "line_gap": 2
+  },
+  "sprites": {
+   "0x5cf": {
+    "text": "Letra: Shoko Omori\nMúsica: Tom-H@ck"
+   }
+  }
+ },
+ "cp_title_music_01_mongon.uvr": {
+  "style": {
+   "color": "fdeef3",
+   "outline": "e8708f",
+   "outline_px": 1,
+   "align": "left",
+   "line_gap": 2
+  },
+  "sprites": {
+   "0x5d3": {
+    "text": "Letra: Shoko Omori\nMúsica: H. Maezawa"
+   }
+  }
+ },
+ "cp_title_music_02_mongon.uvr": {
+  "style": {
+   "color": "fdeef3",
+   "outline": "e8708f",
+   "outline_px": 1,
+   "align": "left",
+   "line_gap": 2
+  },
+  "sprites": {
+   "0x5d7": {
+    "text": "Letra: Mio Akiyama\nMúsica: H. Maezawa"
+   }
+  }
+ },
+ "cp_title_music_03_mongon.uvr": {
+  "style": {
+   "color": "fdeef3",
+   "outline": "e8708f",
+   "outline_px": 1,
+   "align": "left",
+   "line_gap": 2
+  },
+  "sprites": {
+   "0x5db": {
+    "text": "Letra: Emi Inaba  Música: Miki Fujisue"
+   }
+  }
+ },
+ "cp_title_music_04_mongon.uvr": {
+  "style": {
+   "color": "fdeef3",
+   "outline": "e8708f",
+   "outline_px": 1,
+   "align": "left",
+   "line_gap": 2
+  },
+  "sprites": {
+   "0x5df": {
+    "text": "Letra: Emi Inaba\nMúsica: S. Kawaguchi"
+   }
+  }
+ },
+ "cp_title_music_05_mongon.uvr": {
+  "style": {
+   "color": "fdeef3",
+   "outline": "e8708f",
+   "outline_px": 1,
+   "align": "left",
+   "line_gap": 2
+  },
+  "sprites": {
+   "0x5e3": {
+    "text": "Letra: Emi Inaba  Música: Hiroyuki Maezawa",
+    "angle": 18,
+    "length": 0.98,
+    "band": 22
+   }
+  }
+ },
+ "cp_title_music_06_mongon.uvr": {
+  "style": {
+   "color": "fdeef3",
+   "outline": "e8708f",
+   "outline_px": 1,
+   "align": "left",
+   "line_gap": 2
+  },
+  "sprites": {
+   "0x5e7": {
+    "text": "Letra: KANATA\nMúsica: Tom-H@ck"
+   }
+  }
+ },
+ "cp_title_music_07_mongon.uvr": {
+  "style": {
+   "color": "fdeef3",
+   "outline": "e8708f",
+   "outline_px": 1,
+   "align": "left",
+   "line_gap": 2
+  },
+  "sprites": {
+   "0x5eb": {
+    "text": "Letra: Shoko Omori\nMúsica: Shinji Tamura"
+   }
+  }
+ },
+ "cp_title_music_08_mongon.uvr": {
+  "style": {
+   "color": "fdeef3",
+   "outline": "e8708f",
+   "outline_px": 1,
+   "align": "left",
+   "line_gap": 2
+  },
+  "sprites": {
+   "0x5ef": {
+    "text": "Letra: Shoko Omori  Música: Shinji Tamura"
+   }
+  }
+ },
+ "cp_title_music_09_mongon.uvr": {
+  "style": {
+   "color": "fdeef3",
+   "outline": "e8708f",
+   "outline_px": 1,
+   "align": "left",
+   "line_gap": 2
+  },
+  "sprites": {
+   "0x5f3": {
+    "text": "Letra: Shoko Omori\nMúsica: Tom-H@ck"
+   }
+  }
+ },
+ "cp_title_music_10_mongon.uvr": {
+  "style": {
+   "color": "fdeef3",
+   "outline": "e8708f",
+   "outline_px": 1,
+   "align": "left",
+   "line_gap": 2
+  },
+  "sprites": {
+   "0x5f7": {
+    "text": "Letra: Shoko Omori\nMúsica: H. Hyakkoku"
+   }
+  }
+ },
+ "cp_title_music_11_mongon.uvr": {
+  "style": {
+   "color": "fdeef3",
+   "outline": "e8708f",
+   "outline_px": 1,
+   "align": "left",
+   "line_gap": 2
+  },
+  "sprites": {
+   "0x5fb": {
+    "text": "Letra: Shoko Omori\nMúsica: H. Maezawa"
+   }
+  }
+ },
+ "cp_title_music_12_mongon.uvr": {
+  "style": {
+   "color": "fdeef3",
+   "outline": "e8708f",
+   "outline_px": 1,
+   "align": "left",
+   "line_gap": 2
+  },
+  "sprites": {
+   "0x5ff": {
+    "text": "Letra: Shoko Omori  Música: K. Ashizawa"
+   }
+  }
+ },
+ "cp_title_music_13_mongon.uvr": {
+  "style": {
+   "color": "fdeef3",
+   "outline": "e8708f",
+   "outline_px": 1,
+   "align": "left",
+   "line_gap": 2
+  },
+  "sprites": {
+   "0x603": {
+    "text": "Letra: Shoko Omori\nMúsica: Tom-H@ck"
+   }
+  }
+ },
+ "cp_title_music_14_mongon.uvr": {
+  "style": {
+   "color": "fdeef3",
+   "outline": "e8708f",
+   "outline_px": 1,
+   "align": "left",
+   "line_gap": 2
+  },
+  "sprites": {
+   "0x607": {
+    "text": "Letra: Shoko Omori  Música: Tom-H@ck"
+   }
+  }
+ },
+ "cp_title_music_15_mongon.uvr": {
+  "style": {
+   "color": "fdeef3",
+   "outline": "e8708f",
+   "outline_px": 1,
+   "align": "left",
+   "line_gap": 2
+  },
+  "sprites": {
+   "0x60b": {
+    "text": "Letra: Shoko Omori\nMúsica: Shigeo Komori"
+   }
+  }
+ },
+ "cp_title_music_16_mongon.uvr": {
+  "style": {
+   "color": "fdeef3",
+   "outline": "e8708f",
+   "outline_px": 1,
+   "align": "left",
+   "line_gap": 2
+  },
+  "sprites": {
+   "0x60f": {
+    "text": "Letra: Shoko Omori  Música: Naoki Oka"
+   }
+  }
+ },
+ "cp_title_music_17_mongon.uvr": {
+  "style": {
+   "color": "fdeef3",
+   "outline": "e8708f",
+   "outline_px": 1,
+   "align": "left",
+   "line_gap": 2
+  },
+  "sprites": {
+   "0x613": {
+    "text": "Letra: Shoko Omori\nMúsica: Tom-H@ck"
+   }
+  }
+ },
+ "cp_title_music_18_mongon.uvr": {
+  "style": {
+   "color": "fdeef3",
+   "outline": "e8708f",
+   "outline_px": 1,
+   "align": "left",
+   "line_gap": 2
+  },
+  "sprites": {
+   "0x617": {
+    "text": "Letra: Shoko Omori  Música: H. Hyakkoku"
+   }
+  }
+ },
+ "cp_title_music_02.uvr": {
+  "rects": [
+   {
+    "rect": [
+     126,
+     146,
+     234,
+     58
+    ],
+    "heal": [
+     [
+      0,
+      0,
+      234,
+      58
+     ]
+    ],
+    "text": "Fuwa Fuwa Time",
+    "align": "center",
+    "bold": true,
+    "gradient": [
+     "6692af",
+     "8ecaf3"
+    ],
+    "heal_grow": 2,
+    "color": "8ecaf3",
+    "outline": "000000",
+    "outline_px": 2,
+    "outline2": "ffffff",
+    "scale": 2.6,
+    "outline2_px": 2,
+    "heal_colors": [
+     "8ecaf3",
+     "6692af",
+     "000000",
+     "ffffff"
+    ]
+   }
+  ]
+ },
+ "cp_eff_chara_title_l_02.uvr": {
+  "rects": [
+   {
+    "rect": [
+     90,
+     112,
+     168,
+     44
+    ],
+    "heal": [
+     [
+      0,
+      0,
+      168,
+      44
+     ]
+    ],
+    "text": "Fuwa Fuwa Time",
+    "align": "center",
+    "bold": true,
+    "gradient": [
+     "6692af",
+     "8ecaf3"
+    ],
+    "heal_grow": 2,
+    "color": "8ecaf3",
+    "outline": "000000",
+    "outline_px": 2,
+    "outline2": "ffffff",
+    "scale": 1.926979166666667,
+    "outline2_px": 2,
+    "heal_colors": [
+     "8ecaf3",
+     "6692af",
+     "000000",
+     "ffffff"
+    ]
+   }
+  ]
+ },
+ "cp_title_music_03.uvr": {
+  "rects": [
+   {
+    "rect": [
+     326,
+     98,
+     46,
+     40
+    ],
+    "heal": [
+     [
+      0,
+      0,
+      46,
+      40
+     ]
+    ],
+    "heal_colors": [
+     "f80080",
+     "ffffff"
+    ],
+    "heal_tolerance": 90,
+    "heal_grow": 1
+   },
+   {
+    "rect": [
+     52,
+     98,
+     322,
+     41
+    ],
+    "heal": [
+     [
+      2,
+      2,
+      272,
+      37
+     ]
+    ],
+    "text": "Watashi no Koi wa Hotchkiss",
+    "align": "center",
+    "bold": true,
+    "gradient": null,
+    "heal_grow": 2,
+    "color": "f80080",
+    "outline": "f8f8f8",
+    "outline_px": 2,
+    "outline2": "808080",
+    "outline2_px": 1,
+    "scale": 1.9
+   }
+  ]
+ },
+ "cp_eff_chara_title_l_03.uvr": {
+  "rects": [
+   {
+    "rect": [
+     234,
+     75,
+     33,
+     31
+    ],
+    "heal": [
+     [
+      0,
+      0,
+      33,
+      31
+     ]
+    ],
+    "heal_colors": [
+     "f80080",
+     "ffffff"
+    ],
+    "heal_tolerance": 90,
+    "heal_grow": 1
+   },
+   {
+    "rect": [
+     37,
+     75,
+     231,
+     31
+    ],
+    "heal": [
+     [
+      1,
+      2,
+      195,
+      28
+     ]
+    ],
+    "text": "Watashi no Koi wa Hotchkiss",
+    "align": "center",
+    "bold": true,
+    "gradient": null,
+    "heal_grow": 2,
+    "color": "f80080",
+    "outline": "f8f8f8",
+    "outline_px": 2,
+    "outline2": "808080",
+    "outline2_px": 1,
+    "scale": 1.4081770833333334
+   }
+  ]
+ },
+ "cp_title_music_04.uvr": {
+  "rects": [
+   {
+    "rect": [
+     92,
+     168,
+     298,
+     44
+    ],
+    "heal": [
+     [
+      0,
+      0,
+      298,
+      44
+     ]
+    ],
+    "text": "Fude Pen ~Ball Pen~",
+    "align": "center",
+    "bold": true,
+    "gradient": null,
+    "heal_grow": 2,
+    "color": "ffffff",
+    "outline": "000000",
+    "outline_px": 3,
+    "outline2": null,
+    "scale": 2.4,
+    "heal_colors": [
+     "ffffff",
+     "000000"
+    ]
+   }
+  ]
+ },
+ "cp_eff_chara_title_l_04.uvr": {
+  "rects": [
+   {
+    "rect": [
+     66,
+     129,
+     214,
+     33
+    ],
+    "heal": [
+     [
+      0,
+      0,
+      214,
+      34
+     ]
+    ],
+    "text": "Fude Pen ~Ball Pen~",
+    "align": "center",
+    "bold": true,
+    "gradient": null,
+    "heal_grow": 2,
+    "color": "ffffff",
+    "outline": "000000",
+    "outline_px": 2,
+    "outline2": null,
+    "scale": 1.77875,
+    "heal_colors": [
+     "ffffff",
+     "000000"
+    ]
+   }
+  ]
+ },
+ "cp_title_music_05.uvr": {
+  "rects": [
+   {
+    "rect": [
+     0,
+     0,
+     270,
+     116
+    ],
+    "heal": [
+     [
+      [
+       0,
+       74
+      ],
+      [
+       262,
+       0
+      ],
+      [
+       276,
+       40
+      ],
+      [
+       6,
+       120
+      ]
+     ]
+    ],
+    "text": "Curry Nochi Rice",
+    "align": "center",
+    "bold": true,
+    "gradient": null,
+    "heal_grow": 2,
+    "color": "ff9c02",
+    "outline": "000000",
+    "outline_px": 3,
+    "outline2": null,
+    "angle": 17.5,
+    "band": 40,
+    "length": 0.95,
+    "scale": 2.5,
+    "heal_colors": [
+     "ff9c02",
+     "000000"
+    ]
+   }
+  ]
+ },
+ "cp_eff_chara_title_l_05.uvr": {
+  "rects": [
+   {
+    "rect": [
+     0,
+     0,
+     194,
+     89
+    ],
+    "heal": [
+     [
+      [
+       0,
+       57
+      ],
+      [
+       188,
+       0
+      ],
+      [
+       198,
+       31
+      ],
+      [
+       4,
+       92
+      ]
+     ]
+    ],
+    "text": "Curry Nochi Rice",
+    "align": "center",
+    "bold": true,
+    "gradient": null,
+    "heal_grow": 2,
+    "color": "ff9c02",
+    "outline": "000000",
+    "outline_px": 2,
+    "outline2": null,
+    "angle": 18.615485684622723,
+    "band": 31,
+    "length": 0.95,
+    "scale": 1.8528645833333335,
+    "heal_colors": [
+     "ff9c02",
+     "000000"
+    ]
+   }
+  ]
+ },
+ "cp_title_music_06.uvr": {
+  "rects": [
+   {
+    "rect": [
+     128,
+     158,
+     228,
+     54
+    ],
+    "heal": [
+     [
+      0,
+      0,
+      228,
+      54
+     ]
+    ],
+    "text": "\"Let's Go\"",
+    "align": "center",
+    "bold": true,
+    "gradient": null,
+    "heal_grow": 2,
+    "color": "f80000",
+    "outline": "f8f8d0",
+    "outline_px": 2,
+    "outline2": "000000",
+    "outline2_px": 1,
+    "scale": 3.2,
+    "heal_colors": [
+     "ff0000",
+     "f8f8d0",
+     "000000"
+    ]
+   }
+  ]
+ },
+ "cp_eff_chara_title_l_06.uvr": {
+  "rects": [
+   {
+    "rect": [
+     92,
+     121,
+     163,
+     41
+    ],
+    "heal": [
+     [
+      0,
+      0,
+      163,
+      41
+     ]
+    ],
+    "text": "\"Let's Go\"",
+    "align": "center",
+    "bold": true,
+    "gradient": null,
+    "heal_grow": 2,
+    "color": "f80000",
+    "outline": "f8f8d0",
+    "outline_px": 2,
+    "outline2": "000000",
+    "outline2_px": 1,
+    "scale": 2.371666666666667,
+    "heal_colors": [
+     "ff0000",
+     "f8f8d0",
+     "000000"
+    ]
+   }
+  ]
+ },
+ "cp_title_music_09.uvr": {
+  "rects": [
+   {
+    "rect": [
+     188,
+     17,
+     296,
+     80
+    ],
+    "heal": [
+     [
+      [
+       0,
+       5
+      ],
+      [
+       296,
+       23
+      ],
+      [
+       296,
+       79
+      ],
+      [
+       282,
+       81
+      ],
+      [
+       12,
+       43
+      ],
+      [
+       0,
+       43
+      ]
+     ]
+    ],
+    "text": "Gitah ni Kubittake",
+    "align": "center",
+    "bold": true,
+    "gradient": [
+     "f8d898",
+     "f81088"
+    ],
+    "heal_grow": 2,
+    "outline": "303030",
+    "outline_px": 1,
+    "outline2": "ffffff",
+    "angle": -8.5,
+    "band": 34,
+    "length": 0.95,
+    "scale": 2.1,
+    "outline2_px": 1,
+    "heal_colors": [
+     "f81088",
+     "f8d898",
+     "fed3a1",
+     "fb9a94"
+    ],
+    "heal_tolerance": 80
+   }
+  ]
+ },
+ "cp_eff_chara_title_l_09.uvr": {
+  "rects": [
+   {
+    "rect": [
+     135,
+     13,
+     212,
+     61
+    ],
+    "heal": [
+     [
+      [
+       0,
+       4
+      ],
+      [
+       212,
+       18
+      ],
+      [
+       212,
+       60
+      ],
+      [
+       202,
+       62
+      ],
+      [
+       9,
+       33
+      ],
+      [
+       0,
+       33
+      ]
+     ]
+    ],
+    "text": "Gitah ni Kubittake",
+    "align": "center",
+    "bold": true,
+    "gradient": [
+     "f8d898",
+     "f81088"
+    ],
+    "heal_grow": 2,
+    "outline": "303030",
+    "outline_px": 1,
+    "outline2": "ffffff",
+    "angle": -9.071314573306365,
+    "band": 26,
+    "length": 0.95,
+    "scale": 1.5564062500000002,
+    "outline2_px": 1,
+    "heal_colors": [
+     "f81088",
+     "f8d898",
+     "fed3a1",
+     "fb9a94"
+    ],
+    "heal_tolerance": 80
+   }
+  ]
+ },
+ "cp_title_music_13.uvr": {
+  "rects": [
+   {
+    "rect": [
+     6,
+     30,
+     138,
+     75
+    ],
+    "heal": [
+     [
+      [
+       0,
+       29
+      ],
+      [
+       138,
+       6
+      ],
+      [
+       138,
+       51
+      ],
+      [
+       0,
+       68
+      ]
+     ]
+    ],
+    "text": "Jajauma",
+    "align": "right",
+    "bold": true,
+    "gradient": null,
+    "heal_grow": 3,
+    "color": "b098f8",
+    "outline": "000000",
+    "outline_px": 2,
+    "outline2": null,
+    "angle": 9.5,
+    "band": 34,
+    "length": 0.95,
+    "scale": 2.4,
+    "heal_colors": [
+     "b098f8",
+     "000000"
+    ],
+    "heal_tolerance": 90
+   }
+  ]
+ },
+ "cp_eff_chara_title_l_13.uvr": {
+  "rects": [
+   {
+    "rect": [
+     4,
+     23,
+     99,
+     57
+    ],
+    "heal": [
+     [
+      [
+       0,
+       22
+      ],
+      [
+       99,
+       5
+      ],
+      [
+       99,
+       39
+      ],
+      [
+       0,
+       52
+      ]
+     ]
+    ],
+    "text": "Jajauma",
+    "align": "right",
+    "bold": true,
+    "gradient": null,
+    "heal_grow": 3,
+    "color": "b098f8",
+    "outline": "000000",
+    "outline_px": 2,
+    "outline2": null,
+    "angle": 10.13594374896914,
+    "band": 26,
+    "length": 0.95,
+    "scale": 1.77875,
+    "heal_colors": [
+     "b098f8",
+     "000000"
+    ],
+    "heal_tolerance": 90
+   }
+  ]
+ },
+ "cp_title_music_14.uvr": {
+  "rects": [
+   {
+    "rect": [
+     44,
+     84,
+     256,
+     70
+    ],
+    "heal": [
+     [
+      6,
+      17,
+      244,
+      38
+     ]
+    ],
+    "text": "Watashi wa Watashi\nno Michi o Iku",
+    "align": "center",
+    "bold": true,
+    "gradient": [
+     "d8f808",
+     "00d8f0"
+    ],
+    "heal_grow": 2,
+    "outline": "000000",
+    "outline_px": 2,
+    "outline2": null,
+    "scale": 2.2,
+    "line_gap": 1,
+    "heal_colors": [
+     "d8f808",
+     "00d8f0",
+     "000000"
+    ]
+   }
+  ]
+ },
+ "cp_eff_chara_title_l_14.uvr": {
+  "rects": [
+   {
+    "rect": [
+     32,
+     64,
+     183,
+     54
+    ],
+    "heal": [
+     [
+      4,
+      13,
+      175,
+      29
+     ]
+    ],
+    "text": "Watashi wa Watashi\nno Michi o Iku",
+    "align": "center",
+    "bold": true,
+    "gradient": [
+     "d8f808",
+     "00d8f0"
+    ],
+    "heal_grow": 2,
+    "outline": "000000",
+    "outline_px": 2,
+    "outline2": null,
+    "scale": 1.6305208333333336,
+    "line_gap": 1,
+    "heal_colors": [
+     "d8f808",
+     "00d8f0",
+     "000000"
+    ]
+   }
+  ]
+ },
+ "cp_title_music_15.uvr": {
+  "rects": [
+   {
+    "rect": [
+     66,
+     182,
+     344,
+     38
+    ],
+    "heal": [
+     [
+      0,
+      0,
+      344,
+      38
+     ]
+    ],
+    "text": "Dear My Keys ~Kenban no Mahou~",
+    "align": "center",
+    "bold": true,
+    "gradient": null,
+    "heal_grow": 2,
+    "color": "f8f8f8",
+    "outline": "e87078",
+    "outline_px": 2,
+    "outline2": null,
+    "scale": 1.7,
+    "heal_colors": [
+     "f8f8f8",
+     "e87078",
+     "ef717c"
+    ],
+    "heal_tolerance": 70
+   }
+  ]
+ },
+ "cp_eff_chara_title_l_15.uvr": {
+  "rects": [
+   {
+    "rect": [
+     47,
+     139,
+     247,
+     29
+    ],
+    "heal": [
+     [
+      0,
+      0,
+      247,
+      29
+     ]
+    ],
+    "text": "Dear My Keys ~Kenban no Mahou~",
+    "align": "center",
+    "bold": true,
+    "gradient": null,
+    "heal_grow": 2,
+    "color": "f8f8f8",
+    "outline": "e87078",
+    "outline_px": 2,
+    "outline2": null,
+    "scale": 1.2599479166666667,
+    "heal_colors": [
+     "f8f8f8",
+     "e87078",
+     "ef717c"
+    ],
+    "heal_tolerance": 70
+   }
+  ]
+ },
+ "cp_title_music_17.uvr": {
+  "rects": [
+   {
+    "rect": [
+     80,
+     140,
+     400,
+     106
+    ],
+    "heal": [
+     [
+      [
+       4,
+       68
+      ],
+      [
+       399,
+       -2
+      ],
+      [
+       399,
+       50
+      ],
+      [
+       6,
+       110
+      ]
+     ]
+    ],
+    "text": "Girly Storm Shissou Stick",
+    "align": "center",
+    "bold": true,
+    "gradient": [
+     "e8f000",
+     "f87810"
+    ],
+    "heal_grow": 3,
+    "outline": "000000",
+    "outline_px": 2,
+    "outline2": null,
+    "angle": 10,
+    "band": 36,
+    "length": 0.95,
+    "scale": 2.4,
+    "heal_colors": [
+     "e8f000",
+     "f87810",
+     "000000",
+     "ffffff"
+    ],
+    "heal_tolerance": 90
+   }
+  ]
+ },
+ "cp_eff_chara_title_l_17.uvr": {
+  "rects": [
+   {
+    "rect": [
+     57,
+     107,
+     287,
+     81
+    ],
+    "heal": [
+     [
+      [
+       3,
+       52
+      ],
+      [
+       286,
+       -2
+      ],
+      [
+       286,
+       38
+      ],
+      [
+       4,
+       84
+      ]
+     ]
+    ],
+    "text": "Girly Storm Shissou Stick",
+    "align": "center",
+    "bold": true,
+    "gradient": [
+     "e8f000",
+     "f87810"
+    ],
+    "heal_grow": 3,
+    "outline": "000000",
+    "outline_px": 2,
+    "outline2": null,
+    "angle": 10.6679444958652,
+    "band": 28,
+    "length": 0.95,
+    "scale": 1.77875,
+    "heal_colors": [
+     "e8f000",
+     "f87810",
+     "000000",
+     "ffffff"
+    ],
+    "heal_tolerance": 90
+   }
+  ]
+ },
+ "cp_title_music_18.uvr": {
+  "rects": [
+   {
+    "rect": [
+     14,
+     34,
+     250,
+     52
+    ],
+    "heal": [
+     [
+      2,
+      2,
+      248,
+      50
+     ]
+    ],
+    "text": "Mezase Happy",
+    "align": "center",
+    "bold": true,
+    "gradient": [
+     "f0c830",
+     "f86800"
+    ],
+    "heal_grow": 3,
+    "outline": "f8f8f8",
+    "outline_px": 4,
+    "outline2": "000000",
+    "outline2_px": 2,
+    "scale": 3.0,
+    "heal_mode": "columns",
+    "heal_colors": [
+     "f0c830",
+     "f86800",
+     "ffffff",
+     "000000",
+     "3c3c3c"
+    ],
+    "heal_tolerance": 80
+   }
+  ]
+ },
+ "cp_eff_chara_title_l_18.uvr": {
+  "rects": [
+   {
+    "rect": [
+     10,
+     26,
+     179,
+     40
+    ],
+    "heal": [
+     [
+      1,
+      2,
+      178,
+      38
+     ]
+    ],
+    "text": "Mezase Happy",
+    "align": "center",
+    "bold": true,
+    "gradient": [
+     "f0c830",
+     "f86800"
+    ],
+    "heal_grow": 3,
+    "outline": "f8f8f8",
+    "outline_px": 3,
+    "outline2": "000000",
+    "outline2_px": 2,
+    "scale": 2.2234375,
+    "heal_mode": "columns",
+    "heal_colors": [
+     "f0c830",
+     "f86800",
+     "ffffff",
+     "000000",
+     "3c3c3c"
+    ],
+    "heal_tolerance": 80
+   }
+  ]
+ },
+ "cp_eff_sp_00_az_kiridashi.uvr": {
+  "style": {
+   "color": "ffffff",
+   "outline": "4a4a5a",
+   "outline_px": 2,
+   "outline2": null,
+   "gradient": null,
+   "bold": true,
+   "align": "center",
+   "spacing": 1
+  },
+  "sprites": {
+   "0x35a": {
+    "text": "Azusa",
+    "angle": 4,
+    "band": 70,
+    "length": 0.95,
+    "scale": 4.0
+   },
+   "0x35b": {
+    "text": "Azusa",
+    "angle": -3,
+    "band": 70,
+    "length": 0.95,
+    "scale": 4.0
+   },
+   "0x35c": {
+    "text": "Azusa",
+    "angle": 2,
+    "band": 70,
+    "length": 0.95,
+    "scale": 4.0
+   },
+   "0x35d": {
+    "text": "Azusa",
+    "rotate": "cw",
+    "scale": 2.0,
+    "outline_px": 1
+   },
+   "0x35e": {
+    "text": "Azusa",
+    "rotate": "cw",
+    "scale": 2.0,
+    "outline_px": 1
+   },
+   "0x35f": {
+    "text": "Azusa",
+    "rotate": "cw",
+    "scale": 2.0,
+    "outline_px": 1
+   }
+  }
+ },
+ "cp_eff_sp_00_mi_kiridashi.uvr": {
+  "style": {
+   "color": "ffffff",
+   "outline": "4a4a5a",
+   "outline_px": 2,
+   "outline2": null,
+   "gradient": null,
+   "bold": true,
+   "align": "center",
+   "spacing": 1
+  },
+  "sprites": {
+   "0x360": {
+    "text": "Mio",
+    "angle": 4,
+    "band": 70,
+    "length": 0.95,
+    "scale": 4.0
+   },
+   "0x361": {
+    "text": "Mio",
+    "angle": -3,
+    "band": 70,
+    "length": 0.95,
+    "scale": 4.0
+   },
+   "0x362": {
+    "text": "Mio",
+    "angle": 2,
+    "band": 70,
+    "length": 0.95,
+    "scale": 4.0
+   },
+   "0x363": {
+    "text": "Mio",
+    "rotate": "cw",
+    "scale": 2.0,
+    "outline_px": 1
+   },
+   "0x364": {
+    "text": "Mio",
+    "rotate": "cw",
+    "scale": 2.0,
+    "outline_px": 1
+   },
+   "0x365": {
+    "text": "Mio",
+    "rotate": "cw",
+    "scale": 2.0,
+    "outline_px": 1
+   }
+  }
+ },
+ "cp_eff_sp_00_mu_kiridashi.uvr": {
+  "style": {
+   "color": "ffffff",
+   "outline": "4a4a5a",
+   "outline_px": 2,
+   "outline2": null,
+   "gradient": null,
+   "bold": true,
+   "align": "center",
+   "spacing": 1
+  },
+  "sprites": {
+   "0x366": {
+    "text": "Tsumugi",
+    "angle": 4,
+    "band": 70,
+    "length": 0.95,
+    "scale": 3.4
+   },
+   "0x367": {
+    "text": "Tsumugi",
+    "angle": -3,
+    "band": 70,
+    "length": 0.95,
+    "scale": 3.4
+   },
+   "0x368": {
+    "text": "Tsumugi",
+    "angle": 2,
+    "band": 70,
+    "length": 0.95,
+    "scale": 3.4
+   },
+   "0x369": {
+    "text": "Tsumugi",
+    "rotate": "cw",
+    "scale": 1.5,
+    "outline_px": 1
+   },
+   "0x36a": {
+    "text": "Tsumugi",
+    "rotate": "cw",
+    "scale": 1.5,
+    "outline_px": 1
+   },
+   "0x36b": {
+    "text": "Tsumugi",
+    "rotate": "cw",
+    "scale": 1.5,
+    "outline_px": 1
+   }
+  }
+ },
+ "cp_eff_sp_00_ri_kiridashi.uvr": {
+  "style": {
+   "color": "ffffff",
+   "outline": "4a4a5a",
+   "outline_px": 2,
+   "outline2": null,
+   "gradient": null,
+   "bold": true,
+   "align": "center",
+   "spacing": 1
+  },
+  "sprites": {
+   "0x36c": {
+    "text": "Ritsu",
+    "angle": 4,
+    "band": 70,
+    "length": 0.95,
+    "scale": 4.0
+   },
+   "0x36d": {
+    "text": "Ritsu",
+    "angle": -3,
+    "band": 70,
+    "length": 0.95,
+    "scale": 4.0
+   },
+   "0x36e": {
+    "text": "Ritsu",
+    "angle": 2,
+    "band": 70,
+    "length": 0.95,
+    "scale": 4.0
+   },
+   "0x36f": {
+    "text": "Ritsu",
+    "rotate": "cw",
+    "scale": 2.0,
+    "outline_px": 1
+   },
+   "0x370": {
+    "text": "Ritsu",
+    "rotate": "cw",
+    "scale": 2.0,
+    "outline_px": 1
+   },
+   "0x371": {
+    "text": "Ritsu",
+    "rotate": "cw",
+    "scale": 2.0,
+    "outline_px": 1
+   }
+  }
+ },
+ "cp_eff_sp_00_yu_kiridashi.uvr": {
+  "style": {
+   "color": "ffffff",
+   "outline": "4a4a5a",
+   "outline_px": 2,
+   "outline2": null,
+   "gradient": null,
+   "bold": true,
+   "align": "center",
+   "spacing": 1
+  },
+  "sprites": {
+   "0x372": {
+    "text": "Yui",
+    "angle": 4,
+    "band": 70,
+    "length": 0.95,
+    "scale": 4.0
+   },
+   "0x373": {
+    "text": "Yui",
+    "angle": -3,
+    "band": 70,
+    "length": 0.95,
+    "scale": 4.0
+   },
+   "0x374": {
+    "text": "Yui",
+    "angle": 2,
+    "band": 70,
+    "length": 0.95,
+    "scale": 4.0
+   },
+   "0x375": {
+    "text": "Yui",
+    "rotate": "cw",
+    "scale": 2.0,
+    "outline_px": 1
+   },
+   "0x376": {
+    "text": "Yui",
+    "rotate": "cw",
+    "scale": 2.0,
+    "outline_px": 1
+   },
+   "0x377": {
+    "text": "Yui",
+    "rotate": "cw",
+    "scale": 2.0,
+    "outline_px": 1
+   }
+  }
+ },
+ "sel_staffroll_name_01.uvr": {
+  "style": {
+   "color": "ffccdd",
+   "gradient": [
+    "ffbbbb",
+    "ffccdd"
+   ],
+   "outline": "aa4466",
+   "outline_px": 1,
+   "outline2": "ee7799",
+   "outline2_px": 1,
+   "align": "left",
+   "bold": true
+  },
+  "rects": [
+   {
+    "rect": [
+     6,
+     29,
+     246,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     85,
+     20
+    ],
+    "text": "<Reparto>"
+   },
+   {
+    "rect": [
+     6,
+     60,
+     118,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     50,
+     20
+    ],
+    "text": "Yui Hirasawa"
+   },
+   {
+    "rect": [
+     129,
+     60,
+     123,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     65,
+     20
+    ],
+    "text": "Aki Toyosaki"
+   },
+   {
+    "rect": [
+     5,
+     81,
+     120,
+     19
+    ],
+    "erase": [
+     0,
+     0,
+     52,
+     19
+    ],
+    "text": "Mio Akiyama"
+   },
+   {
+    "rect": [
+     130,
+     81,
+     122,
+     19
+    ],
+    "erase": [
+     0,
+     0,
+     64,
+     19
+    ],
+    "text": "Yoko Hikasa"
+   },
+   {
+    "rect": [
+     6,
+     101,
+     118,
+     19
+    ],
+    "erase": [
+     0,
+     0,
+     64,
+     19
+    ],
+    "text": "Ritsu Tainaka"
+   },
+   {
+    "rect": [
+     129,
+     101,
+     123,
+     19
+    ],
+    "erase": [
+     0,
+     0,
+     65,
+     19
+    ],
+    "text": "Satomi Sato"
+   },
+   {
+    "rect": [
+     6,
+     121,
+     118,
+     19
+    ],
+    "erase": [
+     0,
+     0,
+     51,
+     19
+    ],
+    "text": "Tsumugi Kotobuki"
+   },
+   {
+    "rect": [
+     129,
+     121,
+     123,
+     19
+    ],
+    "erase": [
+     0,
+     0,
+     65,
+     19
+    ],
+    "text": "Minako Kotobuki"
+   },
+   {
+    "rect": [
+     6,
+     141,
+     118,
+     19
+    ],
+    "erase": [
+     0,
+     0,
+     50,
+     19
+    ],
+    "text": "Azusa Nakano"
+   },
+   {
+    "rect": [
+     129,
+     141,
+     123,
+     19
+    ],
+    "erase": [
+     0,
+     0,
+     65,
+     19
+    ],
+    "text": "Ayana Taketatsu"
+   },
+   {
+    "rect": [
+     6,
+     161,
+     118,
+     19
+    ],
+    "erase": [
+     0,
+     0,
+     78,
+     19
+    ],
+    "text": "Sawako Yamanaka"
+   },
+   {
+    "rect": [
+     129,
+     161,
+     123,
+     19
+    ],
+    "erase": [
+     0,
+     0,
+     77,
+     19
+    ],
+    "text": "Asami Sanada"
+   },
+   {
+    "rect": [
+     6,
+     181,
+     118,
+     19
+    ],
+    "erase": [
+     0,
+     0,
+     51,
+     19
+    ],
+    "text": "Ui Hirasawa"
+   },
+   {
+    "rect": [
+     129,
+     181,
+     123,
+     19
+    ],
+    "erase": [
+     0,
+     0,
+     51,
+     19
+    ],
+    "text": "Madoka Yonezawa"
+   },
+   {
+    "rect": [
+     6,
+     201,
+     118,
+     19
+    ],
+    "erase": [
+     0,
+     0,
+     51,
+     19
+    ],
+    "text": "Nodoka Manabe"
+   },
+   {
+    "rect": [
+     129,
+     201,
+     123,
+     19
+    ],
+    "erase": [
+     0,
+     0,
+     65,
+     19
+    ],
+    "text": "Chika Fujito"
+   }
+  ]
+ },
+ "sel_staffroll_name_02.uvr": {
+  "style": {
+   "color": "ffccdd",
+   "gradient": [
+    "ffbbbb",
+    "ffccdd"
+   ],
+   "outline": "aa4466",
+   "outline_px": 1,
+   "outline2": "ee7799",
+   "outline2_px": 1,
+   "align": "left",
+   "bold": true
+  },
+  "rects": [
+   {
+    "rect": [
+     6,
+     29,
+     246,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     125,
+     20
+    ],
+    "text": "Agradecimientos especiales"
+   },
+   {
+    "rect": [
+     129,
+     51,
+     123,
+     19
+    ],
+    "erase": [
+     0,
+     0,
+     71,
+     19
+    ],
+    "text": "kakifly"
+   },
+   {
+    "rect": [
+     128,
+     70,
+     124,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     106,
+     20
+    ],
+    "text": "Houbunsha Co., Ltd."
+   },
+   {
+    "rect": [
+     5,
+     100,
+     118,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     31,
+     20
+    ],
+    "text": "Colaboración"
+   },
+   {
+    "rect": [
+     128,
+     92,
+     124,
+     36
+    ],
+    "erase": [
+     0,
+     8,
+     73,
+     20
+    ],
+    "text": "Club de Música Ligera\ndel Inst. Sakuragaoka",
+    "line_gap": 1
+   }
+  ]
+ },
+ "sel_staffroll_name_03.uvr": {
+  "style": {
+   "color": "ffccdd",
+   "gradient": [
+    "ffbbbb",
+    "ffccdd"
+   ],
+   "outline": "aa4466",
+   "outline_px": 1,
+   "outline2": "ee7799",
+   "outline2_px": 1,
+   "align": "left",
+   "bold": true
+  },
+  "rects": [
+   {
+    "rect": [
+     6,
+     29,
+     246,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     86,
+     20
+    ],
+    "text": "<Producción musical>"
+   },
+   {
+    "rect": [
+     5,
+     70,
+     247,
+     21
+    ],
+    "erase": [
+     0,
+     0,
+     174,
+     21
+    ],
+    "text": "Pony Canyon Inc."
+   },
+   {
+    "rect": [
+     5,
+     151,
+     247,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     107,
+     20
+    ],
+    "text": "Letra: Shoko Omori"
+   },
+   {
+    "rect": [
+     5,
+     171,
+     247,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     131,
+     20
+    ],
+    "text": "Música: Tom-H@ck"
+   },
+   {
+    "rect": [
+     6,
+     190,
+     246,
+     21
+    ],
+    "erase": [
+     0,
+     0,
+     242,
+     21
+    ],
+    "text": "Programación de sonido: Tom-H@ck"
+   }
+  ]
+ },
+ "sel_staffroll_name_04.uvr": {
+  "style": {
+   "color": "ffccdd",
+   "gradient": [
+    "ffbbbb",
+    "ffccdd"
+   ],
+   "outline": "aa4466",
+   "outline_px": 1,
+   "outline2": "ee7799",
+   "outline2_px": 1,
+   "align": "left",
+   "bold": true
+  },
+  "rects": [
+   {
+    "rect": [
+     5,
+     51,
+     247,
+     19
+    ],
+    "erase": [
+     0,
+     0,
+     106,
+     19
+    ],
+    "text": "Letra: Shoko Omori"
+   },
+   {
+    "rect": [
+     5,
+     71,
+     247,
+     19
+    ],
+    "erase": [
+     0,
+     0,
+     106,
+     19
+    ],
+    "text": "Música: Shinji Tamura"
+   },
+   {
+    "rect": [
+     6,
+     90,
+     246,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     217,
+     20
+    ],
+    "text": "Programación de sonido: Shigeo Komori"
+   },
+   {
+    "rect": [
+     5,
+     151,
+     247,
+     19
+    ],
+    "erase": [
+     0,
+     0,
+     106,
+     19
+    ],
+    "text": "Letra: Shoko Omori"
+   },
+   {
+    "rect": [
+     5,
+     170,
+     247,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     106,
+     20
+    ],
+    "text": "Música: Hiroyuki Maezawa"
+   },
+   {
+    "rect": [
+     6,
+     190,
+     246,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     217,
+     20
+    ],
+    "text": "Programación de sonido: Shigeo Komori"
+   }
+  ]
+ },
+ "sel_staffroll_name_05.uvr": {
+  "style": {
+   "color": "ffccdd",
+   "gradient": [
+    "ffbbbb",
+    "ffccdd"
+   ],
+   "outline": "aa4466",
+   "outline_px": 1,
+   "outline2": "ee7799",
+   "outline2_px": 1,
+   "align": "left",
+   "bold": true
+  },
+  "rects": [
+   {
+    "rect": [
+     5,
+     51,
+     247,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     107,
+     20
+    ],
+    "text": "Letra: Shoko Omori"
+   },
+   {
+    "rect": [
+     5,
+     71,
+     247,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     107,
+     20
+    ],
+    "text": "Música: Shinji Tamura"
+   },
+   {
+    "rect": [
+     6,
+     90,
+     246,
+     21
+    ],
+    "erase": [
+     0,
+     0,
+     218,
+     21
+    ],
+    "text": "Programación de sonido: Shigeo Komori"
+   },
+   {
+    "rect": [
+     5,
+     130,
+     247,
+     22
+    ],
+    "erase": [
+     0,
+     0,
+     151,
+     22
+    ],
+    "text": "「Fuwa Fuwa Time」"
+   },
+   {
+    "rect": [
+     5,
+     151,
+     247,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     93,
+     20
+    ],
+    "text": "Letra: Mio Akiyama"
+   },
+   {
+    "rect": [
+     5,
+     171,
+     247,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     107,
+     20
+    ],
+    "text": "Música: Hiroyuki Maezawa"
+   },
+   {
+    "rect": [
+     6,
+     190,
+     246,
+     21
+    ],
+    "erase": [
+     0,
+     0,
+     218,
+     21
+    ],
+    "text": "Programación de sonido: Hiroyuki Maezawa"
+   }
+  ]
+ },
+ "sel_staffroll_name_06.uvr": {
+  "style": {
+   "color": "ffccdd",
+   "gradient": [
+    "ffbbbb",
+    "ffccdd"
+   ],
+   "outline": "aa4466",
+   "outline_px": 1,
+   "outline2": "ee7799",
+   "outline2_px": 1,
+   "align": "left",
+   "bold": true
+  },
+  "rects": [
+   {
+    "rect": [
+     4,
+     28,
+     248,
+     22
+    ],
+    "erase": [
+     0,
+     0,
+     168,
+     22
+    ],
+    "text": "「Watashi no Koi wa Hotchkiss」"
+   },
+   {
+    "rect": [
+     5,
+     50,
+     247,
+     21
+    ],
+    "erase": [
+     0,
+     0,
+     106,
+     21
+    ],
+    "text": "Letra: Emi Inaba"
+   },
+   {
+    "rect": [
+     5,
+     70,
+     247,
+     21
+    ],
+    "erase": [
+     0,
+     0,
+     93,
+     21
+    ],
+    "text": "Música: Miki Fujisue"
+   },
+   {
+    "rect": [
+     6,
+     90,
+     246,
+     21
+    ],
+    "erase": [
+     0,
+     0,
+     204,
+     21
+    ],
+    "text": "Programación de sonido: Hajime Hyakkoku"
+   },
+   {
+    "rect": [
+     5,
+     130,
+     247,
+     22
+    ],
+    "erase": [
+     0,
+     0,
+     173,
+     22
+    ],
+    "text": "「Fude Pen ~Ball Pen~」"
+   },
+   {
+    "rect": [
+     5,
+     150,
+     247,
+     21
+    ],
+    "erase": [
+     0,
+     0,
+     106,
+     21
+    ],
+    "text": "Letra: Emi Inaba"
+   },
+   {
+    "rect": [
+     5,
+     170,
+     247,
+     21
+    ],
+    "erase": [
+     0,
+     0,
+     93,
+     21
+    ],
+    "text": "Música: Susumu Kawaguchi"
+   },
+   {
+    "rect": [
+     6,
+     190,
+     246,
+     21
+    ],
+    "erase": [
+     0,
+     0,
+     205,
+     21
+    ],
+    "text": "Programación de sonido: Susumu Kawaguchi"
+   }
+  ]
+ },
+ "sel_staffroll_name_07.uvr": {
+  "style": {
+   "color": "ffccdd",
+   "gradient": [
+    "ffbbbb",
+    "ffccdd"
+   ],
+   "outline": "aa4466",
+   "outline_px": 1,
+   "outline2": "ee7799",
+   "outline2_px": 1,
+   "align": "left",
+   "bold": true
+  },
+  "rects": [
+   {
+    "rect": [
+     4,
+     28,
+     248,
+     21
+    ],
+    "erase": [
+     0,
+     0,
+     127,
+     21
+    ],
+    "text": "「Curry Nochi Rice」"
+   },
+   {
+    "rect": [
+     5,
+     50,
+     247,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     105,
+     20
+    ],
+    "text": "Letra: Emi Inaba"
+   },
+   {
+    "rect": [
+     5,
+     70,
+     247,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     106,
+     20
+    ],
+    "text": "Música: Hiroyuki Maezawa"
+   },
+   {
+    "rect": [
+     6,
+     90,
+     246,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     217,
+     20
+    ],
+    "text": "Programación de sonido: Hiroyuki Maezawa"
+   },
+   {
+    "rect": [
+     5,
+     130,
+     247,
+     21
+    ],
+    "erase": [
+     0,
+     0,
+     126,
+     21
+    ],
+    "text": "「Gitah ni Kubittake」"
+   },
+   {
+    "rect": [
+     5,
+     150,
+     247,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     106,
+     20
+    ],
+    "text": "Letra: Shoko Omori"
+   },
+   {
+    "rect": [
+     5,
+     170,
+     247,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     131,
+     20
+    ],
+    "text": "Música: Tom-H@ck"
+   },
+   {
+    "rect": [
+     6,
+     190,
+     246,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     242,
+     20
+    ],
+    "text": "Programación de sonido: Tom-H@ck"
+   }
+  ]
+ },
+ "sel_staffroll_name_08.uvr": {
+  "style": {
+   "color": "ffccdd",
+   "gradient": [
+    "ffbbbb",
+    "ffccdd"
+   ],
+   "outline": "aa4466",
+   "outline_px": 1,
+   "outline2": "ee7799",
+   "outline2_px": 1,
+   "align": "left",
+   "bold": true
+  },
+  "rects": [
+   {
+    "rect": [
+     5,
+     51,
+     247,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     107,
+     20
+    ],
+    "text": "Letra: Shoko Omori"
+   },
+   {
+    "rect": [
+     5,
+     71,
+     247,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     93,
+     20
+    ],
+    "text": "Música: Hajime Hyakkoku"
+   },
+   {
+    "rect": [
+     6,
+     90,
+     246,
+     21
+    ],
+    "erase": [
+     0,
+     0,
+     204,
+     21
+    ],
+    "text": "Programación de sonido: Hajime Hyakkoku"
+   },
+   {
+    "rect": [
+     5,
+     151,
+     247,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     107,
+     20
+    ],
+    "text": "Letra: Shoko Omori"
+   },
+   {
+    "rect": [
+     5,
+     171,
+     247,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     107,
+     20
+    ],
+    "text": "Música: Hiroyuki Maezawa"
+   },
+   {
+    "rect": [
+     6,
+     190,
+     246,
+     21
+    ],
+    "erase": [
+     0,
+     0,
+     218,
+     21
+    ],
+    "text": "Programación de sonido: Hiroyuki Maezawa"
+   }
+  ]
+ },
+ "sel_staffroll_name_09.uvr": {
+  "style": {
+   "color": "ffccdd",
+   "gradient": [
+    "ffbbbb",
+    "ffccdd"
+   ],
+   "outline": "aa4466",
+   "outline_px": 1,
+   "outline2": "ee7799",
+   "outline2_px": 1,
+   "align": "left",
+   "bold": true
+  },
+  "rects": [
+   {
+    "rect": [
+     5,
+     51,
+     247,
+     19
+    ],
+    "erase": [
+     0,
+     0,
+     106,
+     19
+    ],
+    "text": "Letra: Shoko Omori"
+   },
+   {
+    "rect": [
+     5,
+     70,
+     247,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     106,
+     20
+    ],
+    "text": "Música: Kazunori Ashizawa"
+   },
+   {
+    "rect": [
+     6,
+     90,
+     246,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     217,
+     20
+    ],
+    "text": "Programación de sonido: Shigeo Komori"
+   },
+   {
+    "rect": [
+     5,
+     130,
+     247,
+     21
+    ],
+    "erase": [
+     0,
+     0,
+     185,
+     21
+    ],
+    "text": "「Girly Storm Shissou Stick」"
+   },
+   {
+    "rect": [
+     5,
+     151,
+     247,
+     19
+    ],
+    "erase": [
+     0,
+     0,
+     106,
+     19
+    ],
+    "text": "Letra: Shoko Omori"
+   },
+   {
+    "rect": [
+     5,
+     171,
+     247,
+     19
+    ],
+    "erase": [
+     0,
+     0,
+     130,
+     19
+    ],
+    "text": "Música: Tom-H@ck"
+   },
+   {
+    "rect": [
+     6,
+     190,
+     246,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     241,
+     20
+    ],
+    "text": "Programación de sonido: Tom-H@ck"
+   }
+  ]
+ },
+ "sel_staffroll_name_10.uvr": {
+  "style": {
+   "color": "ffccdd",
+   "gradient": [
+    "ffbbbb",
+    "ffccdd"
+   ],
+   "outline": "aa4466",
+   "outline_px": 1,
+   "outline2": "ee7799",
+   "outline2_px": 1,
+   "align": "left",
+   "bold": true
+  },
+  "rects": [
+   {
+    "rect": [
+     4,
+     28,
+     248,
+     22
+    ],
+    "erase": [
+     0,
+     0,
+     200,
+     22
+    ],
+    "text": "「Mezase Happy 100%↑↑↑」"
+   },
+   {
+    "rect": [
+     5,
+     51,
+     247,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     107,
+     20
+    ],
+    "text": "Letra: Shoko Omori"
+   },
+   {
+    "rect": [
+     5,
+     71,
+     247,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     93,
+     20
+    ],
+    "text": "Música: Hajime Hyakkoku"
+   },
+   {
+    "rect": [
+     6,
+     90,
+     246,
+     21
+    ],
+    "erase": [
+     0,
+     0,
+     204,
+     21
+    ],
+    "text": "Programación de sonido: Hajime Hyakkoku"
+   },
+   {
+    "rect": [
+     5,
+     130,
+     247,
+     22
+    ],
+    "erase": [
+     0,
+     0,
+     232,
+     22
+    ],
+    "text": "「Dear My Keys ~Kenban no Mahou~」"
+   },
+   {
+    "rect": [
+     5,
+     151,
+     247,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     107,
+     20
+    ],
+    "text": "Letra: Shoko Omori"
+   },
+   {
+    "rect": [
+     5,
+     170,
+     247,
+     21
+    ],
+    "erase": [
+     0,
+     0,
+     107,
+     21
+    ],
+    "text": "Música: Shigeo Komori"
+   },
+   {
+    "rect": [
+     6,
+     190,
+     246,
+     21
+    ],
+    "erase": [
+     0,
+     0,
+     218,
+     21
+    ],
+    "text": "Programación de sonido: Shigeo Komori"
+   }
+  ]
+ },
+ "sel_staffroll_name_11.uvr": {
+  "style": {
+   "color": "ffccdd",
+   "gradient": [
+    "ffbbbb",
+    "ffccdd"
+   ],
+   "outline": "aa4466",
+   "outline_px": 1,
+   "outline2": "ee7799",
+   "outline2_px": 1,
+   "align": "left",
+   "bold": true
+  },
+  "rects": [
+   {
+    "rect": [
+     5,
+     51,
+     247,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     107,
+     20
+    ],
+    "text": "Letra: Shoko Omori"
+   },
+   {
+    "rect": [
+     5,
+     71,
+     247,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     100,
+     20
+    ],
+    "text": "Música: Naoki Oka"
+   },
+   {
+    "rect": [
+     6,
+     90,
+     246,
+     21
+    ],
+    "erase": [
+     0,
+     0,
+     218,
+     21
+    ],
+    "text": "Programación de sonido: Shigeo Komori"
+   },
+   {
+    "rect": [
+     5,
+     130,
+     247,
+     22
+    ],
+    "erase": [
+     0,
+     0,
+     173,
+     22
+    ],
+    "text": "「Jajauma Way To Go」"
+   },
+   {
+    "rect": [
+     5,
+     151,
+     247,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     107,
+     20
+    ],
+    "text": "Letra: Shoko Omori"
+   },
+   {
+    "rect": [
+     5,
+     171,
+     247,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     131,
+     20
+    ],
+    "text": "Música: Tom-H@ck"
+   },
+   {
+    "rect": [
+     6,
+     190,
+     246,
+     21
+    ],
+    "erase": [
+     0,
+     0,
+     242,
+     21
+    ],
+    "text": "Programación de sonido: Tom-H@ck"
+   }
+  ]
+ },
+ "sel_staffroll_name_12.uvr": {
+  "style": {
+   "color": "ffccdd",
+   "gradient": [
+    "ffbbbb",
+    "ffccdd"
+   ],
+   "outline": "aa4466",
+   "outline_px": 1,
+   "outline2": "ee7799",
+   "outline2_px": 1,
+   "align": "left",
+   "bold": true
+  },
+  "rects": [
+   {
+    "rect": [
+     5,
+     28,
+     247,
+     22
+    ],
+    "erase": [
+     0,
+     0,
+     126,
+     22
+    ],
+    "text": "「Watashi wa Watashi no Michi o Iku」"
+   },
+   {
+    "rect": [
+     5,
+     51,
+     247,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     107,
+     20
+    ],
+    "text": "Letra: Shoko Omori"
+   },
+   {
+    "rect": [
+     5,
+     71,
+     247,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     131,
+     20
+    ],
+    "text": "Música: Tom-H@ck"
+   },
+   {
+    "rect": [
+     6,
+     90,
+     246,
+     21
+    ],
+    "erase": [
+     0,
+     0,
+     242,
+     21
+    ],
+    "text": "Programación de sonido: Tom-H@ck"
+   },
+   {
+    "rect": [
+     5,
+     130,
+     247,
+     22
+    ],
+    "erase": [
+     0,
+     0,
+     87,
+     22
+    ],
+    "text": "「\"Let's Go\"」"
+   },
+   {
+    "rect": [
+     5,
+     151,
+     247,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     113,
+     20
+    ],
+    "text": "Letra: KANATA"
+   },
+   {
+    "rect": [
+     5,
+     171,
+     247,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     131,
+     20
+    ],
+    "text": "Música: Tom-H@ck"
+   },
+   {
+    "rect": [
+     6,
+     190,
+     246,
+     21
+    ],
+    "erase": [
+     0,
+     0,
+     242,
+     21
+    ],
+    "text": "Programación de sonido: Tom-H@ck"
+   }
+  ]
+ },
+ "sel_staffroll_name_13.uvr": {
+  "style": {
+   "color": "ffccdd",
+   "gradient": [
+    "ffbbbb",
+    "ffccdd"
+   ],
+   "outline": "aa4466",
+   "outline_px": 1,
+   "outline2": "ee7799",
+   "outline2_px": 1,
+   "align": "left",
+   "bold": true
+  },
+  "rects": [
+   {
+    "rect": [
+     6,
+     29,
+     246,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     181,
+     20
+    ],
+    "text": "Producción musical"
+   },
+   {
+    "rect": [
+     7,
+     80,
+     245,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     193,
+     20
+    ],
+    "text": "Coordinación musical"
+   },
+   {
+    "rect": [
+     7,
+     130,
+     245,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     139,
+     20
+    ],
+    "text": "Mezcla"
+   }
+  ]
+ },
+ "sel_staffroll_name_14.uvr": {
+  "style": {
+   "color": "ffccdd",
+   "gradient": [
+    "ffbbbb",
+    "ffccdd"
+   ],
+   "outline": "aa4466",
+   "outline_px": 1,
+   "outline2": "ee7799",
+   "outline2_px": 1,
+   "align": "left",
+   "bold": true
+  },
+  "rects": [
+   {
+    "rect": [
+     6,
+     30,
+     246,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     99,
+     20
+    ],
+    "text": "Producción"
+   },
+   {
+    "rect": [
+     121,
+     50,
+     131,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     124,
+     20
+    ],
+    "text": "(Pony Canyon)"
+   },
+   {
+    "rect": [
+     121,
+     70,
+     131,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     124,
+     20
+    ],
+    "text": "(Pony Canyon)"
+   },
+   {
+    "rect": [
+     121,
+     90,
+     131,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     124,
+     20
+    ],
+    "text": "(Pony Canyon)"
+   }
+  ]
+ },
+ "sel_staffroll_name_15.uvr": {
+  "style": {
+   "color": "ffccdd",
+   "gradient": [
+    "ffbbbb",
+    "ffccdd"
+   ],
+   "outline": "aa4466",
+   "outline_px": 1,
+   "outline2": "ee7799",
+   "outline2_px": 1,
+   "align": "left",
+   "bold": true
+  },
+  "rects": [
+   {
+    "rect": [
+     6,
+     29,
+     246,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     153,
+     20
+    ],
+    "text": "<Ilustración de portada>"
+   },
+   {
+    "rect": [
+     5,
+     60,
+     247,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     188,
+     20
+    ],
+    "text": "Kyoto Animation Co., Ltd."
+   }
+  ]
+ },
+ "sel_staffroll_name_16.uvr": {
+  "style": {
+   "color": "ffccdd",
+   "gradient": [
+    "ffbbbb",
+    "ffccdd"
+   ],
+   "outline": "aa4466",
+   "outline_px": 1,
+   "outline2": "ee7799",
+   "outline2_px": 1,
+   "align": "left",
+   "bold": true
+  },
+  "rects": [
+   {
+    "rect": [
+     6,
+     29,
+     246,
+     21
+    ],
+    "erase": [
+     0,
+     0,
+     140,
+     21
+    ],
+    "text": "<Grabación y dirección de voces>"
+   },
+   {
+    "rect": [
+     6,
+     90,
+     246,
+     21
+    ],
+    "erase": [
+     0,
+     0,
+     99,
+     21
+    ],
+    "text": "<Edición de voces>"
+   },
+   {
+    "rect": [
+     6,
+     140,
+     246,
+     21
+    ],
+    "erase": [
+     0,
+     0,
+     126,
+     21
+    ],
+    "text": "<Producción de voces>"
+   },
+   {
+    "rect": [
+     6,
+     190,
+     246,
+     21
+    ],
+    "erase": [
+     0,
+     0,
+     113,
+     21
+    ],
+    "text": "<Estudio de grabación>"
+   }
+  ]
+ },
+ "sel_staffroll_name_17.uvr": {
+  "style": {
+   "color": "ffccdd",
+   "gradient": [
+    "ffbbbb",
+    "ffccdd"
+   ],
+   "outline": "aa4466",
+   "outline_px": 1,
+   "outline2": "ee7799",
+   "outline2_px": 1,
+   "align": "left",
+   "bold": true
+  },
+  "rects": [
+   {
+    "rect": [
+     6,
+     29,
+     246,
+     21
+    ],
+    "erase": [
+     0,
+     0,
+     127,
+     21
+    ],
+    "text": "<Colaboración en el desarrollo>"
+   },
+   {
+    "rect": [
+     4,
+     60,
+     248,
+     21
+    ],
+    "erase": [
+     0,
+     0,
+     231,
+     21
+    ],
+    "text": "Digital Media Lab, Inc."
+   },
+   {
+    "rect": [
+     6,
+     90,
+     246,
+     21
+    ],
+    "erase": [
+     0,
+     0,
+     168,
+     21
+    ],
+    "text": "Gestión del proyecto"
+   },
+   {
+    "rect": [
+     6,
+     130,
+     157,
+     21
+    ],
+    "erase": [
+     0,
+     0,
+     86,
+     21
+    ],
+    "text": "Dirección"
+   },
+   {
+    "rect": [
+     5,
+     150,
+     159,
+     21
+    ],
+    "erase": [
+     0,
+     0,
+     114,
+     21
+    ],
+    "text": "Asesoría de dirección"
+   },
+   {
+    "rect": [
+     6,
+     190,
+     158,
+     21
+    ],
+    "erase": [
+     0,
+     0,
+     139,
+     21
+    ],
+    "text": "Gestión de sonido"
+   }
+  ]
+ },
+ "sel_staffroll_name_18.uvr": {
+  "style": {
+   "color": "ffccdd",
+   "gradient": [
+    "ffbbbb",
+    "ffccdd"
+   ],
+   "outline": "aa4466",
+   "outline_px": 1,
+   "outline2": "ee7799",
+   "outline2_px": 1,
+   "align": "left",
+   "bold": true
+  },
+  "rects": [
+   {
+    "rect": [
+     6,
+     62,
+     246,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     167,
+     20
+    ],
+    "text": "Gestión del proyecto"
+   },
+   {
+    "rect": [
+     6,
+     122,
+     158,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     85,
+     20
+    ],
+    "text": "Dirección"
+   },
+   {
+    "rect": [
+     6,
+     142,
+     159,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     71,
+     20
+    ],
+    "text": "Planificación"
+   }
+  ]
+ },
+ "sel_staffroll_name_19.uvr": {
+  "style": {
+   "color": "ffccdd",
+   "gradient": [
+    "ffbbbb",
+    "ffccdd"
+   ],
+   "outline": "aa4466",
+   "outline_px": 1,
+   "outline2": "ee7799",
+   "outline2_px": 1,
+   "align": "left",
+   "bold": true
+  },
+  "rects": [
+   {
+    "rect": [
+     5,
+     32,
+     247,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     72,
+     20
+    ],
+    "text": "Diseño"
+   },
+   {
+    "rect": [
+     6,
+     53,
+     157,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     112,
+     20
+    ],
+    "text": "Dirección de diseño"
+   },
+   {
+    "rect": [
+     6,
+     73,
+     159,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     154,
+     20
+    ],
+    "text": "Modelado de personajes"
+   },
+   {
+    "rect": [
+     5,
+     133,
+     159,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     32,
+     20
+    ],
+    "text": "Fondos"
+   },
+   {
+    "rect": [
+     5,
+     194,
+     159,
+     19
+    ],
+    "erase": [
+     0,
+     0,
+     45,
+     19
+    ],
+    "text": "Cámara"
+   }
+  ]
+ },
+ "sel_staffroll_name_20.uvr": {
+  "style": {
+   "color": "ffccdd",
+   "gradient": [
+    "ffbbbb",
+    "ffccdd"
+   ],
+   "outline": "aa4466",
+   "outline_px": 1,
+   "outline2": "ee7799",
+   "outline2_px": 1,
+   "align": "left",
+   "bold": true
+  },
+  "rects": [
+   {
+    "rect": [
+     5,
+     31,
+     159,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     101,
+     20
+    ],
+    "text": "Modelado de vestuario"
+   },
+   {
+    "rect": [
+     6,
+     132,
+     158,
+     21
+    ],
+    "erase": [
+     0,
+     0,
+     72,
+     21
+    ],
+    "text": "Animación"
+   }
+  ]
+ },
+ "sel_staffroll_name_21.uvr": {
+  "style": {
+   "color": "ffccdd",
+   "gradient": [
+    "ffbbbb",
+    "ffccdd"
+   ],
+   "outline": "aa4466",
+   "outline_px": 1,
+   "outline2": "ee7799",
+   "outline2_px": 1,
+   "align": "left",
+   "bold": true
+  },
+  "rects": [
+   {
+    "rect": [
+     7,
+     31,
+     157,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     71,
+     20
+    ],
+    "text": "Consola"
+   },
+   {
+    "rect": [
+     6,
+     92,
+     246,
+     21
+    ],
+    "erase": [
+     0,
+     0,
+     86,
+     21
+    ],
+    "text": "Programación"
+   }
+  ]
+ },
+ "sel_staffroll_name_22.uvr": {
+  "style": {
+   "color": "ffccdd",
+   "gradient": [
+    "ffbbbb",
+    "ffccdd"
+   ],
+   "outline": "aa4466",
+   "outline_px": 1,
+   "outline2": "ee7799",
+   "outline2_px": 1,
+   "align": "left",
+   "bold": true
+  },
+  "rects": [
+   {
+    "rect": [
+     7,
+     31,
+     158,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     43,
+     20
+    ],
+    "text": "Música de fondo"
+   },
+   {
+    "rect": [
+     6,
+     52,
+     159,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     28,
+     20
+    ],
+    "text": "Efectos de sonido"
+   }
+  ]
+ },
+ "sel_staffroll_name_23.uvr": {
+  "style": {
+   "color": "ffccdd",
+   "gradient": [
+    "ffbbbb",
+    "ffccdd"
+   ],
+   "outline": "aa4466",
+   "outline_px": 1,
+   "outline2": "ee7799",
+   "outline2_px": 1,
+   "align": "left",
+   "bold": true
+  },
+  "rects": [
+   {
+    "rect": [
+     6,
+     31,
+     246,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     98,
+     20
+    ],
+    "text": "<Producción>"
+   },
+   {
+    "rect": [
+     5,
+     62,
+     247,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     92,
+     20
+    ],
+    "text": "SEGA Corporation"
+   },
+   {
+    "rect": [
+     6,
+     82,
+     158,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     99,
+     20
+    ],
+    "text": "Producción"
+   },
+   {
+    "rect": [
+     6,
+     102,
+     158,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     85,
+     20
+    ],
+    "text": "Dirección"
+   }
+  ]
+ },
+ "sel_staffroll_name_24.uvr": {
+  "style": {
+   "color": "ffccdd",
+   "gradient": [
+    "ffbbbb",
+    "ffccdd"
+   ],
+   "outline": "aa4466",
+   "outline_px": 1,
+   "outline2": "ee7799",
+   "outline2_px": 1,
+   "align": "left",
+   "bold": true
+  },
+  "rects": [
+   {
+    "rect": [
+     6,
+     31,
+     246,
+     21
+    ],
+    "erase": [
+     0,
+     0,
+     168,
+     21
+    ],
+    "text": "Asistencia de dirección"
+   },
+   {
+    "rect": [
+     6,
+     72,
+     246,
+     21
+    ],
+    "erase": [
+     0,
+     0,
+     168,
+     21
+    ],
+    "text": "Gestión del proyecto"
+   }
+  ]
+ },
+ "sel_staffroll_name_25.uvr": {
+  "style": {
+   "color": "ffccdd",
+   "gradient": [
+    "ffbbbb",
+    "ffccdd"
+   ],
+   "outline": "aa4466",
+   "outline_px": 1,
+   "outline2": "ee7799",
+   "outline2_px": 1,
+   "align": "left",
+   "bold": true
+  },
+  "rects": [
+   {
+    "rect": [
+     5,
+     31,
+     158,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     98,
+     20
+    ],
+    "text": "Promoción"
+   },
+   {
+    "rect": [
+     4,
+     72,
+     159,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     85,
+     20
+    ],
+    "text": "Publicidad"
+   },
+   {
+    "rect": [
+     3,
+     112,
+     160,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     33,
+     20
+    ],
+    "text": "Ventas"
+   },
+   {
+    "rect": [
+     5,
+     152,
+     158,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     71,
+     20
+    ],
+    "text": "Licencias"
+   }
+  ]
+ },
+ "sel_staffroll_name_26.uvr": {
+  "style": {
+   "color": "ffccdd",
+   "gradient": [
+    "ffbbbb",
+    "ffccdd"
+   ],
+   "outline": "aa4466",
+   "outline_px": 1,
+   "outline2": "ee7799",
+   "outline2_px": 1,
+   "align": "left",
+   "bold": true
+  },
+  "rects": [
+   {
+    "rect": [
+     5,
+     31,
+     158,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     125,
+     20
+    ],
+    "text": "Promoción AM"
+   },
+   {
+    "rect": [
+     4,
+     72,
+     248,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     183,
+     20
+    ],
+    "text": "Caja y manual"
+   },
+   {
+    "rect": [
+     3,
+     152,
+     160,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     100,
+     20
+    ],
+    "text": "Diseño web"
+   }
+  ]
+ },
+ "sel_staffroll_name_27.uvr": {
+  "style": {
+   "color": "ffccdd",
+   "gradient": [
+    "ffbbbb",
+    "ffccdd"
+   ],
+   "outline": "aa4466",
+   "outline_px": 1,
+   "outline2": "ee7799",
+   "outline2_px": 1,
+   "align": "left",
+   "bold": true
+  },
+  "rects": [
+   {
+    "rect": [
+     6,
+     31,
+     246,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     85,
+     20
+    ],
+    "text": "Equipo de pruebas"
+   }
+  ]
+ },
+ "sel_staffroll_name_28.uvr": {
+  "style": {
+   "color": "ffccdd",
+   "gradient": [
+    "ffbbbb",
+    "ffccdd"
+   ],
+   "outline": "aa4466",
+   "outline_px": 1,
+   "outline2": "ee7799",
+   "outline2_px": 1,
+   "align": "left",
+   "bold": true
+  },
+  "rects": [
+   {
+    "rect": [
+     5,
+     31,
+     247,
+     21
+    ],
+    "erase": [
+     0,
+     0,
+     86,
+     21
+    ],
+    "text": "Apoyo al desarrollo"
+   }
+  ]
+ },
+ "sel_staffroll_name_29.uvr": {
+  "style": {
+   "color": "ffccdd",
+   "gradient": [
+    "ffbbbb",
+    "ffccdd"
+   ],
+   "outline": "aa4466",
+   "outline_px": 1,
+   "outline2": "ee7799",
+   "outline2_px": 1,
+   "align": "left",
+   "bold": true
+  },
+  "rects": [
+   {
+    "rect": [
+     5,
+     31,
+     247,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     127,
+     20
+    ],
+    "text": "Agradecimientos especiales"
+   }
+  ]
+ },
+ "sel_staffroll_name_30.uvr": {
+  "style": {
+   "color": "ffccdd",
+   "gradient": [
+    "ffbbbb",
+    "ffccdd"
+   ],
+   "outline": "aa4466",
+   "outline_px": 1,
+   "outline2": "ee7799",
+   "outline2_px": 1,
+   "align": "left",
+   "bold": true
+  },
+  "rects": [
+   {
+    "rect": [
+     6,
+     30,
+     158,
+     21
+    ],
+    "erase": [
+     0,
+     0,
+     139,
+     21
+    ],
+    "text": "Producción sénior"
+   }
+  ]
+ },
+ "sel_staffroll_name_31.uvr": {
+  "style": {
+   "color": "ffccdd",
+   "gradient": [
+    "ffbbbb",
+    "ffccdd"
+   ],
+   "outline": "aa4466",
+   "outline_px": 1,
+   "outline2": "ee7799",
+   "outline2_px": 1,
+   "align": "left",
+   "bold": true
+  },
+  "rects": [
+   {
+    "rect": [
+     5,
+     30,
+     159,
+     21
+    ],
+    "erase": [
+     0,
+     0,
+     140,
+     21
+    ],
+    "text": "Jefatura de producción"
+   }
+  ]
+ },
+ "sel_staffroll_name_32.uvr": {
+  "style": {
+   "color": "ffccdd",
+   "gradient": [
+    "ffbbbb",
+    "ffccdd"
+   ],
+   "outline": "aa4466",
+   "outline_px": 1,
+   "outline2": "ee7799",
+   "outline2_px": 1,
+   "align": "left",
+   "bold": true
+  },
+  "rects": [
+   {
+    "rect": [
+     6,
+     31,
+     246,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     208,
+     20
+    ],
+    "text": "Supervisión ejecutiva"
+   }
+  ]
+ },
+ "sel_staffroll_name_33.uvr": {
+  "style": {
+   "color": "ffccdd",
+   "gradient": [
+    "ffbbbb",
+    "ffccdd"
+   ],
+   "outline": "aa4466",
+   "outline_px": 1,
+   "outline2": "ee7799",
+   "outline2_px": 1,
+   "align": "left",
+   "bold": true
+  },
+  "rects": [
+   {
+    "rect": [
+     6,
+     31,
+     246,
+     20
+    ],
+    "erase": [
+     0,
+     0,
+     195,
+     20
+    ],
+    "text": "Producción ejecutiva"
+   }
+  ]
+ },
+ "sel_album_eve_cap_01.uvr": {
+  "rects": [
+   {
+    "rect": [
+     53,
+     22,
+     102,
+     27
+    ],
+    "heal": [
+     [
+      0,
+      0,
+      102,
+      27
+     ]
+    ],
+    "heal_colors": [
+     "000000",
+     "e0d8d0"
+    ],
+    "heal_tolerance": 40,
+    "heal_grow": 1,
+    "keep": 3,
+    "right": 8,
+    "text": "¡Antes de tocar,\nmirad esto! ¡Las\nreglas del club!",
+    "color": "181818",
+    "outline": null,
+    "gradient": null,
+    "align": "left",
+    "scale": 0.75,
+    "line_height": 9
+   }
+  ]
+ },
+ "sel_album_eve_cap_02.uvr": {
+  "rects": [
+   {
+    "rect": [
+     92,
+     23,
+     103,
+     27
+    ],
+    "heal": [
+     [
+      0,
+      0,
+      103,
+      27
+     ]
+    ],
+    "heal_colors": [
+     "000000",
+     "e0d8d0"
+    ],
+    "heal_tolerance": 40,
+    "heal_grow": 1,
+    "keep": 3,
+    "right": 8,
+    "text": "Tengo pastel.\n¿Hacemos una pausa\npara el té?",
+    "color": "181818",
+    "outline": null,
+    "gradient": null,
+    "align": "left",
+    "scale": 0.75,
+    "line_height": 9
+   }
+  ]
+ },
+ "sel_album_eve_cap_04.uvr": {
+  "rects": [
+   {
+    "rect": [
+     5,
+     23,
+     101,
+     27
+    ],
+    "heal": [
+     [
+      0,
+      0,
+      101,
+      27
+     ]
+    ],
+    "heal_colors": [
+     "000000",
+     "e0d8d0"
+    ],
+    "heal_tolerance": 40,
+    "heal_grow": 1,
+    "keep": 3,
+    "right": 8,
+    "text": "¡Por e-so! ¡Mirad! ¡Os\nhe hecho trajes a\ntodas~!",
+    "color": "181818",
+    "outline": null,
+    "gradient": null,
+    "align": "left",
+    "scale": 0.75,
+    "line_height": 9
+   }
+  ]
+ },
+ "sel_album_eve_cap_08.uvr": {
+  "rects": [
+   {
+    "rect": [
+     56,
+     16,
+     103,
+     27
+    ],
+    "heal": [
+     [
+      0,
+      0,
+      103,
+      27
+     ]
+    ],
+    "heal_colors": [
+     "000000",
+     "e0d8d0"
+    ],
+    "heal_tolerance": 40,
+    "heal_grow": 1,
+    "keep": 3,
+    "right": 8,
+    "text": "¡Houkago Tea Time!\n¡Seguiremos a toda\nmáquina!",
+    "color": "181818",
+    "outline": null,
+    "gradient": null,
+    "align": "left",
+    "scale": 0.75,
+    "line_height": 9
+   }
+  ]
+ },
+ "sel_album_eve_cap_09.uvr": {
+  "rects": [
+   {
+    "rect": [
+     2,
+     19,
+     102,
+     27
+    ],
+    "heal": [
+     [
+      0,
+      0,
+      102,
+      27
+     ]
+    ],
+    "heal_colors": [
+     "000000",
+     "e0d8d0"
+    ],
+    "heal_tolerance": 40,
+    "heal_grow": 1,
+    "keep": 3,
+    "right": 8,
+    "text": "¡El primer concierto\nde Houkago Tea\nTime! ¡Todo un éxito!",
+    "color": "181818",
+    "outline": null,
+    "gradient": null,
+    "align": "left",
+    "scale": 0.75,
+    "line_height": 9
+   }
+  ]
+ },
+ "sel_album_eve_cap_10.uvr": {
+  "rects": [
+   {
+    "rect": [
+     1,
+     19,
+     213,
+     27
+    ],
+    "heal": [
+     [
+      0,
+      0,
+      213,
+      27
+     ]
+    ],
+    "heal_colors": [
+     "000000",
+     "e0d8d0"
+    ],
+    "heal_tolerance": 40,
+    "heal_grow": 1,
+    "keep": 3,
+    "right": 8,
+    "text": "¡K-ON! ¡Nos encanta!",
+    "color": "181818",
+    "outline": null,
+    "gradient": null,
+    "align": "left",
+    "scale": 1.0,
+    "line_height": 12
+   }
+  ]
+ },
+ "sel_album_eve_cap_12.uvr": {
+  "rects": [
+   {
+    "rect": [
+     94,
+     29,
+     83,
+     27
+    ],
+    "heal": [
+     [
+      0,
+      0,
+      83,
+      27
+     ]
+    ],
+    "heal_colors": [
+     "000000",
+     "e0d8d0"
+    ],
+    "heal_tolerance": 40,
+    "heal_grow": 1,
+    "keep": 3,
+    "right": 8,
+    "text": "…¡Increíble! ¡Me\nda envidia!",
+    "color": "181818",
+    "outline": null,
+    "gradient": null,
+    "align": "left",
+    "scale": 0.8,
+    "line_height": 10
+   }
+  ]
+ },
+ "sel_album_eve_cap_13.uvr": {
+  "rects": [
+   {
+    "rect": [
+     58,
+     24,
+     83,
+     27
+    ],
+    "heal": [
+     [
+      0,
+      0,
+      83,
+      27
+     ]
+    ],
+    "heal_colors": [
+     "000000",
+     "e0d8d0"
+    ],
+    "heal_tolerance": 40,
+    "heal_grow": 1,
+    "keep": 3,
+    "right": 8,
+    "text": "¡Los dedos de\nMio-chan son\nblanditos~!",
+    "color": "181818",
+    "outline": null,
+    "gradient": null,
+    "align": "left",
+    "scale": 0.75,
+    "line_height": 9
+   }
+  ]
+ },
+ "sel_album_eve_cap_14.uvr": {
+  "rects": [
+   {
+    "rect": [
+     59,
+     19,
+     103,
+     27
+    ],
+    "heal": [
+     [
+      0,
+      0,
+      103,
+      27
+     ]
+    ],
+    "heal_colors": [
+     "000000",
+     "e0d8d0"
+    ],
+    "heal_tolerance": 40,
+    "heal_grow": 1,
+    "keep": 3,
+    "right": 8,
+    "text": "¡No puedo! ¡No\nconsigo\nconcentrarme~!",
+    "color": "181818",
+    "outline": null,
+    "gradient": null,
+    "align": "left",
+    "scale": 0.75,
+    "line_height": 9
+   }
+  ]
+ },
+ "sel_album_eve_cap_15.uvr": {
+  "rects": [
+   {
+    "rect": [
+     56,
+     17,
+     102,
+     26
+    ],
+    "heal": [
+     [
+      0,
+      0,
+      102,
+      26
+     ]
+    ],
+    "heal_colors": [
+     "000000",
+     "e0d8d0"
+    ],
+    "heal_tolerance": 40,
+    "heal_grow": 1,
+    "keep": 3,
+    "right": 8,
+    "text": "¡U-uoooh!\n¡Uryaryaryaryaaa!",
+    "color": "181818",
+    "outline": null,
+    "gradient": null,
+    "align": "left",
+    "scale": 0.8,
+    "line_height": 10
+   }
+  ]
+ },
+ "sel_album_eve_cap_16.uvr": {
+  "rects": [
+   {
+    "rect": [
+     86,
+     15,
+     103,
+     27
+    ],
+    "heal": [
+     [
+      0,
+      0,
+      103,
+      27
+     ]
+    ],
+    "heal_colors": [
+     "000000",
+     "e0d8d0"
+    ],
+    "heal_tolerance": 40,
+    "heal_grow": 1,
+    "keep": 3,
+    "right": 8,
+    "text": "Os estaba…\n¡esperandoooo!",
+    "color": "181818",
+    "outline": null,
+    "gradient": null,
+    "align": "left",
+    "scale": 1.0,
+    "line_height": 12
+   }
+  ]
+ },
+ "sel_album_eve_cap_17.uvr": {
+  "rects": [
+   {
+    "rect": [
+     98,
+     15,
+     103,
+     27
+    ],
+    "heal": [
+     [
+      0,
+      0,
+      103,
+      27
+     ]
+    ],
+    "heal_colors": [
+     "000000",
+     "e0d8d0"
+    ],
+    "heal_tolerance": 40,
+    "heal_grow": 1,
+    "keep": 3,
+    "right": 8,
+    "text": "¡Sí, yujuuu!",
+    "color": "181818",
+    "outline": null,
+    "gradient": null,
+    "align": "left",
+    "scale": 1.0,
+    "line_height": 12
+   }
+  ]
+ },
+ "sel_album_eve_cap_18.uvr": {
+  "rects": [
+   {
+    "rect": [
+     100,
+     24,
+     84,
+     27
+    ],
+    "heal": [
+     [
+      0,
+      0,
+      84,
+      27
+     ]
+    ],
+    "heal_colors": [
+     "000000",
+     "e0d8d0"
+    ],
+    "heal_tolerance": 40,
+    "heal_grow": 1,
+    "keep": 3,
+    "right": 8,
+    "text": "¡Adelante\ncon ello!",
+    "color": "181818",
+    "outline": null,
+    "gradient": null,
+    "align": "left",
+    "scale": 1.0,
+    "line_height": 12
+   }
+  ]
+ },
+ "sel_album_eve_cap_19.uvr": {
+  "rects": [
+   {
+    "rect": [
+     99,
+     26,
+     83,
+     27
+    ],
+    "heal": [
+     [
+      0,
+      0,
+      83,
+      27
+     ]
+    ],
+    "heal_colors": [
+     "000000",
+     "e0d8d0"
+    ],
+    "heal_tolerance": 40,
+    "heal_grow": 1,
+    "keep": 3,
+    "right": 8,
+    "text": "Venga, venga,\nvenga… venga,\nvenga…",
+    "color": "181818",
+    "outline": null,
+    "gradient": null,
+    "align": "left",
+    "scale": 0.75,
+    "line_height": 9
+   }
+  ]
+ },
+ "sel_album_eve_cap_20.uvr": {
+  "rects": [
+   {
+    "rect": [
+     36,
+     28,
+     141,
+     26
+    ],
+    "heal": [
+     [
+      0,
+      0,
+      141,
+      26
+     ]
+    ],
+    "heal_colors": [
+     "000000",
+     "e0d8d0"
+    ],
+    "heal_tolerance": 40,
+    "heal_grow": 1,
+    "keep": 3,
+    "right": 8,
+    "text": "¡Hah! ¡Dosukoi,\ndosukoi!",
+    "color": "181818",
+    "outline": null,
+    "gradient": null,
+    "align": "left",
+    "scale": 1.0,
+    "line_height": 12
+   }
+  ]
+ },
+ "sel_album_eve_cap_21.uvr": {
+  "rects": [
+   {
+    "rect": [
+     52,
+     17,
+     83,
+     27
+    ],
+    "heal": [
+     [
+      0,
+      0,
+      83,
+      27
+     ]
+    ],
+    "heal_colors": [
+     "000000",
+     "e0d8d0"
+    ],
+    "heal_tolerance": 40,
+    "heal_grow": 1,
+    "keep": 3,
+    "right": 8,
+    "text": "¡Hala! ¡Y sin\nsudar ni una\ngota!",
+    "color": "181818",
+    "outline": null,
+    "gradient": null,
+    "align": "left",
+    "scale": 0.75,
+    "line_height": 9
+   }
+  ]
+ },
+ "sel_album_eve_cap_22.uvr": {
+  "rects": [
+   {
+    "rect": [
+     6,
+     25,
+     104,
+     27
+    ],
+    "heal": [
+     [
+      0,
+      0,
+      104,
+      27
+     ]
+    ],
+    "heal_colors": [
+     "000000",
+     "e0d8d0"
+    ],
+    "heal_tolerance": 40,
+    "heal_grow": 1,
+    "keep": 3,
+    "right": 8,
+    "text": "Quería este juego\nde mesa, así que me\nlo cambiaron.",
+    "color": "181818",
+    "outline": null,
+    "gradient": null,
+    "align": "left",
+    "scale": 0.75,
+    "line_height": 9
+   }
+  ]
+ },
+ "sel_album_eve_cap_23.uvr": {
+  "rects": [
+   {
+    "rect": [
+     111,
+     30,
+     102,
+     27
+    ],
+    "heal": [
+     [
+      0,
+      0,
+      102,
+      27
+     ]
+    ],
+    "heal_colors": [
+     "000000",
+     "e0d8d0"
+    ],
+    "heal_tolerance": 40,
+    "heal_grow": 1,
+    "keep": 3,
+    "right": 8,
+    "text": "Hay que reservar\ncon un mes. ¡Lo\nsiento!",
+    "color": "181818",
+    "outline": null,
+    "gradient": null,
+    "align": "left",
+    "scale": 0.75,
+    "line_height": 9
+   }
+  ]
+ },
+ "sel_album_eve_cap_24.uvr": {
+  "rects": [
+   {
+    "rect": [
+     28,
+     23,
+     84,
+     27
+    ],
+    "heal": [
+     [
+      0,
+      0,
+      84,
+      27
+     ]
+    ],
+    "heal_colors": [
+     "000000",
+     "e0d8d0"
+    ],
+    "heal_tolerance": 40,
+    "heal_grow": 1,
+    "keep": 3,
+    "right": 8,
+    "text": "¡Jo! ¡Heladooo,\nheladooo!",
+    "color": "181818",
+    "outline": null,
+    "gradient": null,
+    "align": "left",
+    "scale": 0.8,
+    "line_height": 10
+   }
+  ]
+ },
+ "sel_album_eve_cap_25.uvr": {
+  "rects": [
+   {
+    "rect": [
+     74,
+     20,
+     85,
+     28
+    ],
+    "heal": [
+     [
+      0,
+      0,
+      85,
+      28
+     ]
+    ],
+    "heal_colors": [
+     "000000",
+     "e0d8d0"
+    ],
+    "heal_tolerance": 40,
+    "heal_grow": 1,
+    "keep": 3,
+    "right": 8,
+    "text": "¡Silenciooo!",
+    "color": "181818",
+    "outline": null,
+    "gradient": null,
+    "align": "left",
+    "scale": 1.0,
+    "line_height": 12
+   }
+  ]
+ },
+ "sel_album_eve_cap_26.uvr": {
+  "rects": [
+   {
+    "rect": [
+     67,
+     27,
+     83,
+     27
+    ],
+    "heal": [
+     [
+      0,
+      0,
+      83,
+      27
+     ]
+    ],
+    "heal_colors": [
+     "000000",
+     "e0d8d0"
+    ],
+    "heal_tolerance": 40,
+    "heal_grow": 1,
+    "keep": 3,
+    "right": 8,
+    "text": "N-nya~…",
+    "color": "181818",
+    "outline": null,
+    "gradient": null,
+    "align": "left",
+    "scale": 1.0,
+    "line_height": 12
+   }
+  ]
+ },
+ "sel_album_eve_cap_27.uvr": {
+  "rects": [
+   {
+    "rect": [
+     83,
+     28,
+     64,
+     27
+    ],
+    "heal": [
+     [
+      0,
+      0,
+      64,
+      27
+     ]
+    ],
+    "heal_colors": [
+     "000000",
+     "e0d8d0"
+    ],
+    "heal_tolerance": 40,
+    "heal_grow": 1,
+    "keep": 3,
+    "right": 8,
+    "text": "Uuh~…\n*ñam*",
+    "color": "181818",
+    "outline": null,
+    "gradient": null,
+    "align": "left",
+    "scale": 1.0,
+    "line_height": 12
+   }
+  ]
+ },
+ "sel_album_eve_cap_28.uvr": {
+  "rects": [
+   {
+    "rect": [
+     30,
+     24,
+     84,
+     27
+    ],
+    "heal": [
+     [
+      0,
+      0,
+      84,
+      27
+     ]
+    ],
+    "heal_colors": [
+     "000000",
+     "e0d8d0"
+    ],
+    "heal_tolerance": 40,
+    "heal_grow": 1,
+    "keep": 3,
+    "right": 8,
+    "text": "Hmm… Una banda\nexterna suena\nbien.",
+    "color": "181818",
+    "outline": null,
+    "gradient": null,
+    "align": "left",
+    "scale": 0.75,
+    "line_height": 9
+   }
+  ]
+ },
+ "sel_album_eve_cap_29.uvr": {
+  "rects": [
+   {
+    "rect": [
+     35,
+     24,
+     84,
+     28
+    ],
+    "heal": [
+     [
+      0,
+      0,
+      84,
+      28
+     ]
+    ],
+    "heal_colors": [
+     "000000",
+     "e0d8d0"
+    ],
+    "heal_tolerance": 40,
+    "heal_grow": 1,
+    "keep": 3,
+    "right": 8,
+    "text": "¡Anda! Así que\nse llama\nafinador.",
+    "color": "181818",
+    "outline": null,
+    "gradient": null,
+    "align": "left",
+    "scale": 0.75,
+    "line_height": 9
+   }
+  ]
+ },
+ "sel_album_eve_cap_30.uvr": {
+  "rects": [
+   {
+    "rect": [
+     103,
+     21,
+     84,
+     27
+    ],
+    "heal": [
+     [
+      0,
+      0,
+      84,
+      27
+     ]
+    ],
+    "heal_colors": [
+     "000000",
+     "e0d8d0"
+    ],
+    "heal_tolerance": 40,
+    "heal_grow": 1,
+    "keep": 3,
+    "right": 8,
+    "text": "¿Conoces la\nhistoria de los\npercebes?",
+    "color": "181818",
+    "outline": null,
+    "gradient": null,
+    "align": "left",
+    "scale": 0.75,
+    "line_height": 9
+   }
+  ]
+ },
+ "sel_album_eve_cap_31.uvr": {
+  "rects": [
+   {
+    "rect": [
+     15,
+     23,
+     101,
+     27
+    ],
+    "heal": [
+     [
+      0,
+      0,
+      101,
+      27
+     ]
+    ],
+    "heal_colors": [
+     "000000",
+     "e0d8d0"
+    ],
+    "heal_tolerance": 40,
+    "heal_grow": 1,
+    "keep": 3,
+    "right": 8,
+    "text": "¡Tampoco\nquiero barco~!",
+    "color": "181818",
+    "outline": null,
+    "gradient": null,
+    "align": "left",
+    "scale": 1.0,
+    "line_height": 12
+   }
+  ]
+ },
+ "sel_album_eve_cap_32.uvr": {
+  "rects": [
+   {
+    "rect": [
+     69,
+     26,
+     104,
+     27
+    ],
+    "heal": [
+     [
+      0,
+      0,
+      104,
+      27
+     ]
+    ],
+    "heal_colors": [
+     "000000",
+     "e0d8d0"
+    ],
+    "heal_tolerance": 40,
+    "heal_grow": 1,
+    "keep": 3,
+    "right": 8,
+    "text": "¡Qué envidia~! Quiero\nuna Mugi-chan en\ncada casa.",
+    "color": "181818",
+    "outline": null,
+    "gradient": null,
+    "align": "left",
+    "scale": 0.75,
+    "line_height": 9
+   }
+  ]
+ },
+ "sel_album_eve_cap_33.uvr": {
+  "rects": [
+   {
+    "rect": [
+     70,
+     25,
+     103,
+     26
+    ],
+    "heal": [
+     [
+      0,
+      0,
+      103,
+      26
+     ]
+    ],
+    "heal_colors": [
+     "000000",
+     "e0d8d0"
+    ],
+    "heal_tolerance": 40,
+    "heal_grow": 1,
+    "keep": 3,
+    "right": 8,
+    "text": "¡Así, así! Bueno,\n¡a ensayar!",
+    "color": "181818",
+    "outline": null,
+    "gradient": null,
+    "align": "left",
+    "scale": 0.9,
+    "line_height": 11
+   }
+  ]
+ },
+ "sel_album_eve_cap_34.uvr": {
+  "rects": [
+   {
+    "rect": [
+     78,
+     24,
+     104,
+     27
+    ],
+    "heal": [
+     [
+      0,
+      0,
+      104,
+      27
+     ]
+    ],
+    "heal_colors": [
+     "000000",
+     "e0d8d0"
+    ],
+    "heal_tolerance": 40,
+    "heal_grow": 1,
+    "keep": 3,
+    "right": 8,
+    "text": "¡Uaah… qué galleta\ntan grande! ¿Cómo\nse come?",
+    "color": "181818",
+    "outline": null,
+    "gradient": null,
+    "align": "left",
+    "scale": 0.75,
+    "line_height": 9
+   }
+  ]
+ },
+ "sel_album_eve_cap_35.uvr": {
+  "rects": [
+   {
+    "rect": [
+     78,
+     24,
+     104,
+     27
+    ],
+    "heal": [
+     [
+      0,
+      0,
+      104,
+      27
+     ]
+    ],
+    "heal_colors": [
+     "000000",
+     "e0d8d0"
+    ],
+    "heal_tolerance": 40,
+    "heal_grow": 1,
+    "keep": 3,
+    "right": 8,
+    "text": "¡Azu-nyan! ¡Por fin\nhe encontrado la\n\"concha súper rica\"!",
+    "color": "181818",
+    "outline": null,
+    "gradient": null,
+    "align": "left",
+    "scale": 0.75,
+    "line_height": 9
+   }
+  ]
+ },
+ "sel_album_eve_cap_36.uvr": {
+  "rects": [
+   {
+    "rect": [
+     38,
+     25,
+     86,
+     27
+    ],
+    "heal": [
+     [
+      0,
+      0,
+      86,
+      27
+     ]
+    ],
+    "heal_colors": [
+     "000000",
+     "e0d8d0"
+    ],
+    "heal_tolerance": 40,
+    "heal_grow": 1,
+    "keep": 3,
+    "right": 8,
+    "text": "¡No te vayas,\nAzusa! ¡Quédate\ncon nosotras!!",
+    "color": "181818",
+    "outline": null,
+    "gradient": null,
+    "align": "left",
+    "scale": 0.75,
+    "line_height": 9
+   }
+  ]
+ },
+ "sel_album_eve_cap_37.uvr": {
+  "rects": [
+   {
+    "rect": [
+     86,
+     24,
+     103,
+     27
+    ],
+    "heal": [
+     [
+      0,
+      0,
+      103,
+      27
+     ]
+    ],
+    "heal_colors": [
+     "000000",
+     "e0d8d0"
+    ],
+    "heal_tolerance": 40,
+    "heal_grow": 1,
+    "keep": 3,
+    "right": 8,
+    "text": "Es un entrenamiento\nsecreto, aquí no\nhay nadie, jaja.",
+    "color": "181818",
+    "outline": null,
+    "gradient": null,
+    "align": "left",
+    "scale": 0.75,
+    "line_height": 9
+   }
+  ]
+ },
+ "sel_album_eve_cap_38.uvr": {
+  "rects": [
+   {
+    "rect": [
+     43,
+     23,
+     121,
+     27
+    ],
+    "heal": [
+     [
+      0,
+      0,
+      121,
+      27
+     ]
+    ],
+    "heal_colors": [
+     "000000",
+     "e0d8d0"
+    ],
+    "heal_tolerance": 40,
+    "heal_grow": 1,
+    "keep": 3,
+    "right": 8,
+    "text": "Un, tan, ¡un, tan!",
+    "color": "181818",
+    "outline": null,
+    "gradient": null,
+    "align": "left",
+    "scale": 1.0,
+    "line_height": 12
+   }
+  ]
+ },
+ "sel_album_eve_cap_39.uvr": {
+  "rects": [
+   {
+    "rect": [
+     30,
+     28,
+     65,
+     27
+    ],
+    "heal": [
+     [
+      0,
+      0,
+      65,
+      27
+     ]
+    ],
+    "heal_colors": [
+     "000000",
+     "e0d8d0"
+    ],
+    "heal_tolerance": 40,
+    "heal_grow": 1,
+    "keep": 3,
+    "right": 8,
+    "text": "¡Mira! ¡Ponte\nunas orejas\nde gato♪!",
+    "color": "181818",
+    "outline": null,
+    "gradient": null,
+    "align": "left",
+    "scale": 0.75,
+    "line_height": 9
+   }
+  ]
+ },
+ "sel_album_eve_cap_40.uvr": {
+  "rects": [
+   {
+    "rect": [
+     104,
+     28,
+     102,
+     26
+    ],
+    "heal": [
+     [
+      0,
+      0,
+      102,
+      26
+     ]
+    ],
+    "heal_colors": [
+     "000000",
+     "e0d8d0"
+    ],
+    "heal_tolerance": 40,
+    "heal_grow": 1,
+    "keep": 3,
+    "right": 8,
+    "text": "Ay, Ricchan… ¿por\nqué eres tú\nRicchan?",
+    "color": "181818",
+    "outline": null,
+    "gradient": null,
+    "align": "left",
+    "scale": 0.75,
+    "line_height": 9
+   }
+  ]
+ },
+ "sel_album_eve_cap_41.uvr": {
+  "rects": [
+   {
+    "rect": [
+     6,
+     28,
+     102,
+     27
+    ],
+    "heal": [
+     [
+      0,
+      0,
+      102,
+      27
+     ]
+    ],
+    "heal_colors": [
+     "000000",
+     "e0d8d0"
+    ],
+    "heal_tolerance": 40,
+    "heal_grow": 1,
+    "keep": 3,
+    "right": 8,
+    "text": "¡Azu-nyan! ¡Taiyaki,\nque te encantan~!",
+    "color": "181818",
+    "outline": null,
+    "gradient": null,
+    "align": "left",
+    "scale": 0.75,
+    "line_height": 9
+   }
+  ]
+ },
+ "sel_album_eve_cap_42.uvr": {
+  "rects": [
+   {
+    "rect": [
+     68,
+     22,
+     102,
+     27
+    ],
+    "heal": [
+     [
+      0,
+      0,
+      102,
+      27
+     ]
+    ],
+    "heal_colors": [
+     "000000",
+     "e0d8d0"
+    ],
+    "heal_tolerance": 40,
+    "heal_grow": 1,
+    "keep": 3,
+    "right": 8,
+    "text": "Oíd, ¿conocéis los\nsiete misterios del\nSakuragaoka?",
+    "color": "181818",
+    "outline": null,
+    "gradient": null,
+    "align": "left",
+    "scale": 0.75,
+    "line_height": 9
+   }
+  ]
+ },
+ "sel_album_eve_cap_43.uvr": {
+  "rects": [
+   {
+    "rect": [
+     59,
+     24,
+     103,
+     27
+    ],
+    "heal": [
+     [
+      0,
+      0,
+      103,
+      27
+     ]
+    ],
+    "heal_colors": [
+     "000000",
+     "e0d8d0"
+    ],
+    "heal_tolerance": 40,
+    "heal_grow": 1,
+    "keep": 3,
+    "right": 8,
+    "text": "Mmm, veamos…\nPrimero, acaba las\nfrases con \"colega\"…",
+    "color": "181818",
+    "outline": null,
+    "gradient": null,
+    "align": "left",
+    "scale": 0.7,
+    "line_height": 9
+   }
+  ]
+ },
+ "sel_album_eve_cap_44.uvr": {
+  "rects": [
+   {
+    "rect": [
+     24,
+     21,
+     103,
+     27
+    ],
+    "heal": [
+     [
+      0,
+      0,
+      103,
+      27
+     ]
+    ],
+    "heal_colors": [
+     "000000",
+     "e0d8d0"
+    ],
+    "heal_tolerance": 40,
+    "heal_grow": 1,
+    "keep": 3,
+    "right": 8,
+    "text": "Equivocarte con mi\nnombre… qué valor\ntienes…",
+    "color": "181818",
+    "outline": null,
+    "gradient": null,
+    "align": "left",
+    "scale": 0.75,
+    "line_height": 9
+   }
+  ]
+ },
+ "sel_album_eve_cap_45.uvr": {
+  "rects": [
+   {
+    "rect": [
+     59,
+     22,
+     103,
+     27
+    ],
+    "heal": [
+     [
+      0,
+      0,
+      103,
+      27
+     ]
+    ],
+    "heal_colors": [
+     "000000",
+     "e0d8d0"
+    ],
+    "heal_tolerance": 40,
+    "heal_grow": 1,
+    "keep": 3,
+    "right": 8,
+    "text": "¡Fiu! ¡El té del club\nde música sabe\nmejor que ninguno~!",
+    "color": "181818",
+    "outline": null,
+    "gradient": null,
+    "align": "left",
+    "scale": 0.75,
+    "line_height": 9
+   }
+  ]
+ },
+ "sel_album_eve_cap_46.uvr": {
+  "rects": [
+   {
+    "rect": [
+     4,
+     26,
+     104,
+     27
+    ],
+    "heal": [
+     [
+      0,
+      0,
+      104,
+      27
+     ]
+    ],
+    "heal_colors": [
+     "000000",
+     "e0d8d0"
+    ],
+    "heal_tolerance": 40,
+    "heal_grow": 1,
+    "keep": 3,
+    "right": 8,
+    "text": "Yui, tan animada\ncomo siempre.",
+    "color": "181818",
+    "outline": null,
+    "gradient": null,
+    "align": "left",
+    "scale": 0.9,
+    "line_height": 11
+   }
+  ]
+ },
+ "sel_album_eve_cap_47.uvr": {
+  "rects": [
+   {
+    "rect": [
+     15,
+     26,
+     102,
+     27
+    ],
+    "heal": [
+     [
+      0,
+      0,
+      102,
+      27
+     ]
+    ],
+    "heal_colors": [
+     "000000",
+     "e0d8d0"
+    ],
+    "heal_tolerance": 40,
+    "heal_grow": 1,
+    "keep": 3,
+    "right": 8,
+    "text": "Yui, ¿cuándo has\ncrecido tanto…?",
+    "color": "181818",
+    "outline": null,
+    "gradient": null,
+    "align": "left",
+    "scale": 0.9,
+    "line_height": 11
+   }
+  ]
+ },
+ "sel_album_eve_cap_48.uvr": {
+  "rects": [
+   {
+    "rect": [
+     4,
+     24,
+     103,
+     27
+    ],
+    "heal": [
+     [
+      0,
+      0,
+      103,
+      27
+     ]
+    ],
+    "heal_colors": [
+     "000000",
+     "e0d8d0"
+    ],
+    "heal_tolerance": 40,
+    "heal_grow": 1,
+    "keep": 3,
+    "right": 8,
+    "text": "Entonces me alegro.\nCuidad de Yui, por\nfavor.",
+    "color": "181818",
+    "outline": null,
+    "gradient": null,
+    "align": "left",
+    "scale": 0.75,
+    "line_height": 9
+   }
+  ]
+ },
+ "sel_album_eve_cap_49.uvr": {
+  "rects": [
+   {
+    "rect": [
+     85,
+     20,
+     102,
+     28
+    ],
+    "heal": [
+     [
+      0,
+      0,
+      102,
+      28
+     ]
+    ],
+    "heal_colors": [
+     "000000",
+     "e0d8d0"
+    ],
+    "heal_tolerance": 40,
+    "heal_grow": 1,
+    "keep": 3,
+    "right": 8,
+    "text": "¿Os apetece un té?\nTambién hay dulces.",
+    "color": "181818",
+    "outline": null,
+    "gradient": null,
+    "align": "left",
+    "scale": 0.75,
+    "line_height": 9
+   }
+  ]
+ },
+ "sel_album_eve_cap_50.uvr": {
+  "rects": [
+   {
+    "rect": [
+     27,
+     22,
+     83,
+     27
+    ],
+    "heal": [
+     [
+      0,
+      0,
+      83,
+      27
+     ]
+    ],
+    "heal_colors": [
+     "000000",
+     "e0d8d0"
+    ],
+    "heal_tolerance": 40,
+    "heal_grow": 1,
+    "keep": 3,
+    "right": 8,
+    "text": "¡Está dulce y\nriquísimo~! ¡Eres\nla mejor, Ui~!",
+    "color": "181818",
+    "outline": null,
+    "gradient": null,
+    "align": "left",
+    "scale": 0.7,
+    "line_height": 9
+   }
+  ]
+ }
+}

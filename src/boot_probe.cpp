@@ -45,6 +45,7 @@
 #include "native_online.hpp"
 #ifdef _WIN32
 #include "native_install.hpp"
+#include "native_exe_patch.hpp"
 #endif
 #ifdef __ANDROID__
 #include "../android/game_module_abi.hpp"
@@ -3281,12 +3282,17 @@ int main(int argc,char** argv) {
             }
             content.set_disc_overrides(disc);
             auto texture_mods=mods;
+            // Translated textures of the selected game language
+            // (assets/locales/<lang>/textures, see tools/kon_texture_text.py)
+            // apply first, so any user mod still wins over them.
+            if(std::error_code ignored;std::filesystem::is_directory(content.selected_base()/"textures",ignored))
+                texture_mods.insert(texture_mods.begin(),kon::ModFolder{"language",content.selected_base(),true});
 #ifndef __ANDROID__
             if(const auto* pack=std::getenv("KON_TEXTURE_PACK");pack && *pack)
                 texture_mods.push_back({"external",std::filesystem::path(pack),true});
 #endif
             const auto textures=kon::TextureMods::instance().load(texture_mods,&kon::decode_image_file);
-            if(!mods.empty())std::cout<<"mods="<<mods.size()<<" disc_folders="<<disc.size()<<" texture_replacements="<<textures<<'\n';
+            if(!texture_mods.empty())std::cout<<"mods="<<mods.size()<<" disc_folders="<<disc.size()<<" texture_replacements="<<textures<<'\n';
         }
         // Button remapping (config/controls.ini); a commented template is written when missing.
         {
@@ -3312,6 +3318,9 @@ int main(int argc,char** argv) {
         if(!module || module->name!="pkon") throw std::runtime_error("Wrong module-info");
         const auto imports=image.scan_imports(runtime.memory(),*module);
         if(imports.size()!=238) throw std::runtime_error("Wrong import table");
+        // A language pack may also translate the text kept in the executable
+        // (src/native_exe_patch.hpp); the Japanese and English discs have none.
+        std::cout<<"exe_text_patch="<<kon::apply_exe_patch_file(content.selected_base()/"kon_exe_patch.txt",kElfHash,image,runtime.memory())<<'\n';
 #ifdef __ANDROID__
         if(!kon_android_game_register)throw std::runtime_error("Android game module is not loaded");
         kon_android_game_register(runtime);
@@ -3447,6 +3456,9 @@ int main(int argc,char** argv) {
 #ifdef _WIN32
             if(!kon::read_port_setting(file,kon::kUiLanguageKey))kon::ui_language()=PRIMARYLANGID(GetUserDefaultUILanguage())==LANG_SPANISH?kon::UiLanguage::Spanish:kon::UiLanguage::English;
             kon::NativeWindow::root_folder()=root;
+            try{kon::NativeWindow::game_languages()=content.available_languages();}catch(const std::exception&){}
+            kon::NativeWindow::running_language()=content.language();
+            kon::NativeWindow::saved_language()=kon::read_port_setting(file,"language").value_or(content.language());
             if(!show_test_window || !settings_file.empty())kon::NativeWindow::save_setting()=[file](const std::string& key,const std::string& value){
                 const bool saved=kon::write_port_setting(file,key,value);
                 kon::session_log().write("setting "+key+"="+value+" saved="+std::to_string(saved));

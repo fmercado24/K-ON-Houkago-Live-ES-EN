@@ -4,6 +4,8 @@
 
 Thanks for your interest in **K-On! Houkago Live!! Recompiled**. All changes arrive through pull requests.
 
+This repository is the Spanish/English version of [EDGX73's port](https://github.com/EDGX73/KOn-Houkago-Live-Recompiled). Translation fixes go in `translation/<language>/*.json` (keys and format in [docs/PAQUETES_DE_IDIOMA.md](docs/PAQUETES_DE_IDIOMA.md)); never paste the original Japanese text or images of the game. Bugs of the port itself (graphics, audio, controls, Android) also belong upstream.
+
 ### Non-negotiable rules
 
 1. **No game data or copyrighted files.** Never commit, attach or paste PSP ISOs/CSOs, disc files (`std.cpk`, `snd.cpk`, `EBOOT.BIN`, `PARAM.SFO`, etc.), decrypted executables (`pkon.elf`), generated game C++ (`generated_unit_*`), compiled binaries containing game code, saves, or textures/audio extracted from the disc. This project uses a "bring your own ISO" model.
@@ -36,6 +38,8 @@ Keep pull requests focused on a real bug fix, feature, or documentation update:
 ## Español
 
 Gracias por tu interés en **K-On! Houkago Live!! Recompiled**. Todos los cambios llegan mediante pull request.
+
+Este repositorio es la versión en español e inglés del [port de EDGX73](https://github.com/EDGX73/KOn-Houkago-Live-Recompiled). Las correcciones de traducción van en `translation/<idioma>/*.json` (claves y formato en [docs/PAQUETES_DE_IDIOMA.md](docs/PAQUETES_DE_IDIOMA.md)); no pegues el texto japonés original ni imágenes del juego. Los fallos del port en sí (gráficos, audio, mandos, Android) conviene comunicarlos también al proyecto original.
 
 ### Reglas que no se negocian
 

@@ -178,6 +178,9 @@ class AuditTests(unittest.TestCase):
         self.assertEqual(check_commit("EDGX73", "owner@example.com"), {"git-identity"})
         self.assertEqual(check_commit("Contributor", "contrib@example.com", "edgx73", "owner@example.com"), {"git-identity"})
         self.assertEqual(check_commit("OtherName", "edgx73@example.com"), {"git-identity"})
+        # The same holds for the owner of this ES/EN fork.
+        self.assertEqual(check_commit("fmercado24", "335579001+fmercado24@users.noreply.github.com"), set())
+        self.assertEqual(check_commit("fmercado24", "owner@example.com"), {"git-identity"})
         # Owner's private identity or extra personal words remain blocked even under another handle.
         self.assertIn("git-identity", check_commit("OtherName", "secretowner@example.com", owner_ids={"secretowner@example.com"}))
         self.assertIn("personal-data", check_commit("OtherName", "zyxwvut@example.com", extra_word="Zyxwvut"))

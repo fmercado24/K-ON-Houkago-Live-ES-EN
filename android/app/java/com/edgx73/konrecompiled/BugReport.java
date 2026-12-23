@@ -32,7 +32,7 @@ final class BugReport {
     /** GitHub refuses links that are much longer than this. */
     static final int URL_LIMIT = 6000;
     private static final String NEW_ISSUE =
-            "https://github.com/EDGX73/KOn-Houkago-Live-Recompiled/issues/new?title=";
+            "https://github.com/fmercado24/K-ON-Houkago-Live-ES-EN/issues/new?title=";
     private static final String[] SETTINGS = {"language", "ui_language", "logic_fps", "internal_scale",
             "renderer", "audio_block_ms", "adaptive_scale"};
     // Whole URI or encoded path: the complete token is removed.

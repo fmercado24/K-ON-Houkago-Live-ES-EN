@@ -1,0 +1,75 @@
+{
+ "_comment": "Per-table limits that replace the measured ones (longest original line, most lines). Unlock descriptions: line 2 shares the width of line 1.",
+ "KKS_2DUnlockSetumei1.bin": {
+  "slots": 24
+ },
+ "KKS_2DUnlockSetumei2.bin": {
+  "slots": 24
+ },
+ "KKS_AcceUnlockSetumei1.bin": {
+  "slots": 24
+ },
+ "KKS_AcceUnlockSetumei2.bin": {
+  "slots": 24
+ },
+ "KKS_DressUnlockSetumei1.bin": {
+  "slots": 24
+ },
+ "KKS_DressUnlockSetumei2.bin": {
+  "slots": 24
+ },
+ "KKS_EventUnlockSetumei1.bin": {
+  "slots": 24
+ },
+ "KKS_EventUnlockSetumei2.bin": {
+  "slots": 24
+ },
+ "KKS_HairUnlockSetumei1.bin": {
+  "slots": 24
+ },
+ "KKS_HairUnlockSetumei2.bin": {
+  "slots": 24
+ },
+ "KKS_ItemUnlockSetumei1.bin": {
+  "slots": 24
+ },
+ "KKS_ItemUnlockSetumei2.bin": {
+  "slots": 24
+ },
+ "KKS_MCVoiceUnlockSetumei1.bin": {
+  "slots": 24
+ },
+ "KKS_MCVoiceUnlockSetumei2.bin": {
+  "slots": 24
+ },
+ "KKS_ModeUnlockSetumei1.bin": {
+  "slots": 24
+ },
+ "KKS_ModeUnlockSetumei2.bin": {
+  "slots": 24
+ },
+ "KKS_PlayUnlockSetumei1.bin": {
+  "slots": 24
+ },
+ "KKS_PlayUnlockSetumei2.bin": {
+  "slots": 24
+ },
+ "KKS_PvUnlockSetumei1.bin": {
+  "slots": 24
+ },
+ "KKS_PvUnlockSetumei2.bin": {
+  "slots": 24
+ },
+ "KKS_ShougouUnlockSetumei1.bin": {
+  "slots": 24
+ },
+ "KKS_ShougouUnlockSetumei2.bin": {
+  "slots": 24
+ },
+ "KKS_SoundUnlockSetumei1.bin": {
+  "slots": 24
+ },
+ "KKS_SoundUnlockSetumei2.bin": {
+  "slots": 24
+ }
+}

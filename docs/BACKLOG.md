@@ -26,6 +26,7 @@ Publicada el 20 de diciembre de 2026. Cambios en las
 | SEC-3 | Decidir sobre el icono derivado de ilustraciones oficiales y sobre distribuir `pspdecrypt` (claves de la consola) | Usuario | pendiente |
 | SEC-4 | GitHub: activar "Keep my email addresses private" y "Block command line pushes that expose my email"; protección de rama `main` (PR obligatorio, check *Publication audit*) | Usuario | pendiente |
 | SEC-5 | Auditoría automática del paquete en `make_release.py` (llamar a `audit_public.py --release` y abortar si falla) | Cloud | hecho (2026-10-25) |
+| SEC-6 | Versión independiente ES/EN (`fmercado24/K-ON-Houkago-Live-ES-EN`): actualizaciones e informes de errores apuntan a ella, la auditoría reconoce su identidad pública, README/LICENSE acreditan a EDGX73 y [PUBLICACION.md](PUBLICACION.md) describe el flujo (`origin` y `upstream`) | Local + Usuario | hecho (2026-12-23): repositorio creado por el usuario; `main` se sube con el historial del original. Falta SEC-4 en este repositorio |
 
 ## P1 — Infraestructura de desarrollo y pruebas
 
@@ -68,7 +69,9 @@ Publicada el 20 de diciembre de 2026. Cambios en las
 | G-2 | Iconos de botón en pantallas no escaneadas (historia, otros modos) | Local | en curso: volcado de 40 texturas (título, carga, sala, selector, hub del álbum) y 24 badges, todos ya en la tabla; 0 nuevos. Faltan las cinco secciones del álbum, OPTION, guardado real e historia |
 | G-3 | Peor tramo de 2 s a 1088p (~155 FPS) en Humming Bird y Sunday Siesta | Local | pendiente |
 | G-4 | Medir Fuwa Fuwa Time | Local | pendiente |
-| G-5 | Herramientas de texto, gráficos con texto y fuentes para el paquete de español | Cloud + Local | pendiente |
+| G-5 | Herramientas de texto, gráficos con texto y fuentes para el paquete de español | Cloud + Local | hecho (2026-12-23): paquetes `es` y `en` ([PAQUETES_DE_IDIOMA.md](PAQUETES_DE_IDIOMA.md)) creados por el lanzador desde la ISO japonesa; idioma de interfaz y de juego por separado en F1. Probado en local con Vulkan: título, avisos, guardado, diálogos de la sala, CHECK! y tutorial de Tocar en los dos idiomas; F1 y Esc con teclado abren y cierran el menú en el juego, y el menú dibujado fuera del juego muestra las dos filas de idioma en español e inglés. Los tutoriales de los demás modos solo se han revisado fuera del juego |
+| G-6 | Texturas con texto aún en japonés. Hecho (241 texturas por idioma, 0 no encontradas): opciones, selector de canciones, guardar/cargar, cinta de carga, resultados, sala, Conectar, Cantar, Vestir, álbum y 44 capturas de eventos, títulos de canción sobre las ilustraciones, créditos de canciones, cortes especiales y créditos finales. Falta: capturas de menús/tutoriales del álbum (03, 05-07, 11), rótulos dentro de las capturas de los tutoriales, rótulos del escenario (pizarras, carteles). El usuario ha revisado en el juego las ya traducidas (2026-12-23) y se ven bien | Local | en curso |
+| G-7 | Ver en el juego los tutoriales de Álbum, Objetos, Reloj, Conectar y Cantar y el menú F1 en la ventana (con teclado y con START + SELECT del mando); revisión de estilo de las traducciones por hablantes nativos | Local + Usuario | pendiente |
 
 ## Necesitan al usuario o hardware
 

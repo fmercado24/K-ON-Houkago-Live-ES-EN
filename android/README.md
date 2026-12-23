@@ -190,7 +190,7 @@ de la APK pública.
 
 ## Actualizaciones
 
-1. `GET https://api.github.com/repos/EDGX73/KOn-Houkago-Live-Recompiled/releases?per_page=20`
+1. `GET https://api.github.com/repos/fmercado24/K-ON-Houkago-Live-ES-EN/releases?per_page=20`
    en un hilo.
 2. Se ignoran `draft` y `prerelease`; se toma la release más nueva que tenga a
    la vez un activo `*-android.apk` y `manifest-android.json`.

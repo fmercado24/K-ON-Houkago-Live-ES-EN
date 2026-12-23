@@ -92,6 +92,10 @@ public:
     // In-game menu: where its settings are saved, and the folder with the last failure report.
     static std::function<void(const std::string&,const std::string&)>& save_setting(){static std::function<void(const std::string&,const std::string&)> f;return f;}
     static std::filesystem::path& root_folder(){static std::filesystem::path path;return path;}
+    // Game languages for the menu: installed ids, the running one and the saved one.
+    static std::vector<std::string>& game_languages(){static std::vector<std::string> ids;return ids;}
+    static std::string& running_language(){static std::string id;return id;}
+    static std::string& saved_language(){static std::string id;return id;}
     void request_menu(){if(const auto w=window_.load())PostMessageW(w,WM_APP+4,0,0);}
     std::string presenter_name()const{std::lock_guard lock(mutex_);return presenter_name_;}
     // Borderless full screen on the window's monitor (any thread).
@@ -314,7 +318,9 @@ private:
     void open_menu(HWND hwnd){
         if(menu_.visible() || (hidden() && !std::getenv("KON_TEST_MENU")) || text_box_)return;
         auto& h=menu_.hooks;
-        h.save=save_setting();h.show_fps=&show_fps();h.position=&fps_position();h.size=&fps_size();h.style=&fps_style();
+        h.save=[](const std::string& key,const std::string& value){if(key=="language")saved_language()=value;if(save_setting())save_setting()(key,value);};
+        h.game_languages=save_setting()?game_languages():std::vector<std::string>{};h.running_language=running_language();h.saved_language=saved_language();
+        h.show_fps=&show_fps();h.position=&fps_position();h.size=&fps_size();h.style=&fps_style();
         h.fullscreen=[this]{return fullscreen_.load();};h.set_fullscreen=[this,hwnd](bool on){apply_fullscreen(hwnd,on);};
         h.online=[this,hwnd]{open_online(hwnd);};
         h.report=[this,hwnd]{show_bug_report(hwnd,root_folder(),presenter_name());};

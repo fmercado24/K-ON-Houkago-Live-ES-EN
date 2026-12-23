@@ -1,0 +1,17 @@
+{
+ "_comment": "half_order: characters for the free half-width codes 63..77, by priority. wide_sources: symbols copied from an original full-width cell.",
+ "half_order": ".,áéíóúñ¿¡!?\"-:",
+ "wide_sources": {
+  "○": 296,
+  "×": 299,
+  "△": 300,
+  "□": 304,
+  "♪": 272,
+  "☆": 270,
+  "★": 271,
+  "※": 279,
+  "↑": 274,
+  "↓": 277,
+  "→": 278
+ }
+}

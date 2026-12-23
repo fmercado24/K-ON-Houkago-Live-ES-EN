@@ -170,6 +170,16 @@ int main() {
         assert(langs.size() == 2);
         assert(langs[0].id == "en");
         assert(langs[1].id == "es");
+        // A Japanese disc with the English translation pack offers English too.
+        const auto jp_only = base / "jp_only";
+        touch(jp_only / "analysis/extracted/jp/PSP_GAME/USRDIR/snd.cpk");
+        touch(jp_only / "analysis/extracted/jp/PSP_GAME/USRDIR/std.cpk");
+        touch(jp_only / "analysis/extracted/jp/PSP_GAME/SYSDIR/EBOOT.BIN");
+        touch(jp_only / "assets/locales/en/PSP_GAME/USRDIR/std.cpk");
+        touch(jp_only / "assets/locales/es/PSP_GAME/USRDIR/std.cpk");
+        const auto packs = kon::launcher_ui_detail::detect_languages(jp_only);
+        assert(packs.size() == 3);
+        assert(packs[0].id == "en" && packs[1].id == "ja" && packs[2].id == "es");
     }
 
     // 3. Port settings atomic persistence preserves unrelated keys.
@@ -436,8 +446,8 @@ int main() {
 
     // 7b. Update transport allow-list, package digest/size and partial page list.
     {
-        assert(kon::update_url_allowed(L"https://api.github.com/repos/EDGX73/KOn-Houkago-Live-Recompiled/releases/latest"));
-        assert(kon::update_url_allowed(L"https://github.com/EDGX73/KOn-Houkago-Live-Recompiled/releases/download/v0.8.0/a-windows.zip"));
+        assert(kon::update_url_allowed(L"https://api.github.com/repos/fmercado24/K-ON-Houkago-Live-ES-EN/releases/latest"));
+        assert(kon::update_url_allowed(L"https://github.com/fmercado24/K-ON-Houkago-Live-ES-EN/releases/download/v0.8.0/a-windows.zip"));
         assert(kon::update_url_allowed(L"https://objects.githubusercontent.com/github-production-release-asset/x"));
         assert(kon::update_url_allowed(L"https://release-assets.githubusercontent.com/github-production-release-asset/x"));
         assert(!kon::update_url_allowed(L"http://api.github.com/repos/x"));

@@ -238,6 +238,10 @@ def replace_outputs(staging: Path, destination: Path) -> None:
     shutil.rmtree(backup)
 
 
+LANGPACK_TOOLS = ('kon_langpack.py', 'kon_text.py', 'cpk_archive.py', 'kon_cpk_patch.py', 'kon_fmdx.py',
+                  'kon_exe_text.py', 'kon_event_text.py', 'kon_texture_text.py')
+
+
 def build_package(a, staging: Path):
     ver = version()
     out = staging / NAME
@@ -253,6 +257,11 @@ def build_package(a, staging: Path):
     shutil.copy2(ROOT / 'third_party/PSPRecomp/LICENSE', kit / 'include/PSPRecomp-LICENSE.txt')
     (kit / 'patches').mkdir()
     shutil.copy2(ROOT / 'tools/apply_logic_rate_patch.py', kit / 'patches/apply_logic_rate_patch.py')
+    # Language packs are made on the player's PC from their disc (src/native_build.hpp).
+    (kit / 'langpack/tools').mkdir(parents=True)
+    for tool in LANGPACK_TOOLS:
+        shutil.copy2(ROOT / 'tools' / tool, kit / 'langpack/tools' / tool)
+    shutil.copytree(ROOT / 'translation', kit / 'langpack/translation')
     shutil.copy2(BUILD / 'app.res', kit / 'app.res')
     copy_zig(kit / 'zig')
     shutil.copytree(PYTHON, kit / 'python')

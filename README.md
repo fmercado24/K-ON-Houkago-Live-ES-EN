@@ -1,6 +1,33 @@
-# K-On! Houkago Live!! Recompiled
+# K-On! Houkago Live!! Recompiled — Español / English
 
 ![icono](assets/branding/icon_1024.png)
+
+> **Este repositorio es una versión independiente con traducción al español y
+> al inglés** del port
+> [EDGX73/KOn-Houkago-Live-Recompiled](https://github.com/EDGX73/KOn-Houkago-Live-Recompiled)
+> (licencia MIT), cuyo historial conserva. Todo el mérito del port es de su
+> autor; esta versión añade:
+>
+> - **Traducción completa al español y al inglés**: menús, objetos,
+>   descripciones, diálogos de la sala del club, textos del ejecutable y
+>   texturas con texto (títulos de canciones, créditos, álbum, botones…).
+> - **Idioma de la interfaz y del juego por separado**, desde el lanzador o
+>   desde el menú F1 (*Ajustes → Idioma de la interfaz* / *Idioma del juego*).
+> - Los paquetes de idioma se crean en tu PC a partir de tu propia ISO
+>   japonesa: el repositorio solo guarda nuestras traducciones y herramientas,
+>   nunca texto, imágenes ni fuentes del juego
+>   ([docs/PAQUETES_DE_IDIOMA.md](docs/PAQUETES_DE_IDIOMA.md)).
+>
+> Las actualizaciones automáticas y los informes de errores apuntan a este
+> repositorio. Mientras no haya releases propias, compílalo desde el código
+> (sección *Cómo funciona*). Los fallos del port en sí (gráficos, audio,
+> mandos, Android) conviene comunicarlos también al proyecto original.
+>
+> *English: independent version of EDGX73's port with **Spanish and English
+> translations** (menus, items, club room dialogue, executable text and
+> texture text) and **separate interface and game languages** (launcher and
+> F1 menu). Language packs are built on your PC from your own Japanese ISO;
+> this repository holds only our translations and tools.*
 
 Port nativo para Windows y Android de **K-On! Hōkago Live!!** (PSP), hecho por
 recompilación estática: el código del juego original se traduce a C++ y se
@@ -239,7 +266,8 @@ en [docs/PUBLICACION.md](docs/PUBLICACION.md).
 
 ## Licencia
 
-El código propio del port usa la [licencia MIT](LICENSE). Los componentes de
+El código propio del port usa la [licencia MIT](LICENSE): el port original es de
+EDGX73 y las traducciones y cambios de esta versión, de fmercado24. Los componentes de
 terceros conservan sus licencias y avisos respectivos (`licenses/android/` y
 `licenses/pspdecrypt/`); MIT no sustituye GPL/LGPL ni otras obligaciones.
 Componentes de terceros: PSPRecomp (MIT), zig (MIT), CPython (PSF), FFmpeg

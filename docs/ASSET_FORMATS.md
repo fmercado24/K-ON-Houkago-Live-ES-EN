@@ -43,6 +43,31 @@ GBIX es la firma exterior; UVRT comienza @0x10. Tamaño UVRT u32 LE @0x14, datat
 
 Fuente primaria: [Scarlet/GBIX.cs](https://github.com/xdanieldzd/Scarlet/blob/master/Scarlet.IO.ImageFormats/GBIX.cs), bajo la licencia MIT anterior. El script de Minmode aporta ejemplos más limitados de UVR, pero debe preferirse leer datatype explícito para las paletas.
 
+### Decodificación usada por los paquetes de idioma
+
+`tools/kon_texture_text.py` decodifica igual que el runtime (`src/native_texture.hpp`),
+porque las sustituciones se buscan por el hash de los píxeles decodificados
+(`texture_hash` en `src/native_glyphs.hpp`, el mismo que usan las mods):
+
+- datatype → formato de color GE: 0→1 (5551), 1→0 (565), 2→2 (4444), 3→3 (8888).
+  En 565 el rojo ocupa los bits bajos.
+- imagetype 0x80 (directo, con swizzle) y 0x81 (directo, lineal); 0x86/0x88 indexado
+  de 4 bits; 0x8A/0x8C indexado de 8 bits; datatype 0x0A = DXT1 en bloques de 4×4
+  (cuatro bytes de selectores y dos extremos RGB565; con el primer extremo ≤ al
+  segundo, modo de tres colores y selector 3 transparente).
+- Píxel 0xAABBGGRR. Hash FNV-1a de 64 bits: `h = 1469598103934665603 ^ (w << 32) ^ alto`;
+  por píxel `h ^= p; h *= 1099511628211`. La sustitución es un BMP de 32 bits sin
+  comprimir, de arriba abajo, llamado con los 16 dígitos hexadecimales del hash.
+
+### Tabla de sprites del ejecutable
+
+Los menús recortan sprites de texturas `PSP_GAME/USRDIR/sprite/*.uvr`. El ejecutable
+guarda una tabla de punteros a esas rutas y una tabla de sprites de 16 bytes:
+`u32 id, u32 índice de textura, u16 x, y, ancho, alto`. Con ella `textures.json`
+nombra un sprite por su identificador (por ejemplo `0x86e`) en lugar de medir el
+rectángulo. Algunos sprites, como los de la barra de ayuda, los coloca el juego según
+la anchura del texto original; por eso existe `fit_ink`.
+
 ## Modelos UNO y UNA
 
 El script público [fmt_K-On_uno.py](https://drive.google.com/file/d/1G0Wu-UStICtsf2pSOOBbvPRuVz1U4pOc/view) identifica UNO por firma NUIF y carga la pareja UNA del mismo nombre para los nombres/huesos. Está firmado `By Minmode`; no incluye licencia explícita. Su lógica lee tablas de texturas externas UVR, materiales, mapas de huesos y strips. Tipos de vértice observados: 0x01 (20 bytes: UV floats+posición), 0x05/0x45 (24 bytes: pesos+UV+posición), 0x85/0xC5 (28 bytes: cuatro pesos+UV+posición). Construye huesos con matrices inversas y relaciones parentales.

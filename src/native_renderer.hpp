@@ -1872,8 +1872,9 @@ private:
                 if(x1>x0 && y1>y0){work_area+=static_cast<std::uint64_t>(x1-x0)*(y1-y0);work_top=std::min(work_top,y0);work_bottom=std::max(work_bottom,y1);}
             }
         }
-        if(!gpu_raster_ && texture_cache_enabled_ && texture && parallel_safe && work_area>=texture->decoded_texel_count()){
-            if(persistent_texture_cache_enabled_){if(texture->prepare_cache(decoded_texture_cache_))++texture_cache_preparations;else ++texture_cache_hits;}
+        const bool cached_decode=texture && texture->needs_cached_decode();
+        if(!gpu_raster_ && texture_cache_enabled_ && texture && parallel_safe && (cached_decode || work_area>=texture->decoded_texel_count())){
+            if(persistent_texture_cache_enabled_ || cached_decode){if(texture->prepare_cache(decoded_texture_cache_))++texture_cache_preparations;else ++texture_cache_hits;}
             else {texture->prepare_cache(decoded_texture_scratch_);++texture_cache_preparations;}
         }
         // The GPU path rebuilds the fixed-point form from the job (backend), so it skips it here.

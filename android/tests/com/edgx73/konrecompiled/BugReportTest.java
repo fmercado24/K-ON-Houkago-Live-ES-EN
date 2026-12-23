@@ -52,7 +52,7 @@ public final class BugReportTest {
         report.failure = "motivo=x";
         BugReport.Link link = report.link(BugReport.URL_LIMIT);
         check(!link.clipboard && link.url.contains("motivo%3Dx"), "short report in the link");
-        check(link.url.startsWith("https://github.com/EDGX73/"), "repository");
+        check(link.url.startsWith("https://github.com/fmercado24/"), "repository");
         report.failure = "a".repeat(9000);
         link = report.link(BugReport.URL_LIMIT);
         check(link.clipboard && link.url.length() <= BugReport.URL_LIMIT, "long report copied");

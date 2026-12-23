@@ -1,6 +1,6 @@
-# K-On! Houkago Live!! Recompiled — Public Agent Guide
+# K-On! Houkago Live!! Recompiled — Español / English — Public Agent Guide
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before making changes.
+Independent version of [EDGX73/KOn-Houkago-Live-Recompiled](https://github.com/EDGX73/KOn-Houkago-Live-Recompiled) with Spanish and English language packs (`translation/`, `tools/kon_langpack.py`, [docs/PAQUETES_DE_IDIOMA.md](docs/PAQUETES_DE_IDIOMA.md)). Read [CONTRIBUTING.md](CONTRIBUTING.md) before making changes.
 
 ## Hard rules
 
@@ -11,6 +11,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) before making changes.
    python tools/audit_public.py --tree .
    python -m unittest discover -s tools/tests -p "test_*.py"
    ```
+   In a working clone `--tree .` also walks ignored private folders (`analysis/`): audit the staged files with `--git-staged .` and the commits to push with `--git-commits . upstream/main..HEAD` ([docs/PUBLICACION.md](docs/PUBLICACION.md)).
    Do not bypass hooks (`--no-verify`), and do not weaken `tools/audit_allowlist.json` or `.github/workflows/` without explicit justification in the PR.
 4. **Be honest about verification.** Separate what compiled and passed without game data from what still needs local verification with the original PSP ULJM05709 disc, real GPU, audio, or Android hardware.
 5. **Keep changes scoped.** Avoid cosmetic rewrites that break existing module/CLI interfaces or discard documented fields ([docs/ASSET_FORMATS.md](docs/ASSET_FORMATS.md)).

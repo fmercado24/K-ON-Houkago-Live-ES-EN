@@ -24,7 +24,7 @@ What is checked (rules are listed in RULES below):
     words of config/audit_private_words.txt (never published);
   * secrets: tokens and private keys;
   * git metadata (--git-commits): author and committer of the repository
-    owner (EDGX73 or any local identity of this PC) must use a no-reply
+    owner (EDGX73, fmercado24 or any local identity of this PC) must use a no-reply
     address (GitHub's or Claude's), and no commit metadata or message may
     carry the owner's personal data. External contributors may use their own
     public e-mail address.
@@ -39,7 +39,9 @@ PELF_SHA256 = 'eda890135ea4aee1a8d0a82b2f00a7159060c58498a6705df7518b36e46b85b1'
 # Addresses that identify nobody: GitHub no-reply addresses (also GitHub's own,
 # as committer of merges made on the web) and the one of Claude's commits.
 NOREPLY = re.compile(r'^(?:(?:[0-9]+\+)?[A-Za-z0-9-]+@users\.noreply\.github\.com|noreply@github\.com|noreply@anthropic\.com)$')
-OWNER_HANDLES = frozenset({'edgx73'})
+# Public GitHub handles of the owners: the original port (EDGX73) and this
+# ES/EN fork (fmercado24). They identify an account, not a person.
+OWNER_HANDLES = frozenset({'edgx73', 'fmercado24'})
 
 RULES = {
     'game-name': 'name of a disc file, save or game-data folder',
@@ -105,7 +107,7 @@ def private_words():
     words |= {p.name for p in ROOT.parents if p.name and p != Path(ROOT.anchor) and p.parent != Path(ROOT.anchor)}
     words |= _identities()
     # The public identity and generic profile names are not personal.
-    words -= {'EDGX73', 'Users', 'Documents', 'Desktop', 'Public', 'home'}
+    words -= {'EDGX73', 'fmercado24', 'Users', 'Documents', 'Desktop', 'Public', 'home'}
     return sorted(w for w in words if len(w) >= 4)
 
 @functools.lru_cache(maxsize=None)
@@ -119,7 +121,7 @@ def _identities():
         except subprocess.CalledProcessError:
             continue
     for value in {v.strip() for v in values if v.strip()}:
-        if not NOREPLY.match(value) and value not in ('Claude', 'EDGX73', 'GitHub'):
+        if not NOREPLY.match(value) and value not in ('Claude', 'EDGX73', 'fmercado24', 'GitHub'):
             words |= {value, value.split('@')[0]}
     return frozenset(words)
 

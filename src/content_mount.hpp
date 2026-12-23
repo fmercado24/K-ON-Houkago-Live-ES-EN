@@ -19,6 +19,9 @@ public:
     }
     const std::string& language() const noexcept { return language_; }
     const std::filesystem::path& root() const noexcept { return root_; }
+    // Folder of the selected language (its std.cpk and, for a translation
+    // pack, kon_exe_patch.txt).
+    const std::filesystem::path& selected_base() const noexcept { return selected_; }
     static bool valid_language_id(std::string_view id){
         if(id.empty() || id.size()>63 || id.front()=='-' || id.back()=='-')return false;
         return std::all_of(id.begin(),id.end(),[](unsigned char c){return (c>='a'&&c<='z')||(c>='0'&&c<='9')||c=='-';});
@@ -95,7 +98,14 @@ public:
     }
 private:
     std::filesystem::path language_base(std::string_view language)const{
-        if(language=="ja" || language=="en")return root_/"analysis/extracted"/(language=="ja"?"jp":"en");
+        if(language=="ja")return root_/"analysis/extracted/jp";
+        // English: the English disc when it was installed, otherwise the
+        // translation pack built from the Japanese disc (assets/locales/en).
+        if(language=="en"){
+            const auto disc=root_/"analysis/extracted/en";
+            if(std::filesystem::is_regular_file(disc/"PSP_GAME/USRDIR/std.cpk"))return disc;
+            return root_/"assets/locales/en";
+        }
         return root_/"assets/locales"/std::string(language);
     }
     std::filesystem::path checked(const std::filesystem::path& candidate) const {

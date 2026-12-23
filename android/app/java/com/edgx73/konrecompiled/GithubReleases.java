@@ -39,9 +39,9 @@ import java.util.Locale;
 final class GithubReleases {
     /** Same repository as KON_GITHUB_REPO in src/kon_version.h (checked by the build). */
     static final String API =
-            "https://api.github.com/repos/EDGX73/KOn-Houkago-Live-Recompiled/releases?per_page=20";
+            "https://api.github.com/repos/fmercado24/K-ON-Houkago-Live-ES-EN/releases?per_page=20";
     static final String RELEASES_API =
-            "https://api.github.com/repos/EDGX73/KOn-Houkago-Live-Recompiled/releases";
+            "https://api.github.com/repos/fmercado24/K-ON-Houkago-Live-ES-EN/releases";
     static final int RELEASE_PAGE_SIZE = 30;
     static final int MAX_RELEASE_PAGES = 3;
 

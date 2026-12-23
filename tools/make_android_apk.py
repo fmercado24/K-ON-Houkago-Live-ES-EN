@@ -41,7 +41,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 APP = ROOT / "android" / "app"
 PACKAGE = "com.edgx73.konrecompiled"
-EXPECTED_REPO = "EDGX73/KOn-Houkago-Live-Recompiled"
+EXPECTED_REPO = "fmercado24/K-ON-Houkago-Live-ES-EN"
 DEFAULT_VERSION_CODE = 802
 MIN_SDK = 26
 TARGET_SDK = 36
