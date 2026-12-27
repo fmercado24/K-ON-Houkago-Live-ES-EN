@@ -3,7 +3,24 @@
 Cambios de cada versión publicada. El estado comprobado y sus evidencias están
 en [ROADMAP.md](ROADMAP.md).
 
-## Sin publicar
+## [0.9.0](RELEASE_0.9.0.md) — 26 de diciembre de 2026
+
+Primera release de la versión en español e inglés
+(`fmercado24/K-ON-Houkago-Live-ES-EN`), para Windows. El paquete de Linux
+se añadió a la misma release el 27 de diciembre; se compiló desde un commit
+de `main` posterior al tag `v0.9.0`.
+
+- Traducción al español y al inglés: menús, objetos, descripciones, diálogos
+  de la sala del club, textos del ejecutable y 241 texturas con texto por
+  idioma. Los paquetes los crea el lanzador a partir de la ISO japonesa.
+- Idioma de la interfaz y del juego por separado, en el lanzador y en el
+  menú F1.
+- Actualizaciones e informes de errores apuntan a este repositorio.
+- El resto del port, y las bibliotecas de medios y Vulkan, el compilador y
+  Python del paquete, son los de la 0.8.2 de EDGX73 (comprobados por
+  SHA-256 con su release).
+
+Paquete de Linux (27 de diciembre):
 
 - Versión de Linux x86_64 ([LINUX.md](LINUX.md)): lanzador propio (instala
   desde la ISO, prepara el juego y lo abre), ventana, teclado, mandos y audio
@@ -16,21 +33,6 @@ en [ROADMAP.md](ROADMAP.md).
 - La auditoría de publicación abre también archivos `.tar.gz` y rechaza
   enlaces dentro de ellos.
 - Corregido un include que rompía la compilación de Android desde la 0.9.0.
-
-## [0.9.0](RELEASE_0.9.0.md) — 26 de diciembre de 2026
-
-Primera release de la versión en español e inglés
-(`fmercado24/K-ON-Houkago-Live-ES-EN`), solo para Windows.
-
-- Traducción al español y al inglés: menús, objetos, descripciones, diálogos
-  de la sala del club, textos del ejecutable y 241 texturas con texto por
-  idioma. Los paquetes los crea el lanzador a partir de la ISO japonesa.
-- Idioma de la interfaz y del juego por separado, en el lanzador y en el
-  menú F1.
-- Actualizaciones e informes de errores apuntan a este repositorio.
-- El resto del port, y las bibliotecas de medios y Vulkan, el compilador y
-  Python del paquete, son los de la 0.8.2 de EDGX73 (comprobados por
-  SHA-256 con su release).
 
 ## [0.8.2](RELEASE_0.8.2.md) — 23 de diciembre de 2026
 

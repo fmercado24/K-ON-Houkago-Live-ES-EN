@@ -28,8 +28,10 @@ languages are chosen separately.
 - Some textures are still in Japanese: a few album captures, labels inside
   the tutorial pictures and scenery labels (blackboards, signs). Staff names
   keep the original kanji, except the cast and the song authors.
-- This release is for **Windows** only. Android and Linux versions with the
-  translations are in progress.
+- Windows and **Linux x86_64** (Linux added on 27 December). On Linux the
+  online game, bug reports from the menu, the Vulkan renderer and automatic
+  updates are not available yet. The Android version with the
+  translations is in progress.
 
 ### How to install
 
@@ -39,6 +41,12 @@ languages are chosen separately.
 - If you used EDGX73's version, its updater does not see this release. To
   keep your saves, copy its `userdata` folder into the new folder before
   opening the launcher.
+- **Linux:** extract
+  `K-On.Houkago.Live.Recompiled-v0.9.0-linux-x86_64.tar.gz`
+  (`tar xzf ...`) and open `kon-launcher`. It needs glibc 2.31 or newer
+  (Ubuntu 20.04, Debian 11, SteamOS 3 or newer), X11 or Wayland,
+  Python 3.8+, OpenSSL 3 and about 4 GB free. More in the repository's
+  `docs/LINUX.md`.
 
 ## Español
 
@@ -71,8 +79,10 @@ del juego se eligen por separado.
   las imágenes de los tutoriales y rótulos del escenario (pizarras,
   carteles). Los nombres del equipo conservan los kanji originales, salvo el
   reparto y los autores de las canciones.
-- Esta release es solo para **Windows**. Las versiones de Android y Linux con
-  la traducción están en preparación.
+- Windows y **Linux x86_64** (Linux añadido el 27 de diciembre). En Linux
+  aún no hay juego online, informe de fallos desde el menú, renderer Vulkan
+  ni actualizaciones automáticas. La versión de Android con la traducción
+  está en preparación.
 
 ### Cómo instalar
 
@@ -82,3 +92,9 @@ del juego se eligen por separado.
 - Si usabas la versión de EDGX73, su actualizador no ve esta release. Para
   conservar tus partidas, copia su carpeta `userdata` en la carpeta nueva
   antes de abrir el lanzador.
+- **Linux:** descomprime
+  `K-On.Houkago.Live.Recompiled-v0.9.0-linux-x86_64.tar.gz`
+  (`tar xzf ...`) y abre `kon-launcher`. Necesita glibc 2.31 o posterior
+  (Ubuntu 20.04, Debian 11, SteamOS 3 o más nuevos), X11 o Wayland,
+  Python 3.8 o posterior, OpenSSL 3 y unos 4 GB libres. Más en
+  `docs/LINUX.md` del repositorio.

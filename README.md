@@ -48,25 +48,26 @@ If the English translation fails, test a clean Japanese PSP ISO first,
 then apply the PSP installer or xdelta patch to a fresh copy. Choose the
 resulting ISO. If it still fails, report the exact error, app version and
 patch method without uploading game files.
-Updates install themselves from this repository's releases.*
+Updates install themselves from this repository's releases (Windows).
+Release 0.9.0 has Windows and Linux x86_64 packages.*
 
-Versión actual **0.9.0 beta** (solo Windows). Notas completas en
+Versión actual **0.9.0 beta** (Windows y Linux). Notas completas en
 [docs/RELEASE_0.9.0.md](docs/RELEASE_0.9.0.md) e historial en
 [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
 La 0.9.0 es la primera release de esta versión: añade la traducción al
 español y al inglés, con idioma de la interfaz y del juego por separado,
 sobre la 0.8.2 de EDGX73. Los paquetes de idioma necesitan la ISO japonesa.
-La versión de Linux (x86_64) está lista para la próxima release; la de
-Android con la traducción, en preparación. Mientras tanto, las instrucciones
+Desde el 27 de diciembre la release 0.9.0 incluye también la versión de
+Linux (x86_64); la de Android con la traducción está en preparación. Mientras tanto, las instrucciones
 de Android de abajo se refieren a la APK del
 [proyecto original](https://github.com/EDGX73/KOn-Houkago-Live-Recompiled/releases),
 que no incluye la traducción.
 
 ## ¿Qué archivo elijo?
 
-Usa tu copia de **K-On! Hōkago Live!! para PSP, ULJM05709**. Windows y
-Android aceptan **ISO** y **CSO estándar (CISO v1)**.
+Usa tu copia de **K-On! Hōkago Live!! para PSP, ULJM05709**. Windows,
+Linux y Android aceptan **ISO** y **CSO estándar (CISO v1)**.
 
 | Si tienes… | Qué hacer |
 |---|---|
