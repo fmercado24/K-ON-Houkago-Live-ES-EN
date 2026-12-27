@@ -43,14 +43,21 @@
 #include "native_activity.hpp"
 #include "native_discord.hpp"
 #include "native_online.hpp"
+#include "native_exe_patch.hpp"
 #ifdef _WIN32
 #include "native_install.hpp"
-#include "native_exe_patch.hpp"
 #endif
 #ifdef __ANDROID__
 #include "../android/game_module_abi.hpp"
 #include <android/log.h>
 #include <sys/system_properties.h>
+#endif
+#ifdef KON_LINUX
+#include <cerrno>
+#include <cstdlib>
+#include <cstring>
+#include <sys/utsname.h>
+#include <unistd.h>
 #endif
 #include <array>
 #include <unordered_map>
@@ -112,6 +119,10 @@ std::string session_os_text(){
     char release[PROP_VALUE_MAX]{},sdk[PROP_VALUE_MAX]{};
     __system_property_get("ro.build.version.release",release);__system_property_get("ro.build.version.sdk",sdk);
     return "platform=android release="+std::string(release[0]?release:"unknown")+" sdk="+std::string(sdk[0]?sdk:"unknown");
+#elif defined(KON_LINUX)
+    utsname name{};
+    if(uname(&name)!=0)return "platform=linux";
+    return "platform=linux kernel="+std::string(name.release)+" machine="+std::string(name.machine);
 #else
     return "platform=unknown";
 #endif
@@ -120,7 +131,7 @@ unsigned session_process_memory_mb(){
 #ifdef _WIN32
     PROCESS_MEMORY_COUNTERS counters{};
     if(K32GetProcessMemoryInfo(GetCurrentProcess(),&counters,sizeof counters))return unsigned(counters.WorkingSetSize>>20);
-#elif defined(__ANDROID__)
+#elif defined(__ANDROID__) || defined(KON_LINUX)
     std::ifstream input("/proc/self/statm");
     unsigned long total=0,resident=0;
     if(input>>total>>resident){const long page=sysconf(_SC_PAGESIZE);if(page>0)return unsigned((double(resident)*double(page))/(1024.0*1024.0));}
@@ -3453,8 +3464,20 @@ int main(int argc,char** argv) {
              for(unsigned n=1;n<unsigned(kon::Stat::Count);++n)if(const auto saved=kon::read_port_setting(file,kon::kStatKeys[n]);saved && *saved=="1")mask|=1u<<n;
              if(!show_test_window || !settings_file.empty())kon::stats_mask()=mask;}
             if(const auto saved=kon::read_port_setting(file,kon::kUiLanguageKey))if(const auto language=kon::parse_ui_language(*saved))kon::ui_language()=*language;
+#ifdef KON_LINUX
+            // No choice saved yet: follow the system's language (LANG=es_ES.UTF-8...).
+            if(!kon::read_port_setting(file,kon::kUiLanguageKey)){
+                const char* locale=std::getenv("LC_ALL");
+                if(!locale || !*locale)locale=std::getenv("LC_MESSAGES");
+                if(!locale || !*locale)locale=std::getenv("LANG");
+                const bool spanish=locale && std::string_view(locale).rfind("es",0)==0;
+                kon::ui_language()=spanish?kon::UiLanguage::Spanish:kon::UiLanguage::English;
+            }
+#endif
+#if defined(_WIN32) || defined(KON_LINUX)
 #ifdef _WIN32
             if(!kon::read_port_setting(file,kon::kUiLanguageKey))kon::ui_language()=PRIMARYLANGID(GetUserDefaultUILanguage())==LANG_SPANISH?kon::UiLanguage::Spanish:kon::UiLanguage::English;
+#endif
             kon::NativeWindow::root_folder()=root;
             try{kon::NativeWindow::game_languages()=content.available_languages();}catch(const std::exception&){}
             kon::NativeWindow::running_language()=content.language();
@@ -3721,6 +3744,20 @@ int main(int argc,char** argv) {
             STARTUPINFOW startup{};startup.cb=sizeof(startup);PROCESS_INFORMATION process{};
             if(CreateProcessW(nullptr,command.data(),nullptr,nullptr,FALSE,0,nullptr,nullptr,&startup,&process)){CloseHandle(process.hThread);CloseHandle(process.hProcess);}
             else std::cerr<<"Language restart failed: "<<GetLastError()<<"\n";
+        }
+#elif defined(KON_LINUX)
+        // Same as Windows: the same program starts again without --language,
+        // so the saved choice applies.
+        if(services.restart_requested_ && window && (!show_test_window || std::getenv("KON_TEST_RESTART"))){
+            std::vector<char*> arguments{argv[0]};
+            for(int i=1;i<argc;++i){
+                if(std::string_view(argv[i])=="--language" && i+1<argc){++i;continue;}
+                arguments.push_back(argv[i]);
+            }
+            arguments.push_back(nullptr);
+            std::cout<<std::flush;
+            execv("/proc/self/exe",arguments.data());
+            std::cerr<<"Language restart failed: "<<std::strerror(errno)<<"\n";
         }
 #else
         // Android: the Activity restarts the game with the saved language when

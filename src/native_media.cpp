@@ -58,7 +58,13 @@ struct NativeMedia::Impl {
     MEDIA_API(swr_alloc_set_opts2,resample);MEDIA_API(swr_init,resample);MEDIA_API(swr_free,resample);
     MEDIA_API(swr_convert,resample);MEDIA_API(swr_get_out_samples,resample);
 #undef MEDIA_API
+#ifdef _WIN32
     explicit Impl(const std::filesystem::path& folder):util(folder/L"avutil-60.dll"),codec(folder/L"avcodec-62.dll"),format(folder/L"avformat-62.dll"),resample(folder/L"swresample-6.dll") {
+#else
+    // Linux: the package's own shared libraries, opened by full path in
+    // dependency order so each one finds the previous by its soname.
+    explicit Impl(const std::filesystem::path& folder):util(folder/"libavutil.so.60"),codec(folder/"libavcodec.so.62"),format(folder/"libavformat.so.62"),resample(folder/"libswresample.so.6") {
+#endif
         const std::string configuration=avcodec_configuration(),license=avcodec_license();
         if(configuration.find("--enable-gpl")!=std::string::npos || configuration.find("--enable-nonfree")!=std::string::npos || license.find("LGPL")==std::string::npos)throw std::runtime_error("Unexpected native codec license/configuration");
     }
@@ -75,7 +81,11 @@ struct NativeMedia::Impl {
 };
 NativeMedia::NativeMedia(std::filesystem::path project_root):root_(std::filesystem::weakly_canonical(std::filesystem::absolute(project_root))){}
 NativeMedia::~NativeMedia()=default;
+#ifdef _WIN32
 NativeMedia::Impl& NativeMedia::backend(){if(!impl_)impl_=std::make_unique<Impl>(root_/"third_party/ffmpeg/bin");return *impl_;}
+#else
+NativeMedia::Impl& NativeMedia::backend(){if(!impl_)impl_=std::make_unique<Impl>(root_/"third_party/ffmpeg/lib");return *impl_;}
+#endif
 std::string NativeMedia::version(){return backend().av_version_info();}
 std::uint32_t NativeMedia::load_module(std::uint32_t id){
     if(id!=0x300 && id!=0x302 && id!=0x303)throw std::runtime_error("Unsupported native AV module id="+std::to_string(id));

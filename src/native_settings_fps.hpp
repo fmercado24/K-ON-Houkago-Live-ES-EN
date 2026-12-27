@@ -19,9 +19,10 @@
 #include <string>
 #include <vector>
 
-#ifdef __ANDROID__
+#if defined(__ANDROID__) || defined(KON_LINUX)
 // The in-game Video row is drawn with GDI text; Android uses its own
-// settings UI in Java. Keep the same interface so the runtime compiles and the
+// settings UI in Java and Linux the in-game menu (F1). Keep the same
+// interface so the runtime compiles and the
 // game behaves as if the row were absent.
 namespace kon {
 class NativeSettingsFps {
@@ -329,4 +330,4 @@ private:
     }
 };
 }
-#endif // __ANDROID__
+#endif // __ANDROID__ || KON_LINUX

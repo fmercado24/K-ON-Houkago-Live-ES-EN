@@ -9,8 +9,8 @@ tools/hooks/) and on release packages. Exit code 0 = clean, 1 = findings,
   python tools/audit_public.py --git-commits REPO A..B  every blob and the metadata
                                                       of every commit in A..B (pre-push;
                                                       a lone B means all of its history)
-  python tools/audit_public.py --release PATH         release folder or .zip (zips inside
-                                                      zips are opened too)
+  python tools/audit_public.py --release PATH         release folder, .zip or .tar.gz
+                                                      (archives inside archives are opened too)
   --json FILE   also write the findings as JSON
 
 What is checked (rules are listed in RULES below):
@@ -31,7 +31,7 @@ What is checked (rules are listed in RULES below):
 Accepted exceptions live in tools/audit_allowlist.json (path + rule + reason;
 optional SHA-256 pins an exception to reviewed content).
 """
-import argparse, fnmatch, functools, hashlib, io, json, os, re, subprocess, sys, zipfile
+import argparse, fnmatch, functools, hashlib, io, json, os, re, subprocess, sys, tarfile, zipfile
 from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -58,6 +58,7 @@ RULES = {
     'git-identity': 'owner commit with a real e-mail address (use the GitHub no-reply address)',
     'unexpected-binary': 'binary outside the known parts of the release package',
     'large-binary': 'binary larger than its part of the package allows (compiled game code?)',
+    'archive-link': 'link inside a release archive (the package ships plain files only)',
 }
 # Release package: every program or library must be one of these parts
 # (pattern on its path inside the package, size limit or None). The game built
@@ -67,6 +68,9 @@ RULES = {
 RELEASE_BINARIES = [('*K-On Houkago Live Recompiled.exe', 8 << 20), ('*recomp/psp_recomp.exe', 8 << 20),
                     ('*recomp/lib/lib*.a', 16 << 20), ('*recomp/app.res', 1 << 20), ('*recomp/zig/*', None),
                     ('*recomp/python/*', None), ('*third_party/ffmpeg/bin/*.dll', None), ('*tools/pspdecrypt.exe', 8 << 20),
+                    # Linux package (tools/make_release_linux.py).
+                    ('*kon-launcher', 8 << 20), ('*recomp/psp_recomp', 8 << 20), ('*lib/libSDL3.so.0', 8 << 20),
+                    ('*third_party/ffmpeg/lib/lib*.so.*', 16 << 20), ('*tools/pspdecrypt', 8 << 20),
                     # Public Android app (updater, saves, PSPRecomp core; no game data/code).
                     ('*android.apk', 32 << 20), ('*android.apk!/lib/*/lib*.so', 16 << 20)]
 BINARY_SUFFIXES = {'.exe', '.dll', '.a', '.lib', '.so', '.o', '.obj', '.pyd', '.res', '.apk', '.aab'}
@@ -243,12 +247,22 @@ class Audit:
         self.check_bytes(path, data, check_name=True)
         if self.mode == 'release' and path.lower().endswith(('.zip', '.apk')) and zipfile.is_zipfile(io.BytesIO(data)):
             self.check_zip(path, data)
+        if self.mode == 'release' and path.lower().endswith(('.tar.gz', '.tgz', '.tar')):
+            self.check_tar(path, data)
 
     def check_zip(self, label, data):
         with zipfile.ZipFile(io.BytesIO(data)) as z:
             for info in z.infolist():
                 if not info.is_dir():
                     self.check(f'{label}!/{info.filename}', z.read(info), self.where)
+
+    def check_tar(self, label, data):
+        with tarfile.open(fileobj=io.BytesIO(data)) as tar:
+            for member in tar.getmembers():
+                if member.issym() or member.islnk():
+                    self.report(f'{label}!/{member.name}', 'archive-link', f'-> {member.linkname}')
+                elif member.isfile():
+                    self.check(f'{label}!/{member.name}', tar.extractfile(member).read(), self.where)
 
     def is_owner_identity(self, who, email):
         who_l, email_l = who.strip().casefold(), email.strip().casefold()

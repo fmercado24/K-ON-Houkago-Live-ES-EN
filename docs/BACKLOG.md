@@ -33,7 +33,7 @@ es la 0.8.2 ([notas](RELEASE_0.8.2.md)).
 
 | ID | Tarea | Quién | Estado |
 | --- | --- | --- | --- |
-| INF-1 | Build de Linux de las partes portables (PSPRecomp, renderer de referencia, mezclador, lógica de FPS, parsers) y sus pruebas con CMake, para CI | Cloud | pendiente |
+| INF-1 | Build de Linux de las partes portables (PSPRecomp, renderer de referencia, mezclador, lógica de FPS, parsers) y sus pruebas con CMake, para CI | Cloud | en curso: la build de Linux existe (`cmake/linux.cmake`, LNX-1) y `ctest` pasa 27/27 en local; falta prepararla para CI sin SDL3 del sistema (INF-3) |
 | INF-2 | Compilación cruzada de `kon_host`/`kon_launcher` para Windows desde Linux con zig 0.15.2 (sin juego), en CI | Cloud | pendiente |
 | INF-3 | Workflow de CI que ejecute INF-1/INF-2 en cada PR (solo lectura, sin publicar) | Cloud | pendiente |
 | INF-4 | Tareas programadas: auditoría y pruebas locales diarias; resumen de PR abiertos | Local | pendiente |
@@ -54,7 +54,7 @@ es la 0.8.2 ([notas](RELEASE_0.8.2.md)).
 | AND-9 | SSE4.1: el runtime y el corpus compilan y ejecutan en x86_64 sin SSE específico; NEON sin medir | Cloud + Local | parcial |
 | AND-ES-1 | Android con la traducción: crear los paquetes de idioma en el teléfono (hoy los crea Python en el PC y la APK no lo lleva) o importarlos desde el PC | Local | pendiente |
 | AND-ES-2 | APK propia de esta versión: SDK/NDK/JDK en esta máquina, clave de firma propia e identificador de aplicación distinto del original para poder instalarse junto a él | Local + Usuario | pendiente |
-| LNX-1 | Versión de Linux de escritorio: ventana, entrada, audio y lanzador nativos (hoy solo existen Windows y Android) | Local | pendiente |
+| LNX-1 | Versión de Linux de escritorio: ventana, entrada, audio y lanzador nativos ([LINUX.md](LINUX.md)) | Local + Usuario | hecho (2026-12-27): paquete `.tar.gz` auditado; desde un paquete limpio instala la ISO, prepara el juego y lo abre en español con audio (sección 13 de [ROADMAP.md](ROADMAP.md)). Falta probarlo en otra distribución, con mando físico y una canción completa, y publicarlo |
 
 ## P2 — Análisis con REA
 

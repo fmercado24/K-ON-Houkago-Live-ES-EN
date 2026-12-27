@@ -738,6 +738,102 @@
       "rule": "binary-in-source",
       "sha256": "5c371659b52ad095c8b585a9db291000d8897dc927b312a582fc4142da07b185",
       "reason": "Corresponding GPLv3 source archive for pspdecrypt (commit c156627), required by GPLv3 for shipped pspdecrypt binaries; audited, no game or personal data."
+    },
+    {
+      "path": "*recomp/zig/lib/libc/include/any-linux-any/linux/cec-funcs.h",
+      "rule": "personal-data",
+      "sha256": "32ce8cbf5151b942c907712053aa5fda95204ed3fdba69eb7489d82daef3b650",
+      "reason": "Linux kernel or glibc header shipped with zig 0.15.2 (official x86_64-linux tarball, SHA-256 02aa270f...93239), packaged for the Linux release. The match is a vendor name in third-party text that coincides with a local word list entry of the fork maintainer; no personal data."
+    },
+    {
+      "path": "*recomp/zig/lib/libc/include/any-linux-any/linux/cec.h",
+      "rule": "personal-data",
+      "sha256": "53ed02c2303d1b31df052fef138020a0f4fb1676f5e9ec6db979949691f43415",
+      "reason": "Linux kernel or glibc header shipped with zig 0.15.2 (official x86_64-linux tarball, SHA-256 02aa270f...93239), packaged for the Linux release. The match is a vendor name in third-party text that coincides with a local word list entry of the fork maintainer; no personal data."
+    },
+    {
+      "path": "*recomp/zig/lib/libc/include/any-linux-any/linux/hdlc/ioctl.h",
+      "rule": "personal-data",
+      "sha256": "f7c438ee328ae3406af9982c97c83867f7d65982c0fef674a060ebd944f8f2a7",
+      "reason": "Linux kernel or glibc header shipped with zig 0.15.2 (official x86_64-linux tarball, SHA-256 02aa270f...93239), packaged for the Linux release. The match is a vendor name in third-party text that coincides with a local word list entry of the fork maintainer; no personal data."
+    },
+    {
+      "path": "*recomp/zig/lib/libc/include/any-linux-any/linux/if.h",
+      "rule": "personal-data",
+      "sha256": "5f8041050ea40ced0baffc1653faff6a406066cc3b4d0758c43efcbf860acfa6",
+      "reason": "Linux kernel or glibc header shipped with zig 0.15.2 (official x86_64-linux tarball, SHA-256 02aa270f...93239), packaged for the Linux release. The match is a vendor name in third-party text that coincides with a local word list entry of the fork maintainer; no personal data."
+    },
+    {
+      "path": "*recomp/zig/lib/libc/include/any-linux-any/linux/if_arp.h",
+      "rule": "personal-data",
+      "sha256": "7f765220d5dfd7dc51b6fbcb42d57240607d8160a7a27a339b5664ad61dfa4f6",
+      "reason": "Linux kernel or glibc header shipped with zig 0.15.2 (official x86_64-linux tarball, SHA-256 02aa270f...93239), packaged for the Linux release. The match is a vendor name in third-party text that coincides with a local word list entry of the fork maintainer; no personal data."
+    },
+    {
+      "path": "*recomp/zig/lib/libc/include/any-linux-any/linux/if_bonding.h",
+      "rule": "personal-data",
+      "sha256": "47af95c9467531fb47e7d9c603d0045eecc88a77feb8f619ba35e8206cda4ec8",
+      "reason": "Linux kernel or glibc header shipped with zig 0.15.2 (official x86_64-linux tarball, SHA-256 02aa270f...93239), packaged for the Linux release. The match is a vendor name in third-party text that coincides with a local word list entry of the fork maintainer; no personal data."
+    },
+    {
+      "path": "*recomp/zig/lib/libc/include/any-linux-any/linux/in.h",
+      "rule": "personal-data",
+      "sha256": "c8748ef9a32ca094e2bcd757f878984e545866108e0511c69bdc8913fea0657c",
+      "reason": "Linux kernel or glibc header shipped with zig 0.15.2 (official x86_64-linux tarball, SHA-256 02aa270f...93239), packaged for the Linux release. The match is a vendor name in third-party text that coincides with a local word list entry of the fork maintainer; no personal data."
+    },
+    {
+      "path": "*recomp/zig/lib/libc/include/any-linux-any/linux/nl80211.h",
+      "rule": "personal-data",
+      "sha256": "a44c13cf4cc24d9c3429e415f9aa30c0c584ccbca4be1eabd62d8a779bb4f354",
+      "reason": "Linux kernel or glibc header shipped with zig 0.15.2 (official x86_64-linux tarball, SHA-256 02aa270f...93239), packaged for the Linux release. The match is a vendor name in third-party text that coincides with a local word list entry of the fork maintainer; no personal data."
+    },
+    {
+      "path": "*recomp/zig/lib/libc/include/any-linux-any/linux/sctp.h",
+      "rule": "personal-data",
+      "sha256": "cb1f5bf31b405ac5b69c57a5befe4e4a1e79edbb27e0fc98734ac90fad109729",
+      "reason": "Linux kernel or glibc header shipped with zig 0.15.2 (official x86_64-linux tarball, SHA-256 02aa270f...93239), packaged for the Linux release. The match is a vendor name in third-party text that coincides with a local word list entry of the fork maintainer; no personal data."
+    },
+    {
+      "path": "*recomp/zig/lib/libc/include/any-linux-any/linux/v4l2-dv-timings.h",
+      "rule": "personal-data",
+      "sha256": "f0ca1c6bed70f6defdf6655f05813a80f6a514275651f4373683f02bae767395",
+      "reason": "Linux kernel or glibc header shipped with zig 0.15.2 (official x86_64-linux tarball, SHA-256 02aa270f...93239), packaged for the Linux release. The match is a vendor name in third-party text that coincides with a local word list entry of the fork maintainer; no personal data."
+    },
+    {
+      "path": "*recomp/zig/lib/libc/include/any-linux-any/rdma/ib_user_verbs.h",
+      "rule": "personal-data",
+      "sha256": "8fba52bdcf34572e8bc112d88c49bc7e554909d31712181ad77be0a755de7685",
+      "reason": "Linux kernel or glibc header shipped with zig 0.15.2 (official x86_64-linux tarball, SHA-256 02aa270f...93239), packaged for the Linux release. The match is a vendor name in third-party text that coincides with a local word list entry of the fork maintainer; no personal data."
+    },
+    {
+      "path": "*recomp/zig/lib/libc/include/any-linux-any/rdma/irdma-abi.h",
+      "rule": "personal-data",
+      "sha256": "dc91ad1849cf6979c4dedce575b20901f14b046cc39e06db3e483b3c675340a0",
+      "reason": "Linux kernel or glibc header shipped with zig 0.15.2 (official x86_64-linux tarball, SHA-256 02aa270f...93239), packaged for the Linux release. The match is a vendor name in third-party text that coincides with a local word list entry of the fork maintainer; no personal data."
+    },
+    {
+      "path": "*recomp/zig/lib/libc/include/any-linux-any/rdma/mlx4-abi.h",
+      "rule": "personal-data",
+      "sha256": "f230c770b1e3572d9c4bb881f49097b6ddd1d487fcf22ef9c7a1e79f0c3aad65",
+      "reason": "Linux kernel or glibc header shipped with zig 0.15.2 (official x86_64-linux tarball, SHA-256 02aa270f...93239), packaged for the Linux release. The match is a vendor name in third-party text that coincides with a local word list entry of the fork maintainer; no personal data."
+    },
+    {
+      "path": "*recomp/zig/lib/libc/include/any-linux-any/rdma/mthca-abi.h",
+      "rule": "personal-data",
+      "sha256": "f5951b6e0ec04c76c81e0b12d5c431ee3aadd1ec0bb7ea318a6af3db2ffcef9e",
+      "reason": "Linux kernel or glibc header shipped with zig 0.15.2 (official x86_64-linux tarball, SHA-256 02aa270f...93239), packaged for the Linux release. The match is a vendor name in third-party text that coincides with a local word list entry of the fork maintainer; no personal data."
+    },
+    {
+      "path": "*recomp/zig/lib/libc/include/generic-glibc/net/if_arp.h",
+      "rule": "personal-data",
+      "sha256": "57d0029f6809daaed65c6ca5b300145f257459efca07eb462a18254b7fdad504",
+      "reason": "Linux kernel or glibc header shipped with zig 0.15.2 (official x86_64-linux tarball, SHA-256 02aa270f...93239), packaged for the Linux release. The match is a vendor name in third-party text that coincides with a local word list entry of the fork maintainer; no personal data."
+    },
+    {
+      "path": "*recomp/zig/zig",
+      "rule": "secret",
+      "sha256": "2858dc89dbbfdd08cceda1b841e7fd0a793a1a67b49f150bc3d0d1de44ed7f51",
+      "reason": "Official zig 0.15.2 executable (x86_64-linux tarball, SHA-256 02aa270f...93239). The match is a run of clang checker names in its string table (NilReturnValue, insecureAPI, DumpCallGraph), not a token."
     }
   ]
 }

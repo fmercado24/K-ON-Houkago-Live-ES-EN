@@ -57,6 +57,24 @@ zig, `avformat-62.dll`) tienen excepciones fijadas por SHA-256 en
 `tools/audit_allowlist.json`: el nombre de una empresa que aparece en ellos
 coincide con una palabra de la lista privada de esta máquina.
 
+### Paquete de Linux
+
+Se hace en Linux x86_64 (ver [LINUX.md](LINUX.md)):
+
+1. `python3 tools/build_linux_deps.py` descarga las fuentes (SHA-256 fijadas)
+   y compila FFmpeg, SDL3, pspdecrypt, `psp_recomp` y el port con zig.
+2. `python3 tools/make_release_linux.py` crea la carpeta y el `.tar.gz` y
+   audita los dos (también por dentro del `.tar.gz`).
+3. Probar el `.tar.gz` en una carpeta nueva:
+   `./kon-launcher --no-launch <ISO>` instala, compila el juego y crea los
+   paquetes de idioma; después abrir el juego desde el lanzador.
+4. Añadir su `sha256sum` a `SHA256SUMS.txt` y subirlo a la release.
+
+Quince cabeceras del kernel y de glibc que trae zig tienen la misma excepción
+por el nombre de esa empresa, y el ejecutable `zig` una por una secuencia de
+nombres de comprobaciones de clang que parece un token; todas fijadas por
+SHA-256 al zig 0.15.2 oficial.
+
 ## Flujo del repositorio original
 
 Este proyecto se desarrolla en un repositorio privado (historial completo, notas

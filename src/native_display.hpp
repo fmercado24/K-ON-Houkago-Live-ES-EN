@@ -52,7 +52,9 @@
 #include <functional>
 #include <stdexcept>
 #include <vector>
-#ifndef _WIN32
+#if defined(KON_LINUX)
+#include "native_display_linux.hpp"
+#elif !defined(_WIN32)
 #include "native_display_android.hpp"
 #endif
 namespace kon {

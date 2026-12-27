@@ -3,6 +3,20 @@
 Cambios de cada versión publicada. El estado comprobado y sus evidencias están
 en [ROADMAP.md](ROADMAP.md).
 
+## Sin publicar
+
+- Versión de Linux x86_64 ([LINUX.md](LINUX.md)): lanzador propio (instala
+  desde la ISO, prepara el juego y lo abre), ventana, teclado, mandos y audio
+  con SDL3, menú F1 con los idiomas, FPS, pantalla completa y estadísticas.
+  Paquete `.tar.gz` con dependencias compiladas desde fuentes fijadas por
+  SHA-256 para glibc 2.31 (`tools/build_linux_deps.py`,
+  `tools/make_release_linux.py`).
+- El menú F1 solo muestra «Jugar online» y «Reportar un fallo» donde la
+  plataforma los tiene, y la página de controles se adapta a ella.
+- La auditoría de publicación abre también archivos `.tar.gz` y rechaza
+  enlaces dentro de ellos.
+- Corregido un include que rompía la compilación de Android desde la 0.9.0.
+
 ## [0.9.0](RELEASE_0.9.0.md) — 26 de diciembre de 2026
 
 Primera release de la versión en español e inglés

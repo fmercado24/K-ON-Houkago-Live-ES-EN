@@ -29,7 +29,7 @@
 > F1 menu). Language packs are built on your PC from your own Japanese ISO;
 > this repository holds only our translations and tools.*
 
-Port nativo para Windows y Android de **K-On! Hōkago Live!!** (PSP), hecho por
+Port nativo para Windows, Linux y Android de **K-On! Hōkago Live!!** (PSP), hecho por
 recompilación estática: el código del juego original se traduce a C++ y se
 compila en el dispositivo del jugador. En Windows incluye gráficos Vulkan, FPS
 altos y resoluciones de PC; en Android funciona con compilación en el propio
@@ -39,7 +39,7 @@ teléfono (ARM64).
 en tu dispositivo a partir de tu propia ISO, igual que Ship of Harkinian o los
 "Recomp" de N64.
 
-*English: native Windows and Android port of K-On! Houkago Live!! (PSP) by
+*English: native Windows, Linux and Android port of K-On! Houkago Live!! (PSP) by
 static recompilation. No game data or code is included: bring your own ISO
 (PSP ULJM05709, Japanese or a compatible pre-patched English PSP image).
 The PS3 HD edition, archives and standalone patches cannot be used as the
@@ -57,9 +57,10 @@ Versión actual **0.9.0 beta** (solo Windows). Notas completas en
 La 0.9.0 es la primera release de esta versión: añade la traducción al
 español y al inglés, con idioma de la interfaz y del juego por separado,
 sobre la 0.8.2 de EDGX73. Los paquetes de idioma necesitan la ISO japonesa.
-Las versiones de Android y Linux con la traducción están en preparación;
-mientras tanto, las instrucciones de Android de abajo se refieren a la APK
-del [proyecto original](https://github.com/EDGX73/KOn-Houkago-Live-Recompiled/releases),
+La versión de Linux (x86_64) está lista para la próxima release; la de
+Android con la traducción, en preparación. Mientras tanto, las instrucciones
+de Android de abajo se refieren a la APK del
+[proyecto original](https://github.com/EDGX73/KOn-Houkago-Live-Recompiled/releases),
 que no incluye la traducción.
 
 ## ¿Qué archivo elijo?
@@ -125,6 +126,23 @@ conservan). Tras actualizar, el lanzador se abre de nuevo; pulsa
 `config/settings.ini` lo desactiva.
 
 Requisitos: Windows 10 u 11 de 64 bits, una GPU con Vulkan y unos 4 GB libres.
+
+## Descargar y jugar en Linux
+
+1. Descarga `K-On.Houkago.Live.Recompiled-v<versión>-linux-x86_64.tar.gz` y
+   descomprímelo donde quieras (`tar xzf ...`). Todo se guarda dentro de esa
+   carpeta.
+2. Abre `kon-launcher`, pulsa **Elegir ISO/CSO** (o arrastra la ISO a la
+   ventana) y después **Preparar y jugar**. La primera vez prepara el juego
+   para tu PC (unos minutos).
+3. Dentro del juego, **F1** (o START + SELECT durante un segundo) abre el
+   menú con el idioma de la interfaz y del juego, FPS y pantalla completa.
+
+Requisitos: glibc 2.31 o posterior (Ubuntu 20.04, Debian 11, Fedora 32,
+SteamOS 3 o más nuevos), X11 o Wayland, Python 3.8 o posterior, OpenSSL 3 y
+unos 4 GB libres. El juego online, el renderer Vulkan y las actualizaciones
+automáticas todavía son solo de Windows. Detalles y compilación en
+[docs/LINUX.md](docs/LINUX.md).
 
 ## Qué incluye
 

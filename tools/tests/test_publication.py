@@ -132,6 +132,30 @@ class AuditTests(unittest.TestCase):
         constant = b'MZ"-----BEGIN RSA PRIVATE KEY-----"\0'
         self.assertEqual(findings(constant, "pkg/third_party/ffmpeg/bin/avformat-62.dll", "release"), set())
 
+    def test_release_tar_is_opened(self):
+        import io, tarfile
+
+        def archive(*members):
+            buffer = io.BytesIO()
+            with tarfile.open(fileobj=buffer, mode="w:gz") as tar:
+                for name, data, link in members:
+                    info = tarfile.TarInfo(name)
+                    if link:
+                        info.type = tarfile.SYMTYPE
+                        info.linkname = link
+                        tar.addfile(info)
+                    else:
+                        info.size = len(data)
+                        tar.addfile(info, io.BytesIO(data))
+            return buffer.getvalue()
+
+        name = "K-On.Houkago.Live.Recompiled-v0.9.0-linux-x86_64.tar.gz"
+        clean = archive(("pkg/kon-launcher", b"\x7fELF" + bytes(100), None), ("pkg/LEEME.txt", b"hola", None))
+        self.assertEqual(findings(clean, name, "release"), set())
+        self.assertIn("personal-path", findings(archive(("pkg/notes.txt", PROFILE + b"somebody\\x", None)), name, "release"))
+        self.assertIn("unexpected-binary", findings(archive(("pkg/bin/kon-game", b"\x7fELF" + bytes(100), None)), name, "release"))
+        self.assertIn("archive-link", findings(archive(("pkg/lib/libSDL3.so", b"", "/etc/passwd")), name, "release"))
+
     def test_binaries_in_source_and_release_layout(self):
         self.assertIn("binary-in-source", findings(b"MZ\0\0" + bytes(100), "tools/x.bin"))
         self.assertEqual(findings(b"\x89PNG\r\n\x1a\n\0\0", "assets/branding/icon.png"), set())

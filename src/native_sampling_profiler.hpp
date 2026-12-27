@@ -1,7 +1,8 @@
 #pragma once
-#ifdef __ANDROID__
+#if defined(__ANDROID__) || defined(KON_LINUX)
 // The diagnostic sampling profiler uses Windows' thread suspension and
-// DbgHelp. Android profiling is done with simple_perfetto/perfetto instead;
+// DbgHelp. Android profiling is done with simple_perfetto/perfetto instead
+// (Linux with perf);
 // keep the interface as a no-op so the runtime compiles.
 #include <filesystem>
 #include <functional>
@@ -128,4 +129,4 @@ private:
     }
 };
 }
-#endif // __ANDROID__
+#endif // __ANDROID__ || KON_LINUX

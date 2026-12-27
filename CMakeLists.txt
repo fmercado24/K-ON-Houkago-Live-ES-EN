@@ -12,13 +12,24 @@ option(KON_FULL_AOT "Compile complete generated corpus rather than bootstrap sli
 option(KON_ANDROID_VULKAN "Android: compile the Vulkan compute raster backend" ON)
 option(KON_ANDROID_DIAG "Android: read extra arguments from diag_args.txt (local measurements only, never publish)" OFF)
 set(KON_OPTIMIZED_AOT_UNITS "ALL" CACHE STRING "ALL for native release optimization, a semicolon list of four-digit units, or empty for diagnostic O0")
+# Linux desktop (x86_64): SDL3 window, input and audio; see the KON_LINUX block below.
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND NOT ANDROID)
+    set(KON_LINUX ON)
+else()
+    set(KON_LINUX OFF)
+endif()
+# Folder with the generated corpus for development builds of the game
+# (tools/generate_native_code.ps1 writes work/recompiled_corrected; the launcher
+# writes recomp_cache/corpus in an installed game).
+set(KON_CORPUS_DIR "${CMAKE_CURRENT_SOURCE_DIR}/work/recompiled_corrected" CACHE PATH "Generated corpus used by KON_FULL_AOT and Android builds")
 # The portable PSP core is the same library on every platform. Windows links the
 # prebuilt archive produced by build/framework (third_party/PSPRecomp), which is
 # a native x86-64 object; Android has no such archive, so the NDK compiles the
-# same eight sources here. Neither path changes the other.
-if(ANDROID)
+# same eight sources here (and so does Linux, whose release kit ships the
+# archive built here). Neither path changes the other.
+if(ANDROID OR KON_LINUX)
     if(NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/third_party/PSPRecomp/src/runtime.cpp")
-        message(FATAL_ERROR "The Android build needs the PSPRecomp sources in third_party/PSPRecomp")
+        message(FATAL_ERROR "This build needs the PSPRecomp sources in third_party/PSPRecomp")
     endif()
     add_library(psprecomp_core STATIC
         third_party/PSPRecomp/src/decoder.cpp
@@ -40,18 +51,18 @@ endif()
 # The generated corpus is the game code translated by PSPRecomp; it is portable
 # C++ and the Android build always uses all of it (126 units + registry).
 if(ANDROID OR KON_FULL_AOT)
-    if(NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/work/recompiled_corrected/auto_codegen_report.json")
-        message(FATAL_ERROR "Complete automatic code generation required")
+    if(NOT EXISTS "${KON_CORPUS_DIR}/auto_codegen_report.json")
+        message(FATAL_ERROR "Complete automatic code generation required in ${KON_CORPUS_DIR}")
     endif()
-    file(GLOB KON_GUEST_SOURCES CONFIGURE_DEPENDS "work/recompiled_corrected/generated_*.cpp")
+    file(GLOB KON_GUEST_SOURCES CONFIGURE_DEPENDS "${KON_CORPUS_DIR}/generated_*.cpp")
 else()
     set(KON_GUEST_SOURCES work/bootstrap/guest.cpp)
 endif()
 # Everything below is the Windows port: it includes Win32 headers (windows.h via
 # native_display.hpp), links user32/gdi32/winmm/... and embeds a PE resource.
 # Phase 0 of the Android port only builds the portable core above, so the whole
-# block stays as it was for Windows and is skipped entirely for Android.
-if(NOT ANDROID)
+# block stays as it was for Windows and is skipped entirely for Android and Linux.
+if(NOT ANDROID AND NOT KON_LINUX)
 # The port's own code (runtime, renderer, audio, online...), without any of the
 # game's: the release package ships it as a library and the launcher links it
 # with the game code translated on the player's PC (src/native_build.hpp).
@@ -367,7 +378,16 @@ add_executable(native_menu_test src/native_menu_test.cpp)
 target_include_directories(native_menu_test PRIVATE src)
 target_link_libraries(native_menu_test PRIVATE psprecomp_core)
 add_test(NAME in_game_menu_stats_and_reports COMMAND native_menu_test)
-endif() # NOT ANDROID
+# Build tool command lines (native_build.hpp, native_install.hpp): unchanged on Windows.
+add_executable(native_process_test src/native_process_test.cpp)
+target_include_directories(native_process_test PRIVATE src)
+add_test(NAME build_tool_command_lines COMMAND native_process_test)
+endif() # NOT ANDROID AND NOT KON_LINUX
+
+# Linux desktop port: its own targets, kept in a separate file.
+if(KON_LINUX)
+    include(cmake/linux.cmake)
+endif()
 
 # ---------------------------------------------------------------------------
 # Android (phase 0): the portable core and the generated corpus, plus headless

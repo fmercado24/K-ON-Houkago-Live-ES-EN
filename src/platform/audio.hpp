@@ -29,6 +29,9 @@
 #include <aaudio/AAudio.h>
 #include <android/log.h>
 #include <time.h>
+#elif defined(KON_LINUX)
+#include <SDL3/SDL.h>
+#include <iostream>
 #endif
 namespace kon::platform {
 #ifdef _WIN32
@@ -241,6 +244,91 @@ private:
     std::uint64_t submitted_=0,base_=0,last_position_=0,write_errors_=0,clock_failures_=0;
     unsigned failed_writes_=0;
     bool fallback_=false,open_=false,paused_=false;
+};
+#elif defined(KON_LINUX)
+// SDL3 audio stream (PipeWire, PulseAudio or ALSA, whichever SDL finds): one
+// stereo 44100 Hz stream fed whole blocks, as waveOut is on Windows. Frames
+// played are those SDL has taken from the stream. Without an audio device the
+// clock runs in real time, so the game still plays (silent).
+class PcmOutput {
+public:
+    PcmOutput()=default;
+    ~PcmOutput(){
+        if(stream_)SDL_DestroyAudioStream(stream_);
+        if(subsystem_)SDL_QuitSubSystem(SDL_INIT_AUDIO);
+    }
+    PcmOutput(const PcmOutput&)=delete;
+    PcmOutput& operator=(const PcmOutput&)=delete;
+    bool is_open()const{return open_;}
+    void open(){
+        open_=true;
+        subsystem_=SDL_InitSubSystem(SDL_INIT_AUDIO);
+        if(!subsystem_){
+            std::cerr<<"native_audio_device=none reason="<<SDL_GetError()<<'\n';
+            return;
+        }
+        const SDL_AudioSpec spec{SDL_AUDIO_S16,2,44100};
+        stream_=SDL_OpenAudioDeviceStream(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK,&spec,nullptr,nullptr);
+        if(!stream_){
+            std::cerr<<"native_audio_device=none reason="<<SDL_GetError()<<'\n';
+            return;
+        }
+        SDL_ResumeAudioStreamDevice(stream_);
+        std::cout<<"native_audio_device=sdl driver="<<(SDL_GetCurrentAudioDriver()?SDL_GetCurrentAudioDriver():"?")<<'\n';
+    }
+    void submit(std::span<const std::int16_t> samples){
+        const auto frames=samples.size()/2u;
+        if(stream_)SDL_PutAudioStreamData(stream_,samples.data(),int(samples.size()*sizeof(std::int16_t)));
+        else if(!running_){running_=true;last_=Clock::now();}
+        submitted_+=frames;
+        ends_.push_back(submitted_);
+    }
+    // Forgets the blocks the device has played.
+    void retire(){
+        const auto played=played_frames();
+        while(!ends_.empty() && ends_.front()<=played)ends_.pop_front();
+    }
+    std::size_t queued()const{return ends_.size();}
+    bool tracks_queue()const noexcept{return true;}
+    std::uint64_t played_frames(){
+        if(stream_){
+            const int bytes=SDL_GetAudioStreamQueued(stream_);
+            const auto waiting=bytes>0?std::uint64_t(bytes)/4u:0u;
+            const auto played=submitted_>waiting?submitted_-waiting:0u;
+            played_=std::max(played_,played);
+            return played_;
+        }
+        advance();
+        return played_;
+    }
+    // The in-game menu stops the music at once, with its queued blocks kept.
+    void set_paused(bool paused){
+        if(!stream_)return;
+        if(paused)SDL_PauseAudioStreamDevice(stream_);
+        else SDL_ResumeAudioStreamDevice(stream_);
+    }
+    void stop(){
+        if(stream_)SDL_ClearAudioStream(stream_);
+        ends_.clear();
+        running_=false;
+    }
+private:
+    using Clock=std::chrono::steady_clock;
+    // Real-time consumption without a device; the clock stops when it runs dry.
+    void advance(){
+        if(!running_)return;
+        const auto now=Clock::now();
+        const auto due=static_cast<std::uint64_t>(std::chrono::duration_cast<std::chrono::microseconds>(now-last_).count())*44100u/1000000u;
+        if(!due)return;
+        played_=std::min(submitted_,played_+due);
+        last_+=std::chrono::microseconds(due*1000000u/44100u);
+        if(played_==submitted_)running_=false;
+    }
+    SDL_AudioStream* stream_=nullptr;
+    bool subsystem_=false,open_=false,running_=false;
+    std::uint64_t submitted_=0,played_=0;
+    std::deque<std::uint64_t> ends_;
+    Clock::time_point last_{};
 };
 #else
 class PcmOutput {

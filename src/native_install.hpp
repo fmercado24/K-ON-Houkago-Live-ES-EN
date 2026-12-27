@@ -3,9 +3,12 @@
 #include "native_disc_integrity.hpp"
 #include "native_iso_reader.hpp"
 #include "native_port_settings.hpp"
+#include "native_process.hpp"
 #include "ui_text.hpp"
+#ifdef _WIN32
 #include <windows.h>
 #include <commdlg.h>
+#endif
 #include <array>
 #include <cstdint>
 #include <cstring>
@@ -22,8 +25,16 @@
 // Japanese or English ULJM05709 discs (including xdelta/Frain_Breeze patches,
 // Prometheus EBOOT.OLD and zero-padded or re-signed ~PSP executables), extracts
 // to analysis/extracted/<jp|en>, verifies integrity, decrypts EBOOT with
-// pspdecrypt and checks the decrypted ELF SHA-256.
+// pspdecrypt and checks the decrypted ELF SHA-256. On Linux the launcher
+// (src/launcher_linux.cpp) chooses the images itself and passes them in.
 namespace kon {
+#ifdef _WIN32
+using DialogOwner = HWND;
+inline constexpr const char* kPspdecryptProgram="pspdecrypt.exe";
+#else
+using DialogOwner = void*;
+inline constexpr const char* kPspdecryptProgram="pspdecrypt";
+#endif
 inline constexpr const char* kElfSha="eda890135ea4aee1a8d0a82b2f00a7159060c58498a6705df7518b36e46b85b1";
 inline bool installed_content_available(const std::filesystem::path& root){
     std::error_code error;
@@ -59,20 +70,20 @@ inline bool decrypt_eboot_to_elf(const std::filesystem::path& root,
         }
         return true;
     }
-    const auto tool=root/"tools"/"pspdecrypt.exe";
+    const auto tool=root/"tools"/kPspdecryptProgram;
     if(!std::filesystem::is_regular_file(tool)){
-        error_out=kon::tr("Falta tools\\pspdecrypt.exe junto al juego. Vuelve a descomprimir el paquete completo.","tools\\pspdecrypt.exe is missing next to the game. Extract the full package again.");
+        const std::string where=(std::filesystem::path("tools")/kPspdecryptProgram).string();
+        error_out=std::string(kon::tr("Falta ","")) + where
+            + kon::tr(" junto al juego. Vuelve a descomprimir el paquete completo."," is missing next to the game. Extract the full package again.");
         return false;
     }
-    std::wstring command=L"\""+tool.wstring()+L"\" \""+eboot.wstring()+L"\" -o \""+staged.wstring()+L"\"";
-    STARTUPINFOW si{};si.cb=sizeof si;si.dwFlags=STARTF_USESHOWWINDOW;si.wShowWindow=SW_HIDE;PROCESS_INFORMATION pi{};
-    if(!CreateProcessW(nullptr,command.data(),nullptr,nullptr,FALSE,CREATE_NO_WINDOW,nullptr,root.wstring().c_str(),&si,&pi)){
+    Command command(tool);
+    command.path(eboot).arg("-o").path(staged);
+    const int exit_code=run_command(command,root,{});
+    if(exit_code<0){
         error_out=kon::tr("No se pudo ejecutar pspdecrypt.","Could not run pspdecrypt.");
         return false;
     }
-    WaitForSingleObject(pi.hProcess,INFINITE);
-    DWORD exit_code=1;GetExitCodeProcess(pi.hProcess,&exit_code);
-    CloseHandle(pi.hThread);CloseHandle(pi.hProcess);
     if(exit_code!=0){
         std::filesystem::remove(staged,cleanup);
         error_out=std::string(kon::tr("pspdecrypt falló al descifrar EBOOT.BIN (código ","pspdecrypt failed to decrypt EBOOT.BIN (code "))
@@ -89,6 +100,7 @@ inline bool decrypt_eboot_to_elf(const std::filesystem::path& root,
     return true;
 }
 
+#ifdef _WIN32
 // File dialog for the disc images (several may be chosen).
 inline std::vector<std::filesystem::path> choose_isos(HWND owner=nullptr){
     const std::wstring filter = std::wstring(kon::tr(L"Imagen de disco de PSP (*.iso;*.cso)",L"PSP disc image (*.iso;*.cso)")) + L'\0'
@@ -108,8 +120,12 @@ inline std::vector<std::filesystem::path> choose_isos(HWND owner=nullptr){
     while(*p){out.push_back(first/p);p+=wcslen(p)+1;}
     return out;
 }
+#else
+// Linux: the launcher shows its own dialog before calling install_from_isos.
+inline std::vector<std::filesystem::path> choose_isos(DialogOwner=nullptr){return {};}
+#endif
 // Returns 0 when the game is ready to play.
-inline int install_from_isos(std::filesystem::path root,std::vector<std::filesystem::path> isos,IsoInstallProgress progress={},std::string* error_out=nullptr,HWND owner=nullptr){
+inline int install_from_isos(std::filesystem::path root,std::vector<std::filesystem::path> isos,IsoInstallProgress progress={},std::string* error_out=nullptr,DialogOwner owner=nullptr){
     auto report=[&](const std::string& phase,unsigned percent){
         if(progress)progress(phase,percent);
         else std::cout<<phase<<"\n"<<std::flush;
@@ -123,8 +139,13 @@ inline int install_from_isos(std::filesystem::path root,std::vector<std::filesys
         if(isos.empty()){
             const std::string msg=kon::tr("No se eligió ninguna ISO/CSO.","No ISO/CSO was selected.");
             if(error_out)*error_out=msg;
+#ifdef _WIN32
             if(!progress)std::cout<<msg<<kon::tr(" Abre el juego otra vez y elige tu ISO/CSO de PSP ULJM05709 (o arrástrala sobre el .exe).\n",
                 " Open the game again and choose your ULJM05709 PSP ISO/CSO (or drag it onto the .exe).\n");
+#else
+            if(!progress)std::cout<<msg<<kon::tr(" Pasa la ruta de tu ISO/CSO de PSP ULJM05709 al lanzador.\n",
+                " Pass the path of your ULJM05709 PSP ISO/CSO to the launcher.\n");
+#endif
             return 1;
         }
         const auto extracted=root/"analysis"/"extracted";
@@ -218,8 +239,13 @@ inline int install_from_isos(std::filesystem::path root,std::vector<std::filesys
         else if(!en)kon::write_port_setting(settings,"language","ja");
         else if(installed_jp_now && !installed_en_now && jp && !kon::read_port_setting(settings,"language"))kon::write_port_setting(settings,"language","ja");
         report(kon::tr("Disco instalado correctamente.","Disc installed successfully."),100);
+#ifdef _WIN32
         if(!progress)std::cout<<kon::tr("\nDisco instalado. Configura idioma, FPS y gráficos desde el lanzador.\nPara jugar online: dentro del juego pulsa F8.\n",
             "\nDisc installed. Set language, FPS and graphics in the launcher.\nTo play online: press F8 in the game.\n");
+#else
+        if(!progress)std::cout<<kon::tr("\nDisco instalado. El idioma y los FPS se cambian en el menú del juego (F1).\n",
+            "\nDisc installed. Language and FPS are changed in the game menu (F1).\n");
+#endif
         return 0;
     }catch(const std::exception& e){
         if(error_out)*error_out=e.what();

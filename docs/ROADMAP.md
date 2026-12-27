@@ -334,6 +334,22 @@ evidencia con el binario/APK final.
 - [ ] Integración del juego en Android (ventana `ANativeWindow`, `VK_KHR_android_surface`, AAudio, entrada táctil/mandos, SAF de la ISO y módulo del jugador): pendiente.
 - [x] Paquete 0.2.0 de Windows + APK Android auditados (Windows 8.059/8.060/32 y APK 11 archivos, 0 hallazgos/0 avisos), con `SHA256SUMS.txt`; actualización real desde la 0.1.0 publicada (y una 0.1.1 local) a 0.2.0 probada con los activos definitivos (ZIP pequeño, `config/` y `userdata/` intactos). Exportado a la copia pública; falta el push (usuario) y la release `v0.2.0`.
 
+### 13. Versión de Linux (27 de diciembre) — EN CURSO
+
+Paquete de Linux x86_64 ([LINUX.md](LINUX.md), LNX-1), probado en WSL2
+(Ubuntu con WSLg y PulseAudio) con la ISO japonesa. No se considera entregado
+hasta probarlo en otra distribución y con un mando físico.
+
+- [x] Dependencias compiladas desde fuentes fijadas por SHA-256 con zig 0.15.2 para glibc 2.31 (`tools/build_linux_deps.py`). Versión máxima de glibc que piden: SDL3 2.30, lanzador 2.29, `psp_recomp` 2.27, `pspdecrypt` 2.16 y el juego compilado 2.30.
+- [x] Paquete y `.tar.gz` (67 MB) auditados por `tools/make_release_linux.py`, sin rutas de la máquina que compila. El `pspdecrypt` del paquete descifra el EBOOT con la SHA-256 esperada.
+- [x] Paquete limpio, sin ventana (`kon-launcher --no-launch <ISO>`): 17 archivos instalados (1501 MB), ejecutable traducido (238 importaciones), parche de FPS, 127 unidades compiladas, juego enlazado y paquetes `es` y `en` creados; `exit=0` en 806 s. Esa prueba solo usó 2 compiladores porque se contaba la memoria libre; con `MemAvailable` usa hasta 8 (24 unidades y la caché de zig en 28 s).
+- [x] Juego abierto desde el lanzador del paquete: textos del ejecutable en español (1355 cambios), aviso de guardado automático traducido, 30 FPS y audio SDL/PulseAudio sin cortes durante 20 s.
+- [x] Lanzador con ventana, probado con teclado: «Jugar» oculta el lanzador y «Salir al lanzador» del menú F1 lo vuelve a mostrar en «Juego listo». Ratón, mando, selector de archivos y arrastrar la ISO están hechos pero sin probar.
+- [x] Menú F1: idiomas, FPS (30 → 60 comprobado), pantalla completa y estadísticas; sin «Jugar online» ni «Reportar un fallo», y la página de controles remite a `config/controls.ini`.
+- [x] Pruebas: `ctest` 27/27 en Linux. En la compilación cruzada de Windows, `native_process_test` (las órdenes de compilación son idénticas a las de antes) y `native_menu_test` pasan, y `libkon_host.a` compila.
+- [ ] Otra distribución (Steam Deck, Fedora o Arch), Wayland nativo, mando físico y una canción completa.
+- [ ] Publicar el paquete (usuario).
+
 ---
 
 ## Rendimiento medido (Hotchkiss, entradas sintéticas, copia privada del guardado)
