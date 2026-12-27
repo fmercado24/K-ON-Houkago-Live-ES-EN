@@ -2,6 +2,36 @@
   "about": "Accepted exceptions of tools/audit_public.py. Each entry needs a path pattern, the rule it lifts and the reason. Never add game data, personal data or secrets here.",
   "allow": [
     {
+      "path": "*recomp/zig/lib/libc/include/any-windows-any/iprtrmib.h",
+      "rule": "personal-data",
+      "sha256": "4000f19e997f70afa38371bb0c3d5dcf8faa819b9c81328d366b50df18ce0b5b",
+      "reason": "MinGW-w64 header shipped with zig 0.15.2, byte-identical to EDGX73 v0.8.2 release. The match is a vendor name in third-party text that coincides with a local word list entry of the fork maintainer; no personal data."
+    },
+    {
+      "path": "*recomp/zig/lib/libc/include/any-windows-any/nldef.h",
+      "rule": "personal-data",
+      "sha256": "007ab428d1479b60952ed5274e9f260b38f8d106757d9b76257df21de076ecb3",
+      "reason": "MinGW-w64 header shipped with zig 0.15.2, byte-identical to EDGX73 v0.8.2 release. The match is a vendor name in third-party text that coincides with a local word list entry of the fork maintainer; no personal data."
+    },
+    {
+      "path": "*recomp/zig/lib/libc/include/any-windows-any/routprot.h",
+      "rule": "personal-data",
+      "sha256": "55a42daf18450dbaaee21a8fbfb5c41020ec23b9881c5e47897f837c4e81841b",
+      "reason": "MinGW-w64 header shipped with zig 0.15.2, byte-identical to EDGX73 v0.8.2 release. The match is a vendor name in third-party text that coincides with a local word list entry of the fork maintainer; no personal data."
+    },
+    {
+      "path": "*recomp/zig/lib/std/c.zig",
+      "rule": "personal-data",
+      "sha256": "a8138d10955a61fae402e1235e81685732f46e4cacca1e922609034183824bb1",
+      "reason": "zig 0.15.2 standard library, byte-identical to EDGX73 v0.8.2 release. The match is a vendor name in third-party text that coincides with a local word list entry of the fork maintainer; no personal data."
+    },
+    {
+      "path": "*third_party/ffmpeg/bin/avformat-62.dll",
+      "rule": "personal-data",
+      "sha256": "2b080c2b0f11a1772e8401177997c46d45de36a238c2c292f4626533d6a8c65b",
+      "reason": "FFmpeg LGPL library, byte-identical to EDGX73 v0.8.2 release. The match is a vendor name in third-party text that coincides with a local word list entry of the fork maintainer; no personal data."
+    },
+    {
       "path": "*KOn-Houkago-Live-Recompiled-0.8.2-android.apk",
       "rule": "large-binary",
       "sha256": "035d6b808b7fdc55f0c85d38ec510ffecda5b65e8eab52edf271e35809571282",

@@ -12,10 +12,11 @@ evidencias están en [ROADMAP.md](ROADMAP.md); aquí solo se organiza el trabajo
 Una tarea de Cloud se reclama abriendo un PR en borrador con su identificador
 en el título; se cierra actualizando esta tabla en el mismo PR.
 
-## Última versión: 0.8.0
+## Última versión: 0.9.0 (Windows)
 
-Publicada el 20 de diciembre de 2026. Cambios en las
-[notas](RELEASE_0.8.0.md).
+Primera release de esta versión ES/EN, preparada el 26 de diciembre de 2026.
+Cambios en las [notas](RELEASE_0.9.0.md). La última del proyecto original
+es la 0.8.2 ([notas](RELEASE_0.8.2.md)).
 
 ## P0 — Publicación y seguridad
 
@@ -51,6 +52,9 @@ Publicada el 20 de diciembre de 2026. Cambios en las
 | AND-7 | Opción B (objetivo final): preparar el juego en el propio teléfono; estudio de viabilidad (compilador en el APK, tiempo, memoria, W^X) | Local | pendiente |
 | AND-8 | `shaderInt64`: el renderer Android actual es CPU; Vulkan/Adreno queda para la fase de rendimiento | Local | no aplica a la primera APK jugable |
 | AND-9 | SSE4.1: el runtime y el corpus compilan y ejecutan en x86_64 sin SSE específico; NEON sin medir | Cloud + Local | parcial |
+| AND-ES-1 | Android con la traducción: crear los paquetes de idioma en el teléfono (hoy los crea Python en el PC y la APK no lo lleva) o importarlos desde el PC | Local | pendiente |
+| AND-ES-2 | APK propia de esta versión: SDK/NDK/JDK en esta máquina, clave de firma propia e identificador de aplicación distinto del original para poder instalarse junto a él | Local + Usuario | pendiente |
+| LNX-1 | Versión de Linux de escritorio: ventana, entrada, audio y lanzador nativos (hoy solo existen Windows y Android) | Local | pendiente |
 
 ## P2 — Análisis con REA
 

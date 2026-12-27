@@ -28,6 +28,35 @@ y se sube desde él.
   `src/kon_version.h`, `GithubReleases.java`) y los informes de errores
   (`BugReport.java`) apuntan a este repositorio.
 
+### Releases de esta versión (Windows)
+
+La 0.9.0 se empaquetó con `tools/make_release.py` desde WSL:
+
+1. `KON_VERSION_*` en `src/kon_version.h` y notas en `docs/RELEASE_X.Y.Z.md`
+   (secciones `## English` y `## Español`).
+2. Compilar con zig el lanzador y `libkon_host.a` (con
+   `KON_HAS_NATIVE_VULKAN=1`) y meter `app.res` en el lanzador con
+   `tools/embed_resources.py` (necesita la Python de Windows).
+3. Las piezas que no cambian salen de la release oficial del original que
+   corresponde, tras comprobar su SHA-256 con su `SHA256SUMS.txt`:
+   `psp_recomp.exe`, `libkon_native_media.a`, `libkon_native_vulkan.a`,
+   zig (`third_party/toolchain/`), Python (`third_party/python_embed/py`),
+   pspdecrypt (`third_party/pspdecrypt-bin/`) y FFmpeg (`--ffmpeg-dir`).
+4. `python3 tools/make_release.py --ffmpeg-dir <ffmpeg>` audita la carpeta y
+   los dos ZIP; después `sha256sum` de los tres archivos en
+   `SHA256SUMS.txt` y `audit_public.py --release` de cada uno.
+5. Probar el ZIP completo en una carpeta nueva:
+   `"K-On Houkago Live Recompiled.exe" --no-launch <ISO>` instala, compila
+   el juego y crea los paquetes de idioma (`recomp_cache/compilacion.log`).
+6. Hacer push del commit con la versión y crear en GitHub la release
+   `vX.Y.Z` sobre `main`, sin borrador ni pre-release (el actualizador
+   ignora ambas), con los cuatro archivos y las notas.
+
+Cinco archivos de terceros del paquete (cabeceras de MinGW y `std/c.zig` de
+zig, `avformat-62.dll`) tienen excepciones fijadas por SHA-256 en
+`tools/audit_allowlist.json`: el nombre de una empresa que aparece en ellos
+coincide con una palabra de la lista privada de esta máquina.
+
 ## Flujo del repositorio original
 
 Este proyecto se desarrolla en un repositorio privado (historial completo, notas

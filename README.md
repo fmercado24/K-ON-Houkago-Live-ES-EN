@@ -50,14 +50,17 @@ resulting ISO. If it still fails, report the exact error, app version and
 patch method without uploading game files.
 Updates install themselves from this repository's releases.*
 
-Versión actual **0.8.2 beta**. Notas completas en
-[docs/RELEASE_0.8.2.md](docs/RELEASE_0.8.2.md) e historial en
+Versión actual **0.9.0 beta** (solo Windows). Notas completas en
+[docs/RELEASE_0.9.0.md](docs/RELEASE_0.9.0.md) e historial en
 [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
-La 0.8.2 reduce el trabajo gráfico en Vulkan durante las canciones en Windows
-y Android, y corrige el modo Reloj de Yui y un aviso del mando en *Let's Go*.
-En Windows, tras actualizar pulsa **Preparar y jugar**; en Android, instala el
-APK encima y pulsa **Preparar juego** si la aplicación lo pide.
+La 0.9.0 es la primera release de esta versión: añade la traducción al
+español y al inglés, con idioma de la interfaz y del juego por separado,
+sobre la 0.8.2 de EDGX73. Los paquetes de idioma necesitan la ISO japonesa.
+Las versiones de Android y Linux con la traducción están en preparación;
+mientras tanto, las instrucciones de Android de abajo se refieren a la APK
+del [proyecto original](https://github.com/EDGX73/KOn-Houkago-Live-Recompiled/releases),
+que no incluye la traducción.
 
 ## ¿Qué archivo elijo?
 
@@ -80,7 +83,7 @@ exacto. No adjuntes el juego ni los archivos extraídos.
 ## Descargar y jugar en Android (ARM64)
 
 1. Descarga `KOn-Houkago-Live-Recompiled-0.8.2-android.apk` desde la
-   [última release](../../releases/latest) e instálala (si ya tenías una versión anterior,
+   [release del proyecto original](https://github.com/EDGX73/KOn-Houkago-Live-Recompiled/releases/latest) e instálala (si ya tenías una versión anterior,
    instálala encima sin desinstalar para conservar tus datos y partidas).
 2. Pulsa **Elegir ISO…** y selecciona la imagen de PSP indicada arriba.
 3. Pulsa **Preparar juego en el teléfono…** para traducir y compilar el módulo
