@@ -14,9 +14,13 @@ int main(){try{
     for(unsigned n=0;n<32;++n)require(out[n*2]==(n%2?-4000:4000) && out[n*2+1]==(n%2?-16000:16000),"Stereo/mono gain or multi-channel accumulation changed");
     mix.played(4112);require(mix.diagnostics(0).played_frames==16 && mix.diagnostics(1).played_frames==16,"Partial device position did not count both channels");
     mix.played(4128);require(mix.diagnostics(0).played_frames==32 && mix.diagnostics(1).played_frames==32,"Repeated device accounting double-counted samples");
+    // The PC audio clock patch hears only what the device played: accepted
+    // frames minus the ones still queued or in the device buffer.
+    require(mix.unplayed(0)==96 && mix.unplayed(1)==32 && mix.channels[0].last_submit_us==100,"Unplayed frames did not follow the device position");
     mix.mix(out,4128,300);require(mix.channels[0].completed==1 && mix.channels[1].completed==1 && mix.diagnostics(0).completed_frames==64 && mix.diagnostics(0).played_frames==32,"Copy ownership and audible playback were conflated");
     mix.mix(out,4160,400);mix.mix(out,4192,500);require(mix.channels[0].completed==2 && !mix.remaining(0),"Second packet did not finish copying in order");
     require(mix.pending(),"Unplayed device audio was discarded from pending state");mix.played(4224);require(!mix.pending() && mix.diagnostics(0).played_frames==128 && mix.diagnostics(1).played_frames==64,"Final device playback did not consume all original frames");
+    require(!mix.unplayed(0) && !mix.unplayed(1),"Played channels still report unplayed frames");
     mix.reserve(2,64,0);mix.channels[2].left=mix.channels[2].right=0x10000;std::fill(stereo.begin(),stereo.end(),30000);mix.submit(2,stereo,600);mix.mix(out,4224,600);
     for(auto sample:out)require(sample==32767,"Final mix did not saturate");mix.mix(out,4256,600);
     mix.reserve(2,64,0);mix.played(4288);require(mix.diagnostics(2).played_frames==0,"Old device segments leaked into a new channel reservation");

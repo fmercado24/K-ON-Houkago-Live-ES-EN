@@ -15,6 +15,9 @@ if($LASTEXITCODE -ne 0){throw "Automatic generation failed ($LASTEXITCODE)"}
 $python=if($env:KON_PYTHON){$env:KON_PYTHON}else{(Get-Command python -ErrorAction Stop).Source}
 & $python (Join-Path $PSScriptRoot 'apply_logic_rate_patch.py')
 if($LASTEXITCODE -ne 0){throw 'Logic rate patch failed'}
+# PC audio clock patch: notes follow the music the device has played.
+& $python (Join-Path $PSScriptRoot 'apply_audio_sync_patch.py')
+if($LASTEXITCODE -ne 0){throw 'Audio sync patch failed'}
 $report=Get-Content -LiteralPath (Join-Path $output 'auto_codegen_report.json') -Raw | ConvertFrom-Json
 if($report.import_wrappers -ne 238){throw 'Generated import table mismatch'}
 $metadata=[ordered]@{

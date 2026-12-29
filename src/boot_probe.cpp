@@ -321,14 +321,52 @@ public:
     unsigned input_anchor_channel=3;
     std::optional<std::uint64_t> audio_input_anchor;
     // Diagnostic (KON_CHART_AUTOPLAY=<file of "tick buttons">, KON_CHART_CLOCK=<guest
-    // address of a 60 Hz game counter>, KON_CHART_OFFSET=<ticks>): presses each note
-    // while the game's own counter, counted from the song's first audio, is within
-    // three ticks of it. Tests which clock the game judges notes by.
-    struct ChartAutoplay {std::vector<std::pair<std::int64_t,std::uint32_t>> notes;std::uint32_t clock=0;std::int64_t offset=0;std::optional<std::uint32_t> start;bool loaded=false;} chart_autoplay_;
+    // address of a 60 Hz game counter, or chart, or audio>, KON_CHART_OFFSET=<ticks>):
+    // presses each note while the chosen clock is within three ticks of it. A
+    // guest counter is counted from the song's first audio. Tests which clock
+    // the game judges notes by, and how a player pressing by ear is judged.
+    struct ChartAutoplay {std::vector<std::pair<std::int64_t,std::uint32_t>> notes;std::uint32_t clock=0;std::int64_t offset=0;std::optional<std::uint32_t> start;bool loaded=false,chart_tick=false,audio_tick=false;std::optional<std::int64_t> music_base;std::int32_t chart_origin=0;} chart_autoplay_;
     std::uint32_t chart_autoplay_buttons(){
         auto& a=chart_autoplay_;
         if(!a.loaded){a.loaded=true;if(const char* f=std::getenv("KON_CHART_AUTOPLAY")){std::ifstream in(f);std::int64_t tick;std::uint32_t b;while(in>>tick>>b)a.notes.push_back({tick,b});
-            if(const char* c=std::getenv("KON_CHART_CLOCK"))a.clock=std::uint32_t(std::stoul(c,nullptr,0));if(const char* o=std::getenv("KON_CHART_OFFSET"))a.offset=std::stoll(o);}}
+            if(const char* c=std::getenv("KON_CHART_CLOCK")){
+                const std::string clock(c);
+                if(clock=="chart")a.chart_tick=true;
+                else if(clock=="audio")a.audio_tick=true;
+                else a.clock=std::uint32_t(std::stoul(c,nullptr,0));
+            }
+            if(const char* o=std::getenv("KON_CHART_OFFSET"))a.offset=std::stoll(o);}}
+        // KON_CHART_CLOCK=chart: the rhythm logic's own chart tick (see sync_trace).
+        // KON_CHART_CLOCK=audio: the chart tick of the music the device has
+        // played (a player pressing with what they hear; offset = their delay).
+        if((a.chart_tick || a.audio_tick) && !a.notes.empty()){
+            const auto logic=rhythm_logic(clock_.system_microseconds());
+            if(!logic){a.music_base.reset();return 0;}
+            const auto state=rt.memory().load32(logic+44u);
+            if(!rt.memory().contains(state+24968u,4u))return 0;
+            const auto position=static_cast<std::int32_t>(rt.memory().load32(state+24968u));
+            double song=position;
+            if(a.audio_tick){
+                const auto chart=static_cast<std::int32_t>(rt.memory().load32(logic+76u));
+                const auto music=sync_music_bytes(logic);
+                if(chart<0 || music<0){a.music_base.reset();return 0;}
+                const auto d=audio_.diagnostics(input_anchor_channel);
+                if(!a.music_base){
+                    // Frames of the music channel before the song's music, and
+                    // the chart tick where the music starts.
+                    a.music_base=std::int64_t(d.submitted_frames)-music/4;
+                    a.chart_origin=position-chart;
+                    calls.push_back("ChartAutoplayAudio base="+std::to_string(*a.music_base)+" origin="+std::to_string(a.chart_origin));
+                }
+                song=double(a.chart_origin)+double(std::int64_t(d.played_frames)-*a.music_base)*60.0/44100.0;
+            }
+            song-=double(a.offset);
+            std::uint32_t buttons=0;
+            for(const auto& [tick,b]:a.notes){
+                if(song>=double(tick) && song<double(tick+3))buttons|=b;
+            }
+            return buttons;
+        }
         if(a.notes.empty() || !a.clock || !audio_input_anchor || !rt.memory().contains(a.clock,4))return 0;
         const auto now=rt.memory().load32(a.clock);if(!a.start){a.start=now;calls.push_back("ChartAutoplayStart counter="+std::to_string(now));}
         const std::int64_t song=std::int64_t(now-*a.start)-a.offset;std::uint32_t buttons=0;
@@ -871,6 +909,98 @@ public:
         std::ofstream(ram_snapshot_dir+name,std::ios::binary).write(reinterpret_cast<const char*>(ram.data()),std::streamsize(ram.size()));
         std::cout<<"native_ram_snapshot index="<<ram_snapshots_taken-1<<" elapsed_us="<<now<<'\n';
     } // diagnostic override, 0 keeps the game value
+    // Diagnostic (KON_SYNC_TRACE=<file>): one line per logic frame while a song
+    // runs. The rhythm logic object (vtable 0x08AEEC90 at +16, itself at +32)
+    // keeps its chart clock at +76 (-1 before the music starts) and its last
+    // sync correction at +72. Each frame the game reads the music time from
+    // the CRI waveout byte counter (176400 bytes per second) and moves the
+    // chart forward when it is behind that time (0x0882DD04). The line also
+    // has the music channel's (input_anchor_channel, 3 by default) frames
+    // accepted, copied and played by the device.
+    std::FILE* sync_trace_file_=nullptr;
+    bool sync_trace_checked_=false;
+    std::uint32_t sync_logic_=0;
+    std::uint64_t sync_scan_us_=0;
+    bool sync_logic_valid(std::uint32_t object){
+        auto& memory=rt.memory();
+        if(!object || !memory.contains(object,80u))return false;
+        return memory.load32(object+16u)==0x08AEEC90u && memory.load32(object+32u)==object;
+    }
+    std::uint32_t find_sync_logic(){
+        std::vector<std::uint8_t> ram(0x01800000u);
+        rt.memory().copy_out(0x08800000u,ram);
+        for(std::size_t at=0;at+36u<=ram.size();at+=4u){
+            std::uint32_t vtable=0;
+            std::memcpy(&vtable,ram.data()+at+16u,4u);
+            if(vtable!=0x08AEEC90u)continue;
+            const auto object=0x08800000u+static_cast<std::uint32_t>(at);
+            std::uint32_t self=0;
+            std::memcpy(&self,ram.data()+at+32u,4u);
+            if(self==object)return object;
+        }
+        return 0;
+    }
+    // The rhythm logic object, or 0 outside a song (scanned at most twice a second).
+    std::uint32_t rhythm_logic(std::uint64_t now){
+        if(sync_logic_valid(sync_logic_))return sync_logic_;
+        sync_logic_=0;
+        if(now<sync_scan_us_)return 0;
+        sync_scan_us_=now+500000u;
+        sync_logic_=find_sync_logic();
+        return sync_logic_;
+    }
+    std::int64_t sync_music_bytes(std::uint32_t object){
+        auto& memory=rt.memory();
+        const auto handle=memory.load32(object+48u);
+        if(!memory.contains(handle,4u))return -1;
+        const auto sound=memory.load32(handle);
+        if(!memory.contains(sound,32u) || !memory.load8(sound+8u) || !memory.load8(sound+28u))return -2;
+        const auto table=memory.load32(sound+12u),id=memory.load32(sound+20u);
+        if((id>>16u)!=1u || !memory.contains(table,4u))return -3;
+        const auto entry=memory.load32(table)+(id&0xFFFFu)*40u;
+        if(!memory.contains(entry,40u) || !memory.load8(entry+33u))return -4;
+        const auto player=memory.load32(entry);
+        if(!memory.contains(player,432u))return -5;
+        const auto state=memory.load32(player+16u);
+        if(state==0u || state==1u || state==2u)return 0;
+        const auto waveout=memory.load32(player+28u);
+        if(!memory.contains(waveout,44u))return -6;
+        return std::int64_t(memory.load32(waveout+40u))+std::int64_t(memory.load32(player+428u))*4;
+    }
+    void sync_trace(std::uint64_t now){
+        if(!sync_trace_checked_){
+            sync_trace_checked_=true;
+            if(const char* path=std::getenv("KON_SYNC_TRACE"))sync_trace_file_=std::fopen(path,"w");
+            if(sync_trace_file_)std::fprintf(sync_trace_file_,"time_us ticks chart sync music_bytes channel_submitted channel_copied channel_played position\n");
+        }
+        if(!sync_trace_file_ || !rhythm_logic(now))return;
+        auto& memory=rt.memory();
+        const auto chart=static_cast<std::int32_t>(memory.load32(sync_logic_+76u));
+        const auto sync=static_cast<std::int32_t>(memory.load32(sync_logic_+72u));
+        if(chart<0)return;
+        const auto music=sync_music_bytes(sync_logic_);
+        const auto state=memory.load32(sync_logic_+44u);
+        const auto position=memory.contains(state+24968u,4u)?static_cast<std::int32_t>(memory.load32(state+24968u)):-1;
+        const auto d=audio_.diagnostics(input_anchor_channel);
+        std::fprintf(sync_trace_file_,"%llu %u %d %d %lld %llu %llu %llu %d\n",(unsigned long long)now,kon_logic_frame_ticks,chart,sync,(long long)music,
+            (unsigned long long)d.submitted_frames,(unsigned long long)d.completed_frames,(unsigned long long)d.played_frames,position);
+    }
+    // PC audio clock patch (tools/apply_audio_sync_patch.py): the music time
+    // the game reads counts only the bytes the device has played, and the
+    // rhythm chart may wait for that music while its channel is being fed.
+    unsigned music_channel_=8;
+    std::uint32_t audio_heard_bytes(std::uint32_t channel,std::uint32_t accepted_bytes){
+        if(channel>=8)return accepted_bytes;
+        music_channel_=channel;
+        const auto unplayed=audio_.unplayed_frames(channel)*4u;
+        return unplayed>=accepted_bytes?0u:accepted_bytes-static_cast<std::uint32_t>(unplayed);
+    }
+    std::uint32_t music_sync_floor(){
+        // Not fed for 200 ms: the music stopped or the device stalled; the
+        // chart runs on its own clock, as in the original.
+        if(music_channel_>=8 || !audio_.fed_within(music_channel_,200000u))return 0u;
+        return 0u-kon_logic_frame_ticks;
+    }
     // Diagnostic (--ram-variation file start_ms duration_ms): per user-RAM word,
     // how often and how much it changed between consecutive logic frames in the
     // window. Comparing a 30 FPS run with a PC-rate run of the same scene finds
@@ -1528,6 +1658,7 @@ public:
             if(ram_snapshot_count)ram_snapshot(clock_.system_microseconds());
             if(!ram_variation_file.empty())ram_variation(clock_.system_microseconds());
             if(speed_audit_end_us)speed_audit(clock_.system_microseconds());
+            sync_trace(clock_.system_microseconds());
             const auto now=clock_.system_microseconds();
             const auto delay=raw_wait?display_.until_vblank(now,cycles):(pc_start>now?pc_start-now:std::uint64_t{1}); // a 0 us wait would mean no timeout
             if(raw_wait){logic_rate.align_original(now+delay);logic_rate.published_exact+=double(cycles)-2.0;} // a raw wait is worth its own vblanks
@@ -3024,6 +3155,13 @@ extern "C" std::uint32_t kon_smooth_step(std::uint32_t difference){
     auto step=static_cast<std::int32_t>(static_cast<double>(d)*kon_logic_smooth_factor);
     if(!step && d)step=d>0?1:-1;
     return static_cast<std::uint32_t>(step);
+}
+// PC audio clock patch (tools/apply_audio_sync_patch.py).
+extern "C" std::uint32_t kon_audio_heard_bytes(std::uint32_t channel,std::uint32_t accepted_bytes){
+    return active_services?active_services->audio_heard_bytes(channel,accepted_bytes):accepted_bytes;
+}
+extern "C" std::uint32_t kon_music_sync_floor(){
+    return active_services?active_services->music_sync_floor():0u;
 }
 // Renderer actually installed, for Android (GameActivity): "unknown" before the
 // backend is chosen, then the same names as native_renderer=… Static strings.

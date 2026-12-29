@@ -339,6 +339,10 @@ private:
         patch.arg("-I").path(kit()/"patches"/"apply_logic_rate_patch.py").path(staging);
         if(run_command(patch,root,log()))
             throw std::runtime_error(build_error("El parche de FPS ha fallado","The FPS patch failed"));
+        Command audio_sync(python());
+        audio_sync.arg("-I").path(kit()/"patches"/"apply_audio_sync_patch.py").path(staging);
+        if(run_command(audio_sync,root,log()))
+            throw std::runtime_error(build_error("El parche de sincronía del audio ha fallado","The audio sync patch failed"));
         write_text(staging/".identity",identity);
         std::filesystem::remove_all(corpus);std::filesystem::rename(staging,corpus);
         return corpus;

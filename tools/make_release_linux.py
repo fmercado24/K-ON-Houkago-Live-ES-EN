@@ -245,6 +245,7 @@ def build_package(staging: Path, make_archive: bool) -> None:
     shutil.copytree(ROOT / 'third_party/PSPRecomp/include', kit / 'include')
     copy_file(ROOT / 'third_party/PSPRecomp/LICENSE', kit / 'include/PSPRecomp-LICENSE.txt')
     copy_file(ROOT / 'tools/apply_logic_rate_patch.py', kit / 'patches/apply_logic_rate_patch.py')
+    copy_file(ROOT / 'tools/apply_audio_sync_patch.py', kit / 'patches/apply_audio_sync_patch.py')
     # Language packs are made on the player's PC from their disc (src/native_build.hpp).
     for tool in make_release.LANGPACK_TOOLS:
         copy_file(ROOT / 'tools' / tool, kit / 'langpack/tools' / tool)

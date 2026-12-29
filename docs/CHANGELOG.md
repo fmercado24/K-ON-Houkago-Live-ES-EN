@@ -3,6 +3,18 @@
 Cambios de cada versión publicada. El estado comprobado y sus evidencias están
 en [ROADMAP.md](ROADMAP.md).
 
+## Sin publicar
+
+- Notas sincronizadas con la música que se oye (Windows y Linux; sección 14
+  de [ROADMAP.md](ROADMAP.md)). Antes la partitura iba unos 110–140 ms por
+  delante del audio por la cola de audio del PC, a cualquier FPS. Por eso una
+  nota que caía justo al empezar la música (la primera de Hello Little Girl)
+  salía Bad aunque se pulsara a tiempo, y el juego se sentía acelerado.
+  Ahora el reloj de la música cuenta solo lo que ya ha sonado, y la partitura
+  puede esperar a la música. El lanzador aplica el parche
+  (`recomp/patches/apply_audio_sync_patch.py`) al preparar el juego. En
+  Android todavía no.
+
 ## [0.9.1](RELEASE_0.9.1.md) — preparada el 28 de diciembre de 2026
 
 - Soporte de RecompLauncher ([RECOMPLAUNCHER.md](RECOMPLAUNCHER.md)):

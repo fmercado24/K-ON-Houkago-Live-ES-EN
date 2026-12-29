@@ -13,7 +13,7 @@ class NativeAudioMixer {
 public:
     struct Diagnostics {std::uint64_t submitted_frames=0,completed_frames=0,played_frames=0,empty_queue_submissions=0,gap_count=0,gap_microseconds=0,max_gap_microseconds=0;unsigned queued_buffers=0;};
     struct Buffer {std::vector<std::int32_t> samples;unsigned cursor=0;std::uint32_t token=0;};
-    struct Channel {bool reserved=false;unsigned frames=0,format=0;int left=0,right=0;std::uint32_t next_token=1,completed=0,generation=0;std::uint64_t last_copy_us=0;std::deque<Buffer> queue;std::vector<std::vector<std::int32_t>> pool;Diagnostics diagnostics;};
+    struct Channel {bool reserved=false;unsigned frames=0,format=0;int left=0,right=0;std::uint32_t next_token=1,completed=0,generation=0;std::uint64_t last_copy_us=0,last_submit_us=0;std::deque<Buffer> queue;std::vector<std::vector<std::int32_t>> pool;Diagnostics diagnostics;};
     std::array<Channel,8> channels;
     void reserve(unsigned id,unsigned frames,unsigned format){auto& c=channels.at(id);if(!c.queue.empty())throw std::runtime_error("Cannot reserve a channel with pending PCM");const auto generation=c.generation+1u;if(!generation)throw std::runtime_error("Audio channel generation exhausted");c=Channel{};c.reserved=true;c.frames=frames;c.format=format;c.generation=generation;}
     std::uint32_t submit(unsigned id,std::span<const std::int16_t> source,std::uint64_t now){
@@ -28,7 +28,7 @@ public:
         // Retain eight fractional gain bits across channel accumulation. Signed
         // shifts round negative values down, as the original mixer does.
         for(unsigned n=0;n<c.frames;++n){b.samples[n*2u]=static_cast<std::int32_t>((static_cast<std::int64_t>(source[n*input_channels])*c.left)>>7u);b.samples[n*2u+1u]=static_cast<std::int32_t>((static_cast<std::int64_t>(source[n*input_channels+input_channels-1u])*c.right)>>7u);}
-        c.diagnostics.submitted_frames+=c.frames;
+        c.diagnostics.submitted_frames+=c.frames;c.last_submit_us=now;
         if(c.queue.empty()){
             ++c.diagnostics.empty_queue_submissions;
             if(c.last_copy_us && now>c.last_copy_us){const auto gap=now-c.last_copy_us;++c.diagnostics.gap_count;c.diagnostics.gap_microseconds+=gap;c.diagnostics.max_gap_microseconds=std::max(c.diagnostics.max_gap_microseconds,gap);}
@@ -83,6 +83,9 @@ public:
         }
         while(!segments_.empty() && segments_.front().accounted==segments_.front().frames)segments_.pop_front();
     }
+    // Frames a writer handed to the channel that the device has not played
+    // yet: still queued here or already in the device buffer.
+    std::uint64_t unplayed(unsigned id)const{const auto& d=channels.at(id).diagnostics;return d.submitted_frames>d.played_frames?d.submitted_frames-d.played_frames:0u;}
     std::uint32_t remaining(unsigned id)const{std::uint64_t remaining=0;for(const auto& b:channels.at(id).queue)remaining+=b.samples.size()/2u-b.cursor;return static_cast<std::uint32_t>(remaining);}
     // Frames from the next mixer position to the earliest front-buffer completion.
     std::uint64_t frames_to_next_completion()const{

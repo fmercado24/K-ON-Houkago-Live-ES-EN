@@ -178,6 +178,17 @@ public:
     bool has_pending()const{check_failure_fast();return pending_.load(std::memory_order_acquire);}
     std::uint32_t rest_frames(unsigned channel){std::lock_guard lock(mutex_);check_failure();if(channel>=8)return invalid_channel;if(!mixer_.channels[channel].reserved)return not_reserved;return mixer_.remaining(channel);}
     Diagnostics diagnostics(unsigned channel)const{std::lock_guard lock(mutex_);check_failure();return mixer_.diagnostics(channel);}
+    // PCM of a reserved channel not played yet (0 otherwise). The PSP plays
+    // what a channel accepts almost at once; here it waits about two host
+    // blocks in the device buffer plus the writer queue.
+    std::uint64_t unplayed_frames(unsigned channel)const{std::lock_guard lock(mutex_);check_failure();return channel<8 && mixer_.channels[channel].reserved?mixer_.unplayed(channel):0u;}
+    // Whether a writer handed PCM to the channel in the last `window_us`.
+    bool fed_within(unsigned channel,std::uint64_t window_us)const{
+        std::lock_guard lock(mutex_);check_failure();
+        if(channel>=8 || !mixer_.channels[channel].reserved)return false;
+        const auto last=mixer_.channels[channel].last_submit_us,now=now_us();
+        return last && now>=last && now-last<=window_us;
+    }
 private:
     mutable std::mutex mutex_;NativeAudioMixer mixer_;platform::PcmOutput device_;std::thread worker_;std::atomic<bool> stopping_{false},paused_{false},held_{false};std::exception_ptr failure_;std::atomic<std::uint64_t> underruns_{0};
     std::array<std::atomic<std::uint32_t>,8> completed_{};std::atomic<bool> pending_{false},failed_{false};

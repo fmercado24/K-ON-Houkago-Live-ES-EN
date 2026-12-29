@@ -264,6 +264,8 @@ Las carpetas se aplican por orden de nombre y la última gana (usa prefijos:
 - [PSPRecomp](https://github.com/jessicanataliagta/PSPRecomp) con el parche
   `patches/psprecomp/kon-port.patch`: traduce el ejecutable de la PSP a C++.
   `tools/apply_logic_rate_patch.py` hace que la lógica funcione a cualquier FPS.
+  `tools/apply_audio_sync_patch.py` hace que las notas sigan la música que ya
+  ha sonado (el PC tarda más que la PSP en reproducir el audio).
 - `src/boot_probe.cpp` y `src/native_*`: el runtime del port (sistema de la
   PSP, gráficos Vulkan, audio, mandos, red, Discord).
 - `tools/make_release.py`: crea los paquetes de una release.

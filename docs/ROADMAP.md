@@ -350,6 +350,26 @@ hasta probarlo en otra distribución y con un mando físico.
 - [ ] Otra distribución (Steam Deck, Fedora o Arch), Wayland nativo, mando físico y una canción completa.
 - [ ] Publicar el paquete (usuario).
 
+### 14. Notas sincronizadas con la música que se oye (29 de diciembre) — EN CURSO
+
+Informe del usuario (G-8): en Hello Little Girl (Tsumugi, Normal, 144 FPS en
+modo automático, con auriculares) la nota que cae justo al empezar el primer
+compás salía siempre Bad aunque se pulsara a tiempo, y el resto de la canción
+se sentía «acelerado» comparado con 30 FPS.
+
+- [x] Causa: la lógica de ritmo (0x0882DAE4) lleva su propio reloj de la partitura y cada fotograma lo compara con el tiempo de la música de CRI (0x0892A414), que cuenta los bytes entregados a `sceAudioOutputPannedBlocking` (176 400 por segundo). Cuando la partitura va por detrás la adelanta hasta 6 ticks (límite [0, 6] en 0x0882DD38), pero nunca la hace esperar. En la PSP esos bytes suenan casi enseguida; en PC esperan en la cola del mezclador (~24 ms) y en el búfer del dispositivo (2 bloques), unos 90 ms en total. Medido con `KON_SYNC_TRACE` y la posición que da el dispositivo (Hello Little Girl, Yui, Normal), la partitura iba entre 6,5 ticks (~110 ms, 144 FPS) y 8,4 ticks (~140 ms, 30 FPS) por delante de lo que se oye. En esta canción la música empieza en la primera nota (tick 1147), así que esa nota ya ha pasado cuando empieza a sonar, y al arrancar la partitura daba un salto adelante.
+- [x] Arreglo (`tools/apply_audio_sync_patch.py`, idempotente; el lanzador lo aplica después del parche de FPS y va en `recomp/patches`):
+  - el tiempo de CRI cuenta solo lo que el dispositivo ha reproducido: `kon_audio_heard_bytes` resta el audio del canal que sigue en cola o en el búfer;
+  - la partitura puede esperar a la música: el límite inferior pasa a ser −(ticks del fotograma), con `kon_music_sync_floor`, mientras el canal de la música recibe audio. Si lleva 200 ms sin recibirlo (la música ha terminado o el dispositivo se ha atascado) vuelve a 0, como en el original, y la partitura sigue sola.
+- [x] Medido con pulsaciones automáticas en el instante en que el dispositivo reproduce cada nota (`KON_CHART_AUTOPLAY`, `KON_CHART_CLOCK=audio`, `KON_CHART_OFFSET=0`), Hello Little Girl con Yui en Normal (119 notas):
+  - 144 FPS: antes Perfect 1, Good 15, Bad 12 y GAME OVER. Ahora la partitura va 0,6–0,8 ticks (~12 ms) por delante de lo que se oye y salen 119 Perfect, la primera nota incluida (rango S, 42 470 puntos).
+  - 30 FPS: antes Great 1, Bad 10 y GAME OVER. Ahora va ~2 ticks (33 ms) por delante, porque a 30 FPS avanza 2 ticks por fotograma, y salen 119 Great (rango B, 30 570 puntos).
+  - En las dos sale además 1 Miss que no es ninguna de esas 119 notas; también salía antes del arreglo.
+  - Al empezar la música la partitura espera (~60 ms) en lugar de saltar adelante. Al terminar la música sigue sola hasta la pantalla de resultados.
+- [x] Pruebas: `tools/tests/test_audio_sync_patch.py` (el parche se aplica una vez y conserva los saltos de línea) y `native_audio_mixer_test` (audio sin reproducir por canal). `ctest` de Linux 27/27.
+- [ ] Prueba del usuario jugando a mano, a 144 y a 30 FPS.
+- [ ] Android (AND-ES-3): su parche de FPS es `tools/logic_rate_patch.cpp` y todavía no lleva este cambio.
+
 ---
 
 ## Rendimiento medido (Hotchkiss, entradas sintéticas, copia privada del guardado)
