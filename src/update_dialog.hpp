@@ -4,6 +4,7 @@
 #endif
 #include "native_port_settings.hpp"
 #include "native_update.hpp"
+#include "recomplauncher.hpp"
 #include "release_notes.hpp"
 #include "ui_text.hpp"
 #include "version_info.hpp"
@@ -683,6 +684,15 @@ inline std::optional<UpdateDialogResult> UpdateDialog::run(){
 
 inline std::optional<UpdateDialogResult> run_update_dialog(const std::filesystem::path& root,
         std::optional<ReleaseInfo> initial,bool auto_install,HWND owner=nullptr){
+    // RecompLauncher installs every new version itself, after which it runs
+    // the setup step again; an update of ours would skip that step.
+    if(started_by_recomplauncher()){
+        MessageBoxW(owner,
+            tr(L"RecompLauncher mantiene este juego actualizado: busca las nuevas versiones desde RecompLauncher.",
+               L"RecompLauncher keeps this game up to date: look for new versions in RecompLauncher."),
+            L"K-On! Houkago Live!! Recompiled",MB_OK|MB_ICONINFORMATION);
+        return std::nullopt;
+    }
     UpdateDialog dialog(root,std::move(initial),auto_install,owner);
     return dialog.run();
 }

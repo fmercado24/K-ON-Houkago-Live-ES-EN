@@ -9,10 +9,17 @@
 //      --check-updates    open the update dialog directly
 //      --quick-play       skip the launcher GUI and start the game immediately
 //      KON_GAME_EXTRA_ARGS  automatically uses quick-play for automated tests
+//  - For launchers that read recomplauncher.json (native_prepare.hpp):
+//      --prepare [--game=<image>]  install and build with no window, printing
+//                                  "progress <0-1> <text>" lines
+//      --play             start the prepared game and return its exit code
+//    With RECOMPLAUNCHER=1 that launcher installs and updates the game, so ours
+//    never checks for updates.
 #include "kon_version.h"
 #include "launcher_ui.hpp"
 #include "native_build.hpp"
 #include "native_install.hpp"
+#include "native_prepare.hpp"
 #include "native_update.hpp"
 #include "ui_text.hpp"
 #include "update_dialog.hpp"
@@ -107,6 +114,7 @@ void restart_launcher(const std::filesystem::path& root, int argc, wchar_t** arg
     CloseHandle(pi.hProcess);
 }
 bool offer_update_headless(const std::filesystem::path& root, int argc, wchar_t** argv) {
+    if (kon::started_by_recomplauncher()) return false;
     if (kon::read_port_setting(root / "config" / "settings.ini", "updates").value_or("1") == "0") return false;
     std::packaged_task<std::optional<kon::ReleaseInfo>()> request([] {
         try { return kon::latest_release(); } catch (const std::exception&) { return std::optional<kon::ReleaseInfo>{}; }
@@ -144,6 +152,41 @@ bool check_updates_manually(const std::filesystem::path& root, int argc, wchar_t
     }
     return false;
 }
+// Runs the game and waits for it; returns its exit code.
+DWORD run_game_and_wait(std::wstring command, const std::filesystem::path& root) {
+    STARTUPINFOW si{};
+    si.cb = sizeof si;
+    PROCESS_INFORMATION pi{};
+    if (!CreateProcessW(nullptr, command.data(), nullptr, nullptr, FALSE, CREATE_NO_WINDOW, nullptr, root.wstring().c_str(), &si, &pi))
+        throw std::runtime_error(kon::tr("No se pudo abrir el juego", "Could not open the game"));
+    CloseHandle(pi.hThread);
+    WaitForSingleObject(pi.hProcess, INFINITE);
+    DWORD code = 1;
+    GetExitCodeProcess(pi.hProcess, &code);
+    CloseHandle(pi.hProcess);
+    return code;
+}
+// --play: no window of ours and no update check. The game starts at once, and
+// its exit code is ours, so the launcher that started us knows how it ended.
+int play_prepared_game(const std::filesystem::path& root) {
+    if (!kon::game_prepared(root)) {
+        if (!kon::started_by_recomplauncher()) {
+            const auto message = kon::launcher_ui_detail::utf8_to_wide(kon::not_prepared_message());
+            MessageBoxW(nullptr, message.c_str(), L"K-On! Houkago Live!! Recompiled", MB_OK | MB_ICONINFORMATION);
+        }
+        return kon::kNotPreparedExit;
+    }
+    kon::GameBuild build{root};
+    const auto exe = kon::launcher_ui_detail::resolve_game_executable(root, build);
+    std::wstring command = kon::quoted(exe) + L" --root " + kon::quoted(root) + L" --window";
+    if (const wchar_t* extra = _wgetenv(L"KON_GAME_EXTRA_ARGS")) command += std::wstring(L" ") + extra;
+    // To change its language the game asks to be started again.
+    SetEnvironmentVariableA(kon::kLauncherRestartsEnv, "1");
+    for (;;) {
+        const DWORD code = run_game_and_wait(command, root);
+        if (code != DWORD(kon::kGameRestartExit)) return int(code);
+    }
+}
 } // namespace
 
 int wmain(int argc, wchar_t** argv) {
@@ -170,9 +213,15 @@ int wmain(int argc, wchar_t** argv) {
     std::vector<std::wstring> game_args;
     std::string forced_language;
     bool rebuild = false, launch = true, check_updates = false, quick_play = false;
+    bool prepare = false, play = false;
+    std::optional<std::filesystem::path> prepare_image;
     for (int i = 1; i < argc; ++i) {
         const std::wstring a = argv[i];
-        if (a == L"--rebuild") rebuild = true;
+        if (a == L"--prepare") prepare = true;
+        else if (a == L"--play") play = true;
+        else if (a.rfind(L"--game=", 0) == 0) prepare_image = std::filesystem::path(a.substr(7));
+        else if (a == L"--game" && i + 1 < argc) prepare_image = std::filesystem::path(argv[++i]);
+        else if (a == L"--rebuild") rebuild = true;
         else if (a == L"--no-launch") launch = false;
         else if (a == L"--check-updates") check_updates = true;
         else if (a == L"--quick-play") quick_play = true;
@@ -181,6 +230,19 @@ int wmain(int argc, wchar_t** argv) {
             game_args.push_back(L"--language " + a);
         } else if (std::filesystem::is_regular_file(a)) {
             isos.emplace_back(a);
+        }
+    }
+    if (prepare) return kon::prepare_game(root, prepare_image);
+    if (play) {
+        try {
+            return play_prepared_game(root);
+        } catch (const std::exception& e) {
+            if (!kon::started_by_recomplauncher()) {
+                const auto msg = kon::launcher_ui_detail::utf8_to_wide(e.what());
+                MessageBoxW(nullptr, msg.c_str(), L"Error - K-On! Houkago Live!! Recompiled", MB_OK | MB_ICONERROR);
+            }
+            std::cout << e.what() << "\n" << std::flush;
+            return 1;
         }
     }
     if (_wgetenv(L"KON_GAME_EXTRA_ARGS") != nullptr) quick_play = true;

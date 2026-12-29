@@ -11,6 +11,10 @@
 //     ja | en | es  start the game in that language
 //   KON_GAME_EXTRA_ARGS  extra arguments for the game; implies --quick-play
 //
+// For launchers that read recomplauncher.json (native_prepare.hpp):
+//   kon-launcher --prepare [--game=<image>]  install and build, no window
+//   kon-launcher --play                      start the prepared game
+//
 // Language, FPS, controls and screen options live in the game's own menu (F1).
 #include "kon_version.h"
 #include "launcher_decisions.hpp"
@@ -20,6 +24,7 @@
 #include "native_build.hpp"
 #include "native_install.hpp"
 #include "native_port_settings.hpp"
+#include "native_prepare.hpp"
 #include "native_process.hpp"
 #include "platform/png.hpp"
 #include "ui_text.hpp"
@@ -58,6 +63,9 @@ struct Options {
     bool rebuild = false;
     bool launch = true;
     bool quick_play = false;
+    bool prepare = false;
+    bool play = false;
+    std::optional<fs::path> prepare_image;
 };
 
 fs::path executable_folder() {
@@ -203,6 +211,24 @@ int run_headless(const Options& options) {
     if (!options.launch) return 0;
     if (start_game(options) < 0) throw std::runtime_error(kon::tr("No se pudo abrir el juego", "Could not open the game"));
     return 0;
+}
+
+// --play: the game takes the place of this process, so the launcher that
+// started us waits for the game itself and gets its exit code.
+int play_prepared_game(const Options& options) {
+    if (!kon::game_prepared(options.root)) {
+        std::cout << kon::not_prepared_message() << "\n" << std::flush;
+        return kon::kNotPreparedExit;
+    }
+    const auto exe = game_executable(options.root);
+    std::vector<std::string> arguments{exe.string(), "--root", options.root.string(), "--window"};
+    for (auto& extra : extra_game_arguments()) arguments.push_back(std::move(extra));
+    std::vector<char*> argv;
+    for (auto& argument : arguments) argv.push_back(argument.data());
+    argv.push_back(nullptr);
+    if (chdir(options.root.c_str()) != 0) throw std::runtime_error(std::strerror(errno));
+    execv(argv[0], argv.data());
+    throw std::runtime_error(kon::tr("No se pudo abrir el juego", "Could not open the game"));
 }
 
 // Colours of the Windows launcher (launcher_ui.hpp).
@@ -950,6 +976,14 @@ Options parse_options(int argc, char** argv) {
             options.launch = false;
         } else if (a == "--quick-play") {
             options.quick_play = true;
+        } else if (a == "--prepare") {
+            options.prepare = true;
+        } else if (a == "--play") {
+            options.play = true;
+        } else if (a.rfind("--game=", 0) == 0) {
+            options.prepare_image = fs::absolute(a.substr(7));
+        } else if (a == "--game" && i + 1 < argc) {
+            options.prepare_image = fs::absolute(argv[++i]);
         } else if (a == "ja" || a == "en" || a == "es") {
             options.game_language = a;
         } else {
@@ -969,14 +1003,21 @@ int main(int argc, char** argv) {
         saved = kon::parse_ui_language(*value);
     kon::ui_language().store(saved.value_or(system_ui_language()));
 
+    if (options.prepare) {
+        const auto missing_tools = [] { return python_available() ? std::string() : missing_python_message(); };
+        return kon::prepare_game(options.root, options.prepare_image, missing_tools);
+    }
     const bool headless = !options.launch || options.quick_play;
+    // Under RecompLauncher errors go to its log, not to a window of ours.
+    const bool error_window = !headless && !kon::started_by_recomplauncher();
     try {
+        if (options.play) return play_prepared_game(options);
         if (headless) return run_headless(options);
         LauncherWindow window(options);
         return window.run();
     } catch (const std::exception& e) {
         std::cerr << "\nERROR: " << e.what() << "\n";
-        if (!headless) SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, kTitle, e.what(), nullptr);
+        if (error_window) SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, kTitle, e.what(), nullptr);
         return 1;
     }
 }

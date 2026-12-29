@@ -14,6 +14,7 @@
 #include "native_save_unlock.hpp"
 #include "native_update.hpp"
 #include "notes_dialog.hpp"
+#include "recomplauncher.hpp"
 #include "release_notes.hpp"
 #include "releases_dialog.hpp"
 #include "stats_dialog.hpp"
@@ -1079,6 +1080,7 @@ private:
     }
 
     void start_background_update_check() {
+        if (started_by_recomplauncher()) return;
         if (read_port_setting(settings_file(), "updates").value_or("1") == "0") return;
         update_thread_ = std::thread([root = root_, hwnd = hwnd_, alive = alive_] {
             auto* payload = new launcher_ui_detail::UpdateFoundPayload;

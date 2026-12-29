@@ -30,6 +30,7 @@
 #include "native_video_settings.hpp"
 #include "native_game_menu.hpp"
 #include "native_auto_video.hpp"
+#include "recomplauncher.hpp"
 #include "native_stats.hpp"
 #include "ui_text.hpp"
 #include "native_settings_fps.hpp"
@@ -3730,6 +3731,12 @@ int main(int argc,char** argv) {
         // --language so the saved choice applies (test windows only log it,
         // unless KON_TEST_RESTART=1 checks the restart itself).
 #ifdef _WIN32
+        // Started by `launcher --play`: the launcher waits for this process and
+        // starts the game again itself.
+        if(services.restart_requested_ && window && kon::launcher_restarts_game()){
+            std::cout<<std::flush;
+            return kon::kGameRestartExit;
+        }
         if(services.restart_requested_ && window && (!show_test_window || std::getenv("KON_TEST_RESTART"))){
             std::wstring command;wchar_t module[MAX_PATH]{};GetModuleFileNameW(nullptr,module,MAX_PATH);
             const auto quote=[](const std::wstring& s){return L"\""+s+L"\"";};
