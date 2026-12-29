@@ -1,5 +1,7 @@
 # K-On! Houkago Live!! Recompiled — Español / English
 
+<a href="https://recomplauncher.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
+
 ![icono](assets/branding/icon_1024.png)
 
 > **Este repositorio es una versión independiente con traducción al español y
@@ -19,9 +21,9 @@
 >   ([docs/PAQUETES_DE_IDIOMA.md](docs/PAQUETES_DE_IDIOMA.md)).
 >
 > Las actualizaciones automáticas y los informes de errores apuntan a este
-> repositorio. Mientras no haya releases propias, compílalo desde el código
-> (sección *Cómo funciona*). Los fallos del port en sí (gráficos, audio,
-> mandos, Android) conviene comunicarlos también al proyecto original.
+> repositorio, que publica sus propias releases. Los fallos del port en sí
+> (gráficos, audio, mandos, Android) conviene comunicarlos también al
+> proyecto original.
 >
 > *English: independent version of EDGX73's port with **Spanish and English
 > translations** (menus, items, club room dialogue, executable text and
@@ -49,17 +51,18 @@ then apply the PSP installer or xdelta patch to a fresh copy. Choose the
 resulting ISO. If it still fails, report the exact error, app version and
 patch method without uploading game files.
 Updates install themselves from this repository's releases (Windows).
-Release 0.9.0 has Windows and Linux x86_64 packages.*
+Release 0.9.1 has Windows and Linux x86_64 packages, and it can be installed
+from RecompLauncher.*
 
-Versión actual **0.9.0 beta** (Windows y Linux). Notas completas en
-[docs/RELEASE_0.9.0.md](docs/RELEASE_0.9.0.md) e historial en
+Versión actual **0.9.1 beta** (Windows y Linux). Notas completas en
+[docs/RELEASE_0.9.1.md](docs/RELEASE_0.9.1.md) e historial en
 [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
 La 0.9.0 es la primera release de esta versión: añade la traducción al
 español y al inglés, con idioma de la interfaz y del juego por separado,
 sobre la 0.8.2 de EDGX73. Los paquetes de idioma necesitan la ISO japonesa.
-Desde el 27 de diciembre la release 0.9.0 incluye también la versión de
-Linux (x86_64); la de Android con la traducción está en preparación. Mientras tanto, las instrucciones
+La 0.9.1 añade el soporte de RecompLauncher. Desde el 27 de diciembre las
+releases incluyen también la versión de Linux (x86_64); la de Android con la traducción está en preparación. Mientras tanto, las instrucciones
 de Android de abajo se refieren a la APK del
 [proyecto original](https://github.com/EDGX73/KOn-Houkago-Live-Recompiled/releases),
 que no incluye la traducción.
@@ -144,6 +147,15 @@ SteamOS 3 o más nuevos), X11 o Wayland, Python 3.8 o posterior, OpenSSL 3 y
 unos 4 GB libres. El juego online, el renderer Vulkan y las actualizaciones
 automáticas todavía son solo de Windows. Detalles y compilación en
 [docs/LINUX.md](docs/LINUX.md).
+
+## Jugar con RecompLauncher
+
+[RecompLauncher](https://recomplauncher.com) instala el juego desde tu
+ISO o CSO, lo prepara, lo abre y lo mantiene actualizado, en Windows y
+Linux. Su página del juego permite elegir el idioma del juego y el de la
+interfaz, los FPS, la ventana y el contador de FPS. Hasta que el juego esté
+en su catálogo, se añade desde *Developer tools* con la carpeta de un paquete
+descomprimido. Detalles en [docs/RECOMPLAUNCHER.md](docs/RECOMPLAUNCHER.md).
 
 ## Qué incluye
 
