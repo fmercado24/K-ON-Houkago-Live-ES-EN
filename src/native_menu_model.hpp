@@ -222,6 +222,9 @@ protected:
             if (step < 0 && rates[at] < fps_) ++at;
             fps_ = rates[(at + step + count) % count];
             request_video({.fps = fps_}); // applied when the game goes on
+            // Without automatic quality here (the CPU renderer), a video_auto=1
+            // saved before would start the next game at 30 FPS again.
+            if (!hooks.set_auto_video) save("video_auto", "0");
             save("logic_fps", std::to_string(fps_)); // leaving from the menu keeps it too
             if (hooks.set_auto_video) hooks.set_auto_video(false);
             break;

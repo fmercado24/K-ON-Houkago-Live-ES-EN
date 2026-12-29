@@ -8,6 +8,8 @@
 #include <cstdio>
 #include <fstream>
 #include <string>
+#include <utility>
+#include <vector>
 
 namespace {
 int failures = 0;
@@ -123,12 +125,13 @@ void game_menu_video() {
     // Without auto hooks the automatic row is absent: the first row is FPS.
     {
         kon::WindowsGameMenu menu;
-        std::string key, value;
-        menu.hooks.save = [&](const std::string& k, const std::string& v) { key = k; value = v; };
+        std::vector<std::pair<std::string, std::string>> saved;
+        menu.hooks.save = [&](const std::string& k, const std::string& v) { saved.emplace_back(k, v); };
         menu.open();
         menu.key(kon::WindowsGameMenu::Down, 0);
         menu.key(kon::WindowsGameMenu::Right, 0);
-        check(key == "logic_fps" && value == "60", "without auto hooks the first row is FPS");
+        const std::vector<std::pair<std::string, std::string>> fps_saved{{"video_auto", "0"}, {"logic_fps", "60"}};
+        check(saved == fps_saved, "without auto hooks the first row is FPS, and choosing one turns automatic quality off");
         menu.close();
     }
     // With hooks, automatic quality sits before FPS and manual changes turn it off.
