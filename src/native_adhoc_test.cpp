@@ -54,6 +54,31 @@ static void scenario(AdhocNet& a,AdhocNet& b,const std::array<char,8>& band){
     check(received==big,"PTP stream contents in order");
     std::size_t reply_size=5;check(a.ptp_send(accepted.id,reinterpret_cast<const std::uint8_t*>("reply"),reply_size)==AdhocNet::Status::Ok,"PTP reply");
     std::string reply;check(until([&]{std::size_t n=buffer.size();if(b.ptp_recv(client,buffer.data(),n)==AdhocNet::Status::Ok)reply.append(reinterpret_cast<char*>(buffer.data()),n);return reply=="reply";}),"PTP stream in the other direction");
+    // Two sends that arrive together are still read one at a time (the
+    // leader's 16- and 24-byte answers when a member joins a band); a send
+    // larger than the receive buffer comes in pieces.
+    {
+        const std::string first(16,'f');
+        const std::string second(24,'s');
+        std::size_t n=first.size();
+        check(a.ptp_send(accepted.id,reinterpret_cast<const std::uint8_t*>(first.data()),n)==AdhocNet::Status::Ok && n==first.size(),"PTP first message sent");
+        n=second.size();
+        check(a.ptp_send(accepted.id,reinterpret_cast<const std::uint8_t*>(second.data()),n)==AdhocNet::Status::Ok && n==second.size(),"PTP second message sent");
+        std::this_thread::sleep_for(std::chrono::milliseconds(150));
+        const auto read=[&](std::size_t capacity){
+            std::string text;
+            until([&]{
+                std::size_t got=capacity;
+                if(b.ptp_recv(client,buffer.data(),got)!=AdhocNet::Status::Ok)return false;
+                text.assign(reinterpret_cast<char*>(buffer.data()),got);
+                return true;
+            });
+            return text;
+        };
+        check(read(buffer.size())==first,"PTP receive returns only the first message");
+        check(read(10)==second.substr(0,10),"PTP message larger than the buffer: first piece");
+        check(read(buffer.size())==second.substr(10),"PTP message larger than the buffer: the rest");
+    }
     const int stranger=b.ptp_open(301,a.mac(),999);
     check(until([&]{return b.ptp_connect(stranger)==AdhocNet::Status::Refused;}),"PTP connect without listener is refused");
     b.ptp_close(client);

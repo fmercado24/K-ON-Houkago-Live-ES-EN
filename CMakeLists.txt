@@ -293,6 +293,9 @@ target_link_libraries(native_audio_stream_probe PRIVATE winmm)
 add_executable(native_audio_mixer_test src/native_audio_mixer_test.cpp)
 add_test(NAME native_pcm_mixer COMMAND native_audio_mixer_test)
 
+add_executable(native_osk_text_test src/native_osk_text_test.cpp)
+add_test(NAME native_osk_user_name COMMAND native_osk_text_test)
+
 # Official pinned declarations; runtime uses the installed system Vulkan loader.
 if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/third_party/vulkan_headers/Vulkan-Headers-1.3.290/include/vulkan/vulkan.h")
     add_executable(native_vulkan_probe src/native_vulkan_probe.cpp)

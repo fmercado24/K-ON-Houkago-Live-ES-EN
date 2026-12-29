@@ -20,6 +20,8 @@ those values instead of the 30 FPS constants:
 * Whole per-frame state functions written for 30 FPS (club room girls' AI and
   walking, blinking) run only on logic frames where a 30 FPS frame elapsed;
   everything they do (timers, steps, random draws) keeps its original rate.
+* The band and stage motions of a song (camera included) get the exact
+  fraction of their song-time keyframe, so the stage moves every frame.
 
 With the original 30 FPS mode every value equals the original constant.
 Idempotent; also upgrades units patched by the earlier 60 FPS-only version.
@@ -333,6 +335,37 @@ def patch_menu_load(text):
 # confirmed 1x site is L_0886B128 in unit 0025 (list at 44.5 s at 165 FPS after
 # the patch, 48.5 s before).
 
+# --- band/stage motion frame from the song time (unit 0115) ----------------------
+# The loop at 0x089D00F8 turns the song time into a whole 30 FPS keyframe,
+# int((time - start) / 2), keeps it at [+48] (the catch-up smoothing above works
+# on it) and hands it to the motion player (0x088F506C, 0x088F4FB0, [+268]) as a
+# float.  Above 30 FPS the stage camera then moved 30 times a second while the
+# rest of the scene moved every frame: the background seemed to shake (measured
+# at 144 FPS: the top of the stage changed in 36 % of 10 ms captures, 95 % with
+# this patch).  When the stored frame is that whole keyframe, the motion player
+# gets the exact fraction instead; at 30 FPS it keeps the whole frame.
+STAGE_MARK='// PC FPS patch: fractional band/stage frame'
+STAGE_DECLARATION='static float kon_stage_frame = -1.0f; '+STAGE_MARK+'\n'
+STAGE_TRUNCATE='    ctx.set_fpr_bits(13, ctx.fpu_float_to_word(ctx.fpr[13], 1u));'
+STAGE_CONVERT='    ctx.fpr[12] = static_cast<float>(static_cast<std::int32_t>(ctx.fpr_bits(12)));'
+STAGE_EXACT=('    ctx.fpr[12] = (kon_logic_fps != 30u && kon_stage_frame >= 0.0f && '
+             'static_cast<std::int32_t>(ctx.gpr[16]) == static_cast<std::int32_t>(kon_stage_frame)) ? '
+             'kon_stage_frame : static_cast<float>(static_cast<std::int32_t>(ctx.fpr_bits(12))); '+STAGE_MARK)
+STAGE_CONVERSIONS=('L_089D01C0','L_089D01F0')
+def patch_stage_frames(text):
+    if STAGE_MARK in text:return text
+    lines=text.split('\n')
+    def site(label,original):
+        start=lines.index(label+':')
+        for n in range(start+1,start+10):
+            if lines[n]==original:return n
+        raise RuntimeError(f'{label}: {original.strip()} not found')
+    lines.insert(site('L_089D0104',STAGE_TRUNCATE),f'    kon_stage_frame = ctx.fpr[13]; {STAGE_MARK}')
+    for label in STAGE_CONVERSIONS:lines[site(label,STAGE_CONVERT)]=STAGE_EXACT
+    text='\n'.join(lines)
+    first=text.index('namespace psprecomp')
+    return text[:first]+STAGE_DECLARATION+text[first:]
+
 def main():
     changed=[]
     def run(unit,change):
@@ -348,13 +381,14 @@ def main():
     run('0125',patch_pad_repeat)
     run('0089',patch_fps_as_30([l for _,l in FPS_AS_30]))
     run('0025',patch_menu_load)
+    run('0115',patch_stage_frames)
     for unit in sorted({c[0] for c in COUNTDOWNS}):run(unit,patch_countdowns([c for c in COUNTDOWNS if c[0]==unit]))
     for unit in sorted({s[0] for s in SCALED_STEPS}):run(unit,patch_scaled([s for s in SCALED_STEPS if s[0]==unit]))
     for unit in sorted({g[0] for g in GATED_FUNCTIONS}):run(unit,patch_gates([g[1] for g in GATED_FUNCTIONS if g[0]==unit]))
     corpus=' '.join(p.read_text(encoding='utf-8') for p in CORPUS.glob('generated_unit_*.cpp'))
     if 'kon_logic_half_frame' in corpus:raise RuntimeError('stale 60 FPS-only patch left behind')
-    counts={'fps30':corpus.count(FPS30_MARK),'menu_load':corpus.count(MENU_LOAD_MARK),'countdowns':corpus.count(COUNTDOWN_MARK),'scaled':corpus.count(SCALE_MARK),'gates':corpus.count(GATE_MARK),'pad':corpus.count(PAD_MARK),'timers':corpus.count(TIMER_MARK),'float':corpus.count(FLOAT_MARK),'divide':corpus.count(DIVIDE_MARK),'keyframe':corpus.count(KEYFRAME_MARK.strip())}
-    expected={'fps30':len(FPS_AS_30),'menu_load':1,'countdowns':len(COUNTDOWNS),'scaled':len(SCALED_STEPS),'gates':len(GATED_FUNCTIONS),'pad':4,'timers':len(FRAME_TIMERS),'float':sum(map(len,FLOAT_SITES.values())),'divide':sum(map(len,DIVIDE_SITES.values())),'keyframe':sum(map(len,KEYFRAME_SITES.values()))}
+    counts={'fps30':corpus.count(FPS30_MARK),'menu_load':corpus.count(MENU_LOAD_MARK),'countdowns':corpus.count(COUNTDOWN_MARK),'scaled':corpus.count(SCALE_MARK),'gates':corpus.count(GATE_MARK),'pad':corpus.count(PAD_MARK),'timers':corpus.count(TIMER_MARK),'float':corpus.count(FLOAT_MARK),'divide':corpus.count(DIVIDE_MARK),'keyframe':corpus.count(KEYFRAME_MARK.strip()),'stage':corpus.count(STAGE_MARK)}
+    expected={'fps30':len(FPS_AS_30),'menu_load':1,'countdowns':len(COUNTDOWNS),'scaled':len(SCALED_STEPS),'gates':len(GATED_FUNCTIONS),'pad':4,'timers':len(FRAME_TIMERS),'float':sum(map(len,FLOAT_SITES.values())),'divide':sum(map(len,DIVIDE_SITES.values())),'keyframe':sum(map(len,KEYFRAME_SITES.values())),'stage':2+len(STAGE_CONVERSIONS)}
     if counts!=expected:raise RuntimeError(f'patch counts {counts} != {expected}')
     print('patched units:',', '.join(sorted(set(changed))) if changed else 'none (already patched)',counts)
 

@@ -190,6 +190,12 @@
     {
       "path": "tools/logic_rate_patch.cpp",
       "rule": "game-code",
+      "sha256": "a670f53d922eea85d754a91147956e7365006df6598ffa3839ee956972f35d5f",
+      "reason": "Reviewed source 1d33f1b0e39ecb5f plus the band/stage frame fix: three more single-instruction anchors (L_089D0104, L_089D01C0, L_089D01F0), as in tools/apply_logic_rate_patch.py, whose output it matches byte for byte. No game routine."
+    },
+    {
+      "path": "tools/logic_rate_patch.cpp",
+      "rule": "game-code",
       "sha256": "8c91c3e46ff06b88fa9c18368600cfc533f0378f7ed1ef649985433acdccfd2a",
       "reason": "C++ implementation of the existing FPS source transformer (CRLF export of the same reviewed source 1d33f1b0...); isolated instruction/address anchors, no game routine. Corresponding source included with Android patcher."
     },

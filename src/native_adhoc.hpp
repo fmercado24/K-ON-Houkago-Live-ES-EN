@@ -13,7 +13,9 @@
 //   * sceNetAdhocctl groups: scan, create, join, disconnect, peer list, and
 //     the events the game's handler receives;
 //   * PDP datagrams over UDP; PTP streams over TCP (a hello names the PTP
-//     ports, the listener answers once it accepted);
+//     ports, the listener answers once it accepted). A PTP receive returns
+//     at most one send of the peer, as the game expects (two sends read
+//     together made joining a band fail at high frame rates);
 //   * online play over the Internet: one player hosts a relay (a TCP port
 //     this instance opens) and the others connect to it; beacons, datagrams
 //     and PTP streams (as virtual streams) travel through it in frames, so

@@ -370,6 +370,27 @@ se sentía «acelerado» comparado con 30 FPS.
 - [ ] Prueba del usuario jugando a mano, a 144 y a 30 FPS.
 - [ ] Android (AND-ES-3): su parche de FPS es `tools/logic_rate_patch.cpp` y todavía no lleva este cambio.
 
+### 15. Online a FPS altos, nombre de usuario y escenario (29 de diciembre) — EN CURSO
+
+Informe del usuario sobre 0.9.1: después de poner el nombre de usuario e
+intentar jugar online, el juego se quedaba en pantalla negra y había que
+reiniciarlo; el cuadro para escribir el nombre salía en japonés; y en otro PC
+los fondos «tiritan».
+
+- [x] **Unirse a una banda y empezar la canción (G-9).** El protocolo del juego usa parejas de mensajes PTP: al unirse, el líder contesta con 16 y luego 24 bytes; al empezar la canción hay más (16 + 32, 16 + 44, 16 + 180, 16 + 20). El juego lee cada mensaje con un búfer de 1024 bytes y, si dos llegan juntos en una lectura, se queda con el primero y espera el segundo para siempre. En la PSP salían con un fotograma de diferencia (33 ms) y se leían por separado. En PC la red los entrega juntos (el relé de la sala reenvía cada 20 ms como mucho), y a 144 FPS el juego lee cada 7 ms.
+  - Reproducido con dos instancias en este PC por la sala online, a 144 FPS: el primer intento de unirse daba «No se pudo entrar en la banda» ~4 s después, y el registro muestra que el miembro leyó los 40 bytes (16 + 24) de una vez. En otra sesión con el mismo código, el miembro entró y empezó la canción, pero al acabarla (GAME OVER, la repetición no toca notas) leyó juntos los 16 + 52 bytes que manda el líder: pantalla en negro unos 4 s y luego «Error de comunicación. Se ha cortado la conexión.»; los dos acabaron solos en la sala de bandas. Es el cuelgue en negro que vio el usuario.
+  - Arreglo (`src/native_adhoc.cpp`): una lectura PTP devuelve como mucho un envío del otro lado (si no cabe, el resto en la siguiente). Por la sala online los marcos del relé ya separan cada envío, así que también vale con un 0.9.1 al otro lado. Por TCP en red local, el saludo pasa a `KONF` y cada envío lleva delante su longitud; un 0.9.2 sigue aceptando el saludo `KONP` de un 0.9.1, pero un 0.9.2 no puede unirse a la banda de un 0.9.1 por red local, así que los dos necesitan 0.9.2.
+  - Prueba `native_adhoc_loopback`: dos envíos seguidos se leen por separado y uno mayor que el búfer llega en trozos, por TCP local y por la sala (con el código anterior falla en «PTP receive returns only the first message»).
+  - Con el arreglo, a 144 FPS por la sala: el miembro entra a la primera, eligen canción y personajes, se juega la canción (BAND SCORE 117) y los dos vuelven a la sala del club. Todas las parejas se leen por separado en el registro, también la de 16 + 52 bytes del final de la canción. También a 60 FPS y con 60 ms de latencia simulada (`KON_RELAY_DELAY_MS=60`).
+- [x] **Cuadro del nombre de usuario (G-10).** El juego pide el nombre con su teclado en pantalla (descripción en japonés, nombre por defecto ＫーＯＮ en caracteres de ancho completo, como mucho 5). Los paquetes de español e inglés reutilizan las casillas de símbolos y kana para sus propias letras, así que en el juego solo se ven bien las letras, los números y el espacio de ancho completo (comprobado: «－» salía « ;», «？» « N», la raya de ＫーＯＮ «Ha», y las letras normales salían como cuadros vacíos).
+  - Arreglo (`src/native_osk_text.hpp`): el cuadro dice «Nombre de usuario de ¡Conectar! (hasta 5 letras o números)» en el idioma de la interfaz y muestra el nombre con letras normales (K-ON). Lo escrito pasa a mayúsculas de ancho completo, sin acentos; los números también, los espacios como espacio japonés y lo demás se quita. Con el juego en japonés además se conservan kana y signos, y «-» es la raya larga. Si no queda nada, se usa el nombre que había.
+  - Prueba `native_osk_user_name`. En el juego: «Ana 12» se ve «ANA 1» y «josé», «JOSE».
+  - La ventana F8 y su estado nombran el modo como ¡Conectar! (Link! en inglés, つうしん! en japonés), no «つうしん! (Local)».
+- [x] **Fondos que tiritan (G-11).** En las canciones, el movimiento del grupo y del escenario (la cámara incluida) va al tiempo de la canción convertido a fotogramas enteros de 30 FPS: `int((tiempo − inicio) / 2)` en el bucle de 0x089D00F8. Por encima de 30 FPS la cámara avanzaba 30 veces por segundo mientras el resto de la escena lo hacía en cada fotograma. Medido a 144 FPS con capturas cada ~10 ms, la parte de arriba del escenario cambiaba solo en el 36 % de las capturas, a saltos.
+  - Arreglo en el parche de FPS (`tools/apply_logic_rate_patch.py` y su copia C++ para Android, `tools/logic_rate_patch.cpp`, con salida idéntica byte a byte): cuando el fotograma guardado es ese fotograma entero, el reproductor de movimientos recibe la fracción exacta. La suavización de los saltos sigue igual y a 30 FPS no cambia nada.
+  - Resultado: la parte de arriba cambia en el 95 % de las capturas, en pasos parecidos, y la imagen es correcta.
+- [ ] Prueba del usuario y de su hermano entre dos PC (U-2), y con el juego a 144 FPS.
+
 ---
 
 ## Rendimiento medido (Hotchkiss, entradas sintéticas, copia privada del guardado)

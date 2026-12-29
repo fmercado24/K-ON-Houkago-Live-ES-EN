@@ -91,8 +91,10 @@ JUGAR ONLINE CON UN AMIGO
 1. Uno pulsa F8 dentro del juego y "Crear sala". Sale un codigo de sala;
    "Copiar codigo" lo copia para mandarselo al otro.
 2. El otro pulsa F8, escribe el codigo y pulsa "Unirse".
-3. Los dos entrais en tsuushin! (Local, el icono de la antena) en el menu del
-   club: uno crea la banda como lider y el otro se une como miembro.
+3. Los dos entrais en Conectar! (Link! en ingles, tsuushin! en japones):
+   uno reune miembros como lider y el otro busca su banda.
+   La primera vez el juego pide un nombre de usuario: escribelo con letras y
+   numeros (los acentos se quitan). Los dos necesitais la misma version.
 La primera vez Windows puede preguntar por el Cortafuegos: dale a Permitir.
 Si el router de quien crea la sala no abre el puerto (lo explica la ventana F8),
 podeis usar el codigo IPv6, una VPN de juego (Radmin VPN, ZeroTier, Tailscale)

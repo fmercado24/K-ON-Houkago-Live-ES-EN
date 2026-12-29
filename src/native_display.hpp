@@ -246,7 +246,7 @@ private:
             const auto control=CreateWindowExW(std::wcscmp(type,L"EDIT")==0?WS_EX_CLIENTEDGE:0,type,text,WS_CHILD|WS_VISIBLE|style,x,y,w,h,online_box_,reinterpret_cast<HMENU>(static_cast<INT_PTR>(id)),instance,nullptr);
             SendMessageW(control,WM_SETFONT,reinterpret_cast<WPARAM>(online_font_),TRUE);return control;};
         const int m=px(12),inner=client.right-2*m;
-        make(L"STATIC",tr(L"Crea una sala y pasa el código a tu amigo; tu amigo lo escribe abajo y pulsa Unirse. Después entrad los dos en つうしん! (Local) dentro del juego: uno crea la banda y el otro se une.",L"Create a room and send the code to your friend, who types it below and presses Join. Then both of you open つうしん! (Local) in the game: one creates the band and the other joins."),SS_LEFT,m,px(8),inner,px(60),0);
+        make(L"STATIC",tr(L"Crea una sala y pasa el código a tu amigo; él lo escribe abajo y pulsa Unirse. Luego entrad los dos en ¡Conectar! (つうしん! en japonés, Link! en inglés): uno reúne miembros como líder y el otro busca su banda.",L"Create a room and send the code to your friend, who types it below and presses Join. Then both of you open Link! (¡Conectar! in Spanish, つうしん! in Japanese): one gathers members as the leader and the other finds the band."),SS_LEFT,m,px(8),inner,px(60),0);
         make(L"BUTTON",tr(L"Crear sala",L"Create room"),BS_PUSHBUTTON|WS_TABSTOP,m,px(74),px(150),px(30),301);
         make(L"BUTTON",tr(L"Copiar código",L"Copy code"),BS_PUSHBUTTON|WS_TABSTOP,m+px(160),px(74),px(150),px(30),304);
         make(L"BUTTON",tr(L"Salir de la sala",L"Leave room"),BS_PUSHBUTTON|WS_TABSTOP,m+px(320),px(74),inner-px(320),px(30),305);

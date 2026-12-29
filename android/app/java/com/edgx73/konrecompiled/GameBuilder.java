@@ -51,7 +51,7 @@ final class GameBuilder {
     }
 
     static final String MODULE_ABI = "kon-android-game-v1";
-    static final String LOGIC_PATCH_VERSION = "logic-rate-v3+sha256:1d33f1b0e39ecb5fdf6ec892add4e868053928e1f6a6dc3696823384cb49a01f";
+    static final String LOGIC_PATCH_VERSION = "logic-rate-v4+sha256:a670f53d922eea85d754a91147956e7365006df6598ffa3839ee956972f35d5f";
     /**
      * Part of every compile-cache key. The key already hashes each patched source, so this
      * stays at the 0.6.1 value: a new logic patch only recompiles the units it changes.

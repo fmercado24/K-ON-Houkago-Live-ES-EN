@@ -206,8 +206,10 @@ Pulsa **F8** dentro del juego para abrir «Jugar online».
    router por UPnP que lo redirija y muestra el código de la sala (por ejemplo
    `7K2QM-4XH0D`). **Copiar código** lo copia para pasárselo a tu amigo.
 2. **Tu amigo:** pulsa F8, escribe el código y pulsa **Unirse**.
-3. **Los dos:** entrad en **つうしん! (Local)**. Uno crea la banda como líder y
-   el otro se une como miembro, igual que en la PSP.
+3. **Los dos:** entrad en **¡Conectar!** (*Link!* en inglés, *つうしん!* en
+   japonés). Uno reúne miembros como líder y el otro busca su banda, igual que
+   en la PSP. La primera vez el juego pide un nombre de usuario: escríbelo con
+   letras y números (los acentos se quitan; el juego solo puede dibujar esos).
 
 La primera vez Windows puede pedir permiso al Cortafuegos: acéptalo. No hace
 falta ningún servidor: los datos van directamente entre los PC (el de quien

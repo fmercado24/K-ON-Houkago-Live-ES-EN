@@ -32,11 +32,45 @@ struct AdhocNet::Impl {
     struct PeerInfo {Mac mac{};sockaddr_in address{};std::uint16_t data_port=0,tcp_port=0;Role role=Role::None;std::array<char,8> group{};std::string nickname,product;std::uint64_t seen=0;bool relayed=false;};
     struct Pdp {std::uint16_t port=0;std::deque<Datagram> queue;std::size_t bytes=0;};
     enum class PtpKind {Open,Listen,Connecting,Established,Closed};
+    // What arrived on a PTP stream, with the size of each send of the peer:
+    // a receive returns at most one of them. The game reads the leader's
+    // 16-byte answer and then its 24-byte one; when both came in one read
+    // (sent a frame apart, read at 144 FPS) it kept the first, waited for
+    // the second and gave up: "could not join the band".
+    struct Inbox {
+        std::deque<std::uint8_t> bytes;
+        std::deque<std::size_t> sizes;
+        bool empty()const{return bytes.empty();}
+        std::size_t size()const{return bytes.size();}
+        void push(const std::uint8_t* data,std::size_t size){
+            if(!size)return;
+            bytes.insert(bytes.end(),data,data+size);
+            sizes.push_back(size);
+        }
+        // Copies up to `capacity` bytes of the first message; the rest of it
+        // stays for the next receive. Not called when empty.
+        std::size_t take(std::uint8_t* out,std::size_t capacity){
+            const auto n=std::min(capacity,sizes.front());
+            std::copy_n(bytes.begin(),n,out);
+            bytes.erase(bytes.begin(),bytes.begin()+std::ptrdiff_t(n));
+            sizes.front()-=n;
+            if(!sizes.front())sizes.pop_front();
+            return n;
+        }
+        void clear(){bytes.clear();sizes.clear();}
+    };
     // A PTP stream is a TCP connection, or (relayed) a virtual stream through
     // the online relay named by its opener's MAC and the opener's id for it.
-    struct Pending {platform::Socket socket=platform::invalid_socket;Accepted accepted;bool relayed=false;Mac opener{};std::uint32_t stream=0;std::deque<std::uint8_t> rx;bool remote_closed=false;};
+    // Relay frames keep each send apart; on TCP, framed streams (hello
+    // "KONF") put a u32 length before each send, and streams from older
+    // versions (hello "KONP") count each read as one message.
+    struct Pending {platform::Socket socket=platform::invalid_socket;Accepted accepted;bool relayed=false;Mac opener{};std::uint32_t stream=0;Inbox rx;bool remote_closed=false;bool framed=false;};
     struct Ptp {PtpKind kind=PtpKind::Open;std::uint16_t port=0,peer_port=0;Mac peer{};platform::Socket socket=platform::invalid_socket;std::size_t hello_sent=0;std::deque<Pending> backlog;
-        bool relayed=false,remote_closed=false;Mac opener{};std::uint32_t stream=0;std::deque<std::uint8_t> rx;};
+        bool relayed=false,remote_closed=false;Mac opener{};std::uint32_t stream=0;Inbox rx;
+        bool framed=false;
+        std::vector<std::uint8_t> raw; // framed TCP: bytes read, last frame incomplete
+        std::vector<std::uint8_t> tx;  // framed TCP: frames not yet taken by the socket
+    };
     struct Incoming {platform::Socket socket=platform::invalid_socket;std::vector<std::uint8_t> hello;std::uint64_t since=0;};
     mutable std::mutex mutex;
     bool wsa=false,ready=false;
@@ -57,6 +91,8 @@ struct AdhocNet::Impl {
     struct Link {platform::Socket socket=platform::invalid_socket;std::vector<std::uint8_t> rx,tx;Mac mac{};bool known=false;std::deque<std::pair<std::uint64_t,std::vector<std::uint8_t>>> delayed;};
     // Bounds for data queued by relayed peers before the game consumes it.
     static constexpr std::size_t kMaxRelayStreamRx=2u*1024u*1024u,kMaxRelayBacklog=64u;
+    // Framed TCP streams: the largest send, and the most queued for sending.
+    static constexpr std::size_t kMaxPtpMessage=1u<<20,kMaxPtpTx=2u*1024u*1024u;
     // Diagnostic: KON_RELAY_DELAY_MS holds every relayed frame that long (Internet latency, one way).
     static std::uint64_t relay_delay_us(){static const std::uint64_t us=[]{const char* v=std::getenv("KON_RELAY_DELAY_MS");return v?std::strtoull(v,nullptr,10)*1000u:0u;}();return us;}
     Link relay;std::string relay_host;std::uint16_t relay_port=0;std::uint64_t relay_generation=0,relay_retry=0;bool relay_connecting=false;std::string relay_error;
@@ -189,11 +225,11 @@ struct AdhocNet::Impl {
             if(n<5)break;if(auto* q=relayed_stream(mac,get32(p),from);q && q->kind==PtpKind::Connecting)q->kind=p[4]?PtpKind::Established:PtpKind::Closed;break;}
         case 'S':case 'C':{
             if(n<10)break;Mac opener;std::copy_n(p,6,opener.begin());const auto stream=get32(p+6);
-            const auto deliver=[](std::deque<std::uint8_t>& rx,bool& closed,char type,const std::uint8_t* data,std::size_t size){
+            const auto deliver=[](Inbox& rx,bool& closed,char type,const std::uint8_t* data,std::size_t size){
                 if(type=='C'){closed=true;return;}
                 if(closed)return;
                 if(size>kMaxRelayStreamRx-rx.size()){closed=true;rx.clear();return;}
-                rx.insert(rx.end(),data,data+size);
+                rx.push(data,size);
             };
             if(auto* q=relayed_stream(opener,stream,from))deliver(q->rx,q->remote_closed,type,p+10,n-10);
             else if(auto* e=relayed_pending(opener,stream,from))deliver(e->rx,e->remote_closed,type,p+10,n-10);
@@ -260,6 +296,10 @@ struct AdhocNet::Impl {
             events.push_back({Event::Scan,0});
         }
         if(now-last_beacon>=kBeaconUs)send_beacon();
+        for(auto& [id,p]:ptp){
+            if(p.socket==platform::invalid_socket || p.tx.empty())continue;
+            if(!flush_ptp(p)){p.tx.clear();p.remote_closed=true;}
+        }
         process_incoming();
         run_hub();run_relay();
     }
@@ -279,12 +319,13 @@ struct AdhocNet::Impl {
             const bool failed=got==0 || (got<0 && !would_block()) || now_us()-it->since>5000000;
             if(failed){platform::close_socket(it->socket);it=incoming.erase(it);continue;}
             if(it->hello.size()<14){++it;continue;}
-            Accepted a;bool valid=!std::memcmp(it->hello.data(),"KONP",4);
+            const bool framed=!std::memcmp(it->hello.data(),"KONF",4);
+            Accepted a;bool valid=framed || !std::memcmp(it->hello.data(),"KONP",4);
             std::copy_n(it->hello.data()+4,6,a.peer.begin());a.port=get16(it->hello.data()+10);const auto to_port=get16(it->hello.data()+12);
             Ptp* target=nullptr;for(auto& [id,p]:ptp)if(p.kind==PtpKind::Listen && p.port==to_port){target=&p;break;}
             const char answer=valid && target?1:0;
             const int sent=send(it->socket,&answer,1,platform::send_flags);
-            if(answer && sent==1){Pending e;e.socket=it->socket;e.accepted=a;target->backlog.push_back(std::move(e));}else platform::close_socket(it->socket);
+            if(answer && sent==1){Pending e;e.socket=it->socket;e.accepted=a;e.framed=framed;target->backlog.push_back(std::move(e));}else platform::close_socket(it->socket);
             it=incoming.erase(it);
         }
     }
@@ -309,6 +350,38 @@ struct AdhocNet::Impl {
         if(p.relayed){relay_send('D',p.mac,b);return;}
         sockaddr_in to=p.address;to.sin_port=htons(p.data_port);
         sendto(data,reinterpret_cast<const char*>(b.data()),int(b.size()),0,reinterpret_cast<sockaddr*>(&to),sizeof to);
+    }
+    // Framed TCP: hands queued frames to the socket; false if it broke.
+    static bool flush_ptp(Ptp& p){
+        while(!p.tx.empty()){
+            const int sent=send(p.socket,reinterpret_cast<const char*>(p.tx.data()),int(std::min<std::size_t>(p.tx.size(),1u<<20)),platform::send_flags);
+            if(sent<0 && would_block())return true;
+            if(sent<=0)return false;
+            p.tx.erase(p.tx.begin(),p.tx.begin()+sent);
+        }
+        return true;
+    }
+    // TCP: moves what arrived into the inbox, one message per frame (framed)
+    // or per read (older peers). The end of the stream, or an error, marks it
+    // closed once what came before has been read.
+    static void read_ptp(Ptp& p){
+        std::uint8_t buffer[65536];
+        for(unsigned reads=0;reads<16 && !p.remote_closed && p.rx.size()<kMaxRelayStreamRx;++reads){
+            const int got=recv(p.socket,reinterpret_cast<char*>(buffer),int(sizeof buffer),0);
+            if(got<0 && would_block())break;
+            if(got<=0){p.remote_closed=true;break;}
+            if(p.framed)p.raw.insert(p.raw.end(),buffer,buffer+got);
+            else p.rx.push(buffer,std::size_t(got));
+        }
+        std::size_t at=0;
+        while(p.raw.size()-at>=4){
+            const auto length=get32(&p.raw[at]);
+            if(!length || length>kMaxPtpMessage){p.remote_closed=true;p.raw.clear();return;}
+            if(p.raw.size()-at-4<length)break;
+            p.rx.push(&p.raw[at+4],length);
+            at+=4+length;
+        }
+        p.raw.erase(p.raw.begin(),p.raw.begin()+std::ptrdiff_t(at));
     }
     void close_ptp(Ptp& p){
         if(p.socket!=platform::invalid_socket){platform::close_socket(p.socket);p.socket=platform::invalid_socket;}
@@ -447,7 +520,7 @@ AdhocNet::Status AdhocNet::ptp_connect(int id){
             if(ready<0 || FD_ISSET(p.socket,&error) || !platform::connection_succeeded(p.socket)){
                 i.close_ptp(p);return Status::Refused;
             }
-            std::vector<std::uint8_t> hello{'K','O','N','P'};hello.insert(hello.end(),i.mac.begin(),i.mac.end());put16(hello,p.port);put16(hello,p.peer_port);
+            std::vector<std::uint8_t> hello{'K','O','N','F'};hello.insert(hello.end(),i.mac.begin(),i.mac.end());put16(hello,p.port);put16(hello,p.peer_port);
             const int sent=send(p.socket,reinterpret_cast<const char*>(hello.data()+p.hello_sent),int(hello.size()-p.hello_sent),platform::send_flags);
             if(sent<0){if(would_block())return Status::WouldBlock;i.close_ptp(p);return Status::Refused;}
             if(sent==0){i.close_ptp(p);return Status::Refused;}
@@ -457,7 +530,7 @@ AdhocNet::Status AdhocNet::ptp_connect(int id){
         char answer=0;const int got=recv(p.socket,&answer,1,0);
         if(got<0 && would_block())return Status::WouldBlock;
         if(got!=1 || answer!=1){i.close_ptp(p);return Status::Refused;}
-        p.kind=Impl::PtpKind::Established;return Status::Ok;}
+        p.kind=Impl::PtpKind::Established;p.framed=true;return Status::Ok;}
     }
     return Status::Refused;
 }
@@ -467,15 +540,24 @@ AdhocNet::Status AdhocNet::ptp_accept(int id,Accepted& out){
     auto& backlog=it->second.backlog;if(backlog.empty())return Status::WouldBlock;
     auto e=std::move(backlog.front());backlog.pop_front();const auto port=it->second.port;
     const int nid=i.next_id++;auto& p=i.ptp[nid];p.kind=Impl::PtpKind::Established;p.socket=e.socket;p.port=port;p.peer=e.accepted.peer;p.peer_port=e.accepted.port;
-    p.relayed=e.relayed;p.opener=e.opener;p.stream=e.stream;p.rx=std::move(e.rx);p.remote_closed=e.remote_closed;
+    p.relayed=e.relayed;p.opener=e.opener;p.stream=e.stream;p.rx=std::move(e.rx);p.remote_closed=e.remote_closed;p.framed=e.framed;
     out=e.accepted;out.id=nid;return Status::Ok;
 }
 AdhocNet::Status AdhocNet::ptp_send(int id,const std::uint8_t* data,std::size_t& size){
     std::lock_guard lock(impl_->mutex);auto& i=*impl_;const auto it=i.ptp.find(id);if(it==i.ptp.end())return Status::InvalidId;
     auto& p=it->second;if(p.kind!=Impl::PtpKind::Established){size=0;return p.kind==Impl::PtpKind::Closed?Status::Closed:Status::WouldBlock;}
-    if(p.relayed && p.remote_closed){size=0;return Status::Closed;}
+    if(p.remote_closed){size=0;return Status::Closed;}
     if(!size)return Status::Ok;
     if(p.relayed){size=std::min<std::size_t>(size,60000);i.send_stream(p,'S',data,size);return Status::Ok;}
+    if(p.framed){
+        if(p.tx.size()>=Impl::kMaxPtpTx){size=0;return Status::WouldBlock;}
+        size=std::min(size,Impl::kMaxPtpMessage);
+        std::vector<std::uint8_t> length;put32(length,std::uint32_t(size));
+        p.tx.insert(p.tx.end(),length.begin(),length.end());
+        p.tx.insert(p.tx.end(),data,data+size);
+        if(!Impl::flush_ptp(p)){p.tx.clear();p.remote_closed=true;size=0;return Status::Closed;}
+        return Status::Ok;
+    }
     const int sent=send(p.socket,reinterpret_cast<const char*>(data),int(std::min<std::size_t>(size,1u<<20)),platform::send_flags);
     if(sent<0){size=0;if(would_block())return Status::WouldBlock;i.close_ptp(p);return Status::Closed;}
     size=std::size_t(sent);return Status::Ok;
@@ -483,18 +565,19 @@ AdhocNet::Status AdhocNet::ptp_send(int id,const std::uint8_t* data,std::size_t&
 AdhocNet::Status AdhocNet::ptp_recv(int id,std::uint8_t* data,std::size_t& size){
     std::lock_guard lock(impl_->mutex);auto& i=*impl_;const auto it=i.ptp.find(id);if(it==i.ptp.end())return Status::InvalidId;
     auto& p=it->second;if(p.kind!=Impl::PtpKind::Established){size=0;return p.kind==Impl::PtpKind::Closed?Status::Closed:Status::WouldBlock;}
-    if(p.relayed && p.rx.empty()){size=0;return p.remote_closed?Status::Closed:Status::WouldBlock;}
+    if(!p.relayed)Impl::read_ptp(p);
+    if(p.rx.empty()){size=0;return p.remote_closed?Status::Closed:Status::WouldBlock;}
     if(!size)return Status::Ok;
-    if(p.relayed){
-        size=std::min(size,p.rx.size());std::copy_n(p.rx.begin(),size,data);p.rx.erase(p.rx.begin(),p.rx.begin()+std::ptrdiff_t(size));return Status::Ok;}
-    const int got=recv(p.socket,reinterpret_cast<char*>(data),int(std::min<std::size_t>(size,1u<<20)),0);
-    if(got>0){size=std::size_t(got);return Status::Ok;}
-    size=0;if(got<0 && would_block())return Status::WouldBlock;
-    i.close_ptp(p);return Status::Closed;
+    size=p.rx.take(data,size);
+    return Status::Ok;
 }
 AdhocNet::Status AdhocNet::ptp_flush(int id){
     std::lock_guard lock(impl_->mutex);const auto it=impl_->ptp.find(id);if(it==impl_->ptp.end())return Status::InvalidId;
-    return it->second.kind==Impl::PtpKind::Closed?Status::Closed:Status::Ok; // TCP sends at once (TCP_NODELAY)
+    auto& p=it->second;
+    if(p.socket!=platform::invalid_socket && !p.tx.empty() && !Impl::flush_ptp(p)){p.tx.clear();p.remote_closed=true;}
+    // TCP sends at once (TCP_NODELAY); what the socket did not take yet
+    // goes out from the network thread.
+    return p.kind==Impl::PtpKind::Closed || p.remote_closed?Status::Closed:Status::Ok;
 }
 void AdhocNet::ptp_close(int id){
     std::lock_guard lock(impl_->mutex);const auto it=impl_->ptp.find(id);if(it==impl_->ptp.end())return;

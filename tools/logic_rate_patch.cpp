@@ -574,6 +574,44 @@ string patch_menu_load(const string &text) {
            "\n" + text.substr(at);
 }
 
+// --- band/stage motion frame from the song time (unit 0115) -----------------
+// The loop at 0x089D00F8 turns the song time into a whole 30 FPS keyframe and
+// hands it to the motion player as a float; above 30 FPS the stage camera
+// moved 30 times a second. The motion player gets the exact fraction when the
+// stored frame is that whole keyframe; at 30 FPS it keeps the whole frame.
+const string STAGE_MARK = "// PC FPS patch: fractional band/stage frame";
+const string STAGE_DECLARATION =
+    "static float kon_stage_frame = -1.0f; " + STAGE_MARK + "\n";
+const string STAGE_TRUNCATE =
+    "    ctx.set_fpr_bits(13, ctx.fpu_float_to_word(ctx.fpr[13], 1u));";
+const string STAGE_CONVERT =
+    "    ctx.fpr[12] = static_cast<float>(static_cast<std::int32_t>(ctx.fpr_bits(12)));";
+const string STAGE_EXACT =
+    "    ctx.fpr[12] = (kon_logic_fps != 30u && kon_stage_frame >= 0.0f && "
+    "static_cast<std::int32_t>(ctx.gpr[16]) == static_cast<std::int32_t>(kon_stage_frame)) ? "
+    "kon_stage_frame : static_cast<float>(static_cast<std::int32_t>(ctx.fpr_bits(12))); " +
+    STAGE_MARK;
+const vector<string> STAGE_CONVERSIONS = {"L_089D01C0", "L_089D01F0"};
+
+string patch_stage_frames(const string &text) {
+    if (text.find(STAGE_MARK) != string::npos) return text;
+    vector<string> lines = split_lines(text);
+    const auto site = [&lines](const string &label, const string &original) {
+        const std::size_t start = line_index(lines, label + ":");
+        for (std::size_t n = start + 1; n < start + 10 && n < lines.size(); ++n)
+            if (lines[n] == original) return n;
+        fail(label + ": " + original.substr(4) + " not found");
+    };
+    const std::size_t truncate = site("L_089D0104", STAGE_TRUNCATE);
+    lines.insert(lines.begin() + static_cast<std::ptrdiff_t>(truncate),
+                 "    kon_stage_frame = ctx.fpr[13]; " + STAGE_MARK);
+    for (const auto &label : STAGE_CONVERSIONS) lines[site(label, STAGE_CONVERT)] = STAGE_EXACT;
+    const string joined = join_lines(lines);
+    const std::size_t first = joined.find("namespace psprecomp");
+    if (first == string::npos) fail("0115: namespace psprecomp not found");
+    return joined.substr(0, first) + STAGE_DECLARATION + joined.substr(first);
+}
+
 // --- other per-frame countdowns ---------------------------------------------
 struct CountdownSite {
     string unit;
@@ -735,6 +773,7 @@ int apply(const std::filesystem::path &corpus) {
     run("0125", patch_pad_repeat);
     run("0089", patch_fps_as_30(FPS_AS_30));
     run("0025", patch_menu_load);
+    run("0115", patch_stage_frames);
     {
         vector<CountdownSite> sorted = COUNTDOWNS;
         std::sort(sorted.begin(), sorted.end(),
@@ -825,6 +864,7 @@ int apply(const std::filesystem::path &corpus) {
                               n += addresses.size();
                           return n;
                       }()}},
+        {"stage", {count_nonoverlap(corpus_text, STAGE_MARK), 2 + STAGE_CONVERSIONS.size()}},
     };
     for (const auto &[name, pair] : checks)
         if (pair.first != pair.second)
@@ -847,7 +887,8 @@ int apply(const std::filesystem::path &corpus) {
               << ", timers: " << checks.at("timers").first
               << ", float: " << checks.at("float").first
               << ", divide: " << checks.at("divide").first
-              << ", keyframe: " << checks.at("keyframe").first << "}\n";
+              << ", keyframe: " << checks.at("keyframe").first
+              << ", stage: " << checks.at("stage").first << "}\n";
     return 0;
 }
 

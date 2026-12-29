@@ -44,6 +44,7 @@
 #include "native_activity.hpp"
 #include "native_discord.hpp"
 #include "native_online.hpp"
+#include "native_osk_text.hpp"
 #include "native_exe_patch.hpp"
 #ifdef _WIN32
 #include "native_install.hpp"
@@ -610,7 +611,12 @@ public:
     std::map<std::uint32_t,std::pair<std::uint32_t,std::uint32_t>> adhoc_handlers_; // id -> handler, argument
     std::map<std::uint32_t,std::function<std::optional<std::uint32_t>()>> net_waits_;  // thread -> retry
     std::map<std::string,unsigned> net_log_counts_;
-    bool net_log_budget(const std::string& what){return ++net_log_counts_[what]<=40;} // first calls of each kind in the log
+    // First calls of each kind in the log; every call, with its time and up to
+    // 256 bytes of data, with KON_NET_LOG_ALL (diagnostic).
+    static bool net_log_all(){static const bool all=std::getenv("KON_NET_LOG_ALL")!=nullptr;return all;}
+    bool net_log_budget(const std::string& what){return net_log_all() || ++net_log_counts_[what]<=40;}
+    std::string net_log_time(){return net_log_all()?" t_ms="+std::to_string(clock_.system_microseconds()/1000u):std::string{};}
+    static std::size_t net_log_bytes(){return net_log_all()?256u:40u;}
     std::mutex adhoc_create_mutex_; // the F8 window may create it from the presentation thread
     // Online room (F8 window, native_online.hpp): hosting starts the relay
     // here and asks the router (UPnP, in the background) to forward its port;
@@ -717,7 +723,7 @@ public:
             if(codes.internet.empty() && codes.vpn.empty() && !busy)out+=kon::tr("Para jugar con alguien de fuera: que cree la sala tu amigo (si su conexión no tiene CG-NAT), o usad los dos Radmin VPN (gratis) y volved a crear la sala.\r\n","To play with someone outside: let your friend create the room (if their connection has no CG-NAT), or both use Radmin VPN (free) and create the room again.\r\n");
             out+=kon::tr("«Copiar código» copia el primero. Windows puede pedir permiso al Cortafuegos: acéptalo.","“Copy code” copies the first one. Windows may ask for firewall permission: accept it.");
         }else if(!joined.empty()){
-            if(state.linked)out=std::string(kon::tr("Conectado a la sala. Jugadores: ","Connected to the room. Players: "))+std::to_string(state.players)+kon::tr(".\r\nEntra en つうしん! (Local) y únete a la banda de tu amigo.",".\r\nGo to つうしん! (Local) and join your friend's band.");
+            if(state.linked)out=std::string(kon::tr("Conectado a la sala. Jugadores: ","Connected to the room. Players: "))+std::to_string(state.players)+kon::tr(".\r\nEntra en ¡Conectar! (つうしん! en japonés, Link! en inglés) y busca la banda de tu amigo.",".\r\nGo to Link! (¡Conectar! in Spanish, つうしん! in Japanese) and find your friend's band.");
             else out=kon::tr("Conectando a la sala ","Connecting to room ")+joined+"...\r\n"+(state.error.empty()?std::string{}:kon::tr("Último intento: ","Last attempt: ")+state.error+kon::tr(".\r\nComprueba el código y que tu amigo tenga la sala abierta.",".\r\nCheck the code and that your friend has the room open."));
         }else{
             out=kon::tr("No estás en ninguna sala.","You are not in any room.");
@@ -798,6 +804,18 @@ public:
     unsigned logic_vblank_cycles=0;
     std::uint32_t screenshot_status_=0,screenshot_params_=0;
     std::uint32_t osk_status_=0,osk_params_=0;
+    std::optional<std::wstring> osk_typed_;
+    std::wstring osk_initial_; // the game's text, for a name typed with nothing it can draw
+    // KON_OSK_TEXT, read as UTF-16 on Windows: the narrow copy of the
+    // environment is in the ANSI code page and loses kana and full-width forms.
+    static std::optional<std::wstring> diagnostic_osk_text(){
+#ifdef _WIN32
+        if(const wchar_t* typed=_wgetenv(L"KON_OSK_TEXT"))return std::wstring(typed);
+#else
+        if(const char* typed=std::getenv("KON_OSK_TEXT"))return wide(typed);
+#endif
+        return std::nullopt;
+    }
     std::map<std::uint32_t,std::uint64_t> vblank_given_;std::uint64_t masked_blocks_=0;
     // Last successful lock of each kernel mutex (diagnostics for freezes).
     struct LockSite {std::int32_t thread=0;std::uint32_t ra=0,pc=0;std::uint64_t us=0;unsigned callback_depth=0;bool interrupts=true;};
@@ -1309,7 +1327,10 @@ public:
         // On-screen keyboard (sceUtilityOsk, START in the story): the text is
         // typed in a host text box; status 0 none, 1 initializing, 2 visible,
         // 3 finished, 4 shutting down. Only the first field is edited (the PSP
-        // dialog edits one at a time and the game asks for one).
+        // dialog edits one at a time and the game asks for one). The game uses
+        // it for the user name of ¡Conectar!: the box explains it in the
+        // interface language and shows plain letters, and the name is turned
+        // into what the game's language can draw (native_osk_text.hpp).
         rt.nids().add("sceUtility",0xF6269B82u,"sceUtilityOskInitStart");
         rt.register_hle("sceUtility",0xF6269B82u,[this](auto&,auto& c){
             if(osk_status_){c.set_gpr(2,0x80110001u);return;}
@@ -1321,8 +1342,15 @@ public:
             const auto length=m.load32(field+36u),limit=m.load32(field+48u);
             const unsigned max_chars=length?((limit==0 || limit>length-1u)?length-1u:limit):0u;
             osk_params_=params;osk_status_=1;
-            display_.begin_text_input(read(m.load32(field+28u)),read(m.load32(field+32u)),max_chars);
-            calls.push_back("OskInitStart params="+psprecomp::hex32(params)+" fields="+std::to_string(count)+" input_type="+psprecomp::hex32(m.load32(field+16u))+" max_chars="+std::to_string(max_chars));c.set_gpr(2,0);
+            const auto initial=read(m.load32(field+32u)); // the description (field+28) is in Japanese: the box has its own
+            osk_initial_=initial;
+            const bool japanese=content_.language()=="ja";
+            const std::wstring prompt=wide(std::string(kon::tr("Nombre de usuario de ¡Conectar! (hasta ","User name for Link! (up to "))+std::to_string(max_chars)+kon::tr(" letras o números):"," letters or digits):"));
+            // Diagnostic (KON_OSK_TEXT=<text>): the player types this text and accepts.
+            osk_typed_=diagnostic_osk_text();
+            if(!osk_typed_)display_.begin_text_input(prompt,kon::osk::to_display(initial,japanese),max_chars);
+            calls.push_back("OskInitStart params="+psprecomp::hex32(params)+" fields="+std::to_string(count)+" input_type="+psprecomp::hex32(m.load32(field+16u))+" max_chars="+std::to_string(max_chars));
+            c.set_gpr(2,0);
         });
         rt.nids().add("sceUtility",0xF3F76017u,"sceUtilityOskGetStatus");
         rt.register_hle("sceUtility",0xF3F76017u,[this](auto&,auto& c){
@@ -1333,7 +1361,21 @@ public:
         rt.nids().add("sceUtility",0x4B85C861u,"sceUtilityOskUpdate");
         rt.register_hle("sceUtility",0x4B85C861u,[this](auto&,auto& c){
             c.set_gpr(2,0);if(osk_status_!=2)return;
-            const auto result=display_.text_input_result();if(!result)return;
+            auto result=display_.text_input_result();
+            if(osk_typed_){
+                result.emplace();
+                result->text=*osk_typed_;
+                result->accepted=true;
+                osk_typed_.reset();
+            }
+            if(!result)return;
+            if(result->accepted){
+                const bool japanese=content_.language()=="ja";
+                auto text=kon::osk::to_game(result->text,japanese);
+                if(text.empty())text=kon::osk::to_game(kon::osk::to_display(osk_initial_,japanese),japanese);
+                if(text.empty())result->accepted=false;
+                result->text=std::move(text);
+            }
             auto& m=rt.memory();const auto field=m.load32(osk_params_+0x34u);
             const auto length=m.load32(field+36u),out=m.load32(field+40u),limit=m.load32(field+48u);
             const unsigned max_chars=length?((limit==0 || limit>length-1u)?length-1u:limit):0u;
@@ -1467,8 +1509,8 @@ public:
             const auto size=c.gpr[8];if(size>65523u || (size && !rt.memory().contains(c.gpr[7],size))){c.set_gpr(2,0x80410705u);return;}
             std::vector<std::uint8_t> data(size);for(std::uint32_t n=0;n<size;++n)data[n]=rt.memory().load8(c.gpr[7]+n);
             const auto status=adhoc().pdp_send(int(c.gpr[4]),read_mac(c.gpr[5]),std::uint16_t(c.gpr[6]),data.data(),data.size());
-            if(net_log_budget("PdpSend")){std::string hex;for(std::size_t n=0;n<std::min<std::size_t>(data.size(),40);++n){char b[4];std::snprintf(b,sizeof b,"%02x",data[n]);hex+=b;}
-                const auto to=read_mac(c.gpr[5]);calls.push_back("NetAdhocPdpSend id="+std::to_string(c.gpr[4])+" to="+(to==kon::kBroadcastMac?std::string("broadcast"):std::string("peer"))+" port="+std::to_string(c.gpr[6]&0xFFFFu)+" size="+std::to_string(size)+" data="+hex);}
+            if(net_log_budget("PdpSend")){std::string hex;for(std::size_t n=0;n<std::min<std::size_t>(data.size(),net_log_bytes());++n){char b[4];std::snprintf(b,sizeof b,"%02x",data[n]);hex+=b;}
+                const auto to=read_mac(c.gpr[5]);calls.push_back("NetAdhocPdpSend id="+std::to_string(c.gpr[4])+" to="+(to==kon::kBroadcastMac?std::string("broadcast"):std::string("peer"))+" port="+std::to_string(c.gpr[6]&0xFFFFu)+" size="+std::to_string(size)+net_log_time()+" data="+hex);}
             c.set_gpr(2,status==kon::AdhocNet::Status::Ok?0u:0x80410701u);
         });
         rt.nids().add("sceNetAdhoc",0xDFE53E03u,"sceNetAdhocPdpRecv");
@@ -1478,8 +1520,8 @@ public:
             net_call(c,c.gpr[9],c.gpr[10]!=0,[this,id,mac_out,port_out,buffer,length_ptr]()->std::optional<std::uint32_t>{
                 kon::AdhocNet::Datagram d;const auto status=adhoc().pdp_recv(id,d);
                 if(status==kon::AdhocNet::Status::WouldBlock)return std::nullopt;
-                if(net_log_budget("PdpRecv")){std::string hex;for(std::size_t n=0;n<std::min<std::size_t>(d.data.size(),40);++n){char b[4];std::snprintf(b,sizeof b,"%02x",d.data[n]);hex+=b;}
-                    calls.push_back("NetAdhocPdpRecv id="+std::to_string(id)+" size="+std::to_string(d.data.size())+" from_port="+std::to_string(d.port)+(d.source==adhoc().mac()?" self":" peer")+" data="+hex);}
+                if(net_log_budget("PdpRecv")){std::string hex;for(std::size_t n=0;n<std::min<std::size_t>(d.data.size(),net_log_bytes());++n){char b[4];std::snprintf(b,sizeof b,"%02x",d.data[n]);hex+=b;}
+                    calls.push_back("NetAdhocPdpRecv id="+std::to_string(id)+" size="+std::to_string(d.data.size())+" from_port="+std::to_string(d.port)+(d.source==adhoc().mac()?" self":" peer")+" room="+std::to_string(rt.memory().load32(length_ptr))+net_log_time()+" data="+hex);}
                 if(status!=kon::AdhocNet::Status::Ok)return 0x80410701u;
                 const auto room=rt.memory().load32(length_ptr);
                 if(d.data.size()>room || (d.data.size() && !rt.memory().contains(buffer,std::uint32_t(d.data.size())))){rt.memory().store32(length_ptr,std::uint32_t(d.data.size()));return 0x80410706u;}
@@ -1529,6 +1571,7 @@ public:
                 std::vector<std::uint8_t> bytes(length);for(std::uint32_t n=0;n<length;++n)bytes[n]=rt.memory().load8(data+n);
                 std::size_t size=bytes.size();const auto status=adhoc().ptp_send(id,bytes.data(),size);
                 if(status==kon::AdhocNet::Status::WouldBlock)return std::nullopt;
+                if(net_log_budget("PtpSend"))calls.push_back("NetAdhocPtpSend id="+std::to_string(id)+" status="+std::to_string(int(status))+" size="+std::to_string(size)+net_log_time());
                 if(status!=kon::AdhocNet::Status::Ok)return status==kon::AdhocNet::Status::InvalidId?0x80410701u:0x8041070Cu;
                 rt.memory().store32(length_ptr,std::uint32_t(size));return 0u;});
         });
@@ -1540,6 +1583,7 @@ public:
                 const auto room=rt.memory().load32(length_ptr);if(room && !rt.memory().contains(buffer,room))return 0x80410711u;
                 std::vector<std::uint8_t> bytes(room);std::size_t size=bytes.size();const auto status=adhoc().ptp_recv(id,bytes.data(),size);
                 if(status==kon::AdhocNet::Status::WouldBlock)return std::nullopt;
+                if(net_log_budget("PtpRecv"))calls.push_back("NetAdhocPtpRecv id="+std::to_string(id)+" status="+std::to_string(int(status))+" size="+std::to_string(size)+" room="+std::to_string(room)+net_log_time());
                 if(status!=kon::AdhocNet::Status::Ok)return status==kon::AdhocNet::Status::InvalidId?0x80410701u:0x8041070Cu;
                 for(std::size_t n=0;n<size;++n)rt.memory().store8(buffer+std::uint32_t(n),bytes[n]);
                 rt.memory().store32(length_ptr,std::uint32_t(size));return 0u;});

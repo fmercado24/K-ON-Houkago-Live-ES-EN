@@ -14,6 +14,20 @@ en [ROADMAP.md](ROADMAP.md).
   puede esperar a la música. El lanzador aplica el parche
   (`recomp/patches/apply_audio_sync_patch.py`) al preparar el juego. En
   Android todavía no.
+- Online (Windows): unirse a una banda y jugar a FPS altos (sección 15
+  de [ROADMAP.md](ROADMAP.md)). El juego espera cada mensaje de la partida
+  por separado, y a 144 FPS dos seguidos llegaban juntos: el miembro no
+  podía entrar en la banda («No se pudo entrar en la banda») o el juego se
+  quedaba en negro. Ahora cada lectura devuelve un solo mensaje. En red
+  local los dos jugadores necesitan esta versión; por la sala online
+  también funciona con un 0.9.1 al otro lado, pero el arreglo solo vale en
+  el PC que lo tiene.
+- ¡Conectar!: el cuadro para escribir el nombre de usuario sale en el idioma
+  de la interfaz. El nombre se guarda en letras y números de ancho completo,
+  sin acentos, porque son los únicos caracteres que el juego dibuja bien en
+  español e inglés.
+- El escenario y la cámara de las canciones se mueven en cada fotograma a
+  más de 30 FPS; antes avanzaban a 30 Hz y los fondos «tiritaban».
 
 ## [0.9.1](RELEASE_0.9.1.md) — preparada el 28 de diciembre de 2026
 
