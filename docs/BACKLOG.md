@@ -29,6 +29,7 @@ es la 0.8.2 ([notas](RELEASE_0.8.2.md)).
 | SEC-4 | GitHub: activar "Keep my email addresses private" y "Block command line pushes that expose my email"; protección de rama `main` (PR obligatorio, check *Publication audit*) | Usuario | pendiente |
 | SEC-5 | Auditoría automática del paquete en `make_release.py` (llamar a `audit_public.py --release` y abortar si falla) | Cloud | hecho (2026-10-25) |
 | SEC-6 | Versión independiente ES/EN (`fmercado24/K-ON-Houkago-Live-ES-EN`): actualizaciones e informes de errores apuntan a ella, la auditoría reconoce su identidad pública, README/LICENSE acreditan a EDGX73 y [PUBLICACION.md](PUBLICACION.md) describe el flujo (`origin` y `upstream`) | Local + Usuario | hecho (2026-12-23): repositorio creado por el usuario; `main` se sube con el historial del original. Falta SEC-4 en este repositorio |
+| RL-1 | Soporte de RecompLauncher: `recomplauncher.json`, `--prepare`/`--play` en los dos lanzadores, sin actualizaciones propias con `RECOMPLAUNCHER=1` ([RECOMPLAUNCHER.md](RECOMPLAUNCHER.md)) | Local + Usuario | hecho (pendiente de verificar): falta publicar la 0.9.1, darla de alta en recomplauncher.com y probarla desde RecompLauncher |
 
 ## P1 — Infraestructura de desarrollo y pruebas
 

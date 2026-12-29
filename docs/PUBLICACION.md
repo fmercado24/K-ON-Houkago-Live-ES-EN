@@ -52,6 +52,15 @@ La 0.9.0 se empaquetó con `tools/make_release.py` desde WSL:
    `vX.Y.Z` sobre `main`, sin borrador ni pre-release (el actualizador
    ignora ambas), con los cuatro archivos y las notas.
 
+Los dos scripts de empaquetado copian `recomplauncher.json` arriba de cada
+paquete ([RECOMPLAUNCHER.md](RECOMPLAUNCHER.md)). RecompLauncher toma de la
+release el `-windows.zip` y el `-linux-x86_64.tar.gz`: no cambies esos
+nombres. Al darla de alta en su catálogo conviene fijar esos dos patrones,
+para que nunca tome el `-actualizacion.zip`, que no trae el compilador.
+Antes de publicar, probar en el paquete descomprimido
+`--prepare --game=<ISO>` (líneas `progress`), otra vez `--prepare`
+(`progress 1 Already built`) y `--play`.
+
 Cinco archivos de terceros del paquete (cabeceras de MinGW y `std/c.zig` de
 zig, `avformat-62.dll`) tienen excepciones fijadas por SHA-256 en
 `tools/audit_allowlist.json`: el nombre de una empresa que aparece en ellos
