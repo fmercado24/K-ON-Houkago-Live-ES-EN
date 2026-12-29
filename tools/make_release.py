@@ -18,6 +18,8 @@ Package contents:
   K-On Houkago Live Recompiled.exe   the only program to open (installs, builds, plays)
   LEEME.txt / README.txt
   manifest.json                       version and toolchain identity (updater)
+  recomplauncher.json                 how RecompLauncher sets up and starts the game
+                                      (copied from the repository root; docs/RECOMPLAUNCHER.md)
   novedades.md                        release notes copied from docs/RELEASE_<version>.md
   recomp/                             toolkit to build the game from the ISO:
     psp_recomp.exe, patches/*.py, include/ (PSPRecomp, MIT), lib/*.a (the port),
@@ -175,7 +177,8 @@ def check_output(path: Path) -> None:
     reject_link(path, info)
     if not stat.S_ISDIR(info.st_mode):
         raise ValueError(f'Not a package directory: {path}')
-    allowed = {f'{NAME}.exe', 'LEEME.txt', 'novedades.md', 'manifest.json', 'config', 'recomp', 'tools', 'third_party'}
+    allowed = {f'{NAME}.exe', 'LEEME.txt', 'novedades.md', 'manifest.json', 'recomplauncher.json', 'config', 'recomp',
+               'tools', 'third_party'}
     pending = [path]
     while pending:
         folder = pending.pop()
@@ -295,6 +298,8 @@ def build_package(a, staging: Path):
     shutil.copy2(ROOT / f'docs/RELEASE_{ver}.md', out / 'novedades.md')
     manifest = {'version': ver, 'toolchain': f'zig {ZIG_VERSION}; python {PYTHON_VERSION}'}
     (out / 'manifest.json').write_text(json.dumps(manifest, indent=2), encoding='utf-8')
+    # At the top of both zips, next to the program (docs/RECOMPLAUNCHER.md).
+    shutil.copy2(ROOT / 'recomplauncher.json', out / 'recomplauncher.json')
     audited = [out]
     if not a.no_zip:
         stem = f'K-On.Houkago.Live.Recompiled-v{ver}'

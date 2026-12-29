@@ -14,6 +14,7 @@ Package contents (plain files only, no links):
   kon-launcher                 the program to open (installs, builds, plays)
   LEEME.txt / README.txt
   manifest.json, novedades.md
+  recomplauncher.json          how RecompLauncher sets up and starts the game
   lib/libSDL3.so.0             SDL3 (zlib licence) and SDL3-LICENSE.txt
   recomp/                      toolkit to build the game from the ISO:
     psp_recomp, include/ (PSPRecomp, MIT), lib/*.a (the port), patches/,
@@ -51,8 +52,8 @@ FFMPEG_SOURCE = make_release.FFMPEG_SOURCE
 FFMPEG_LIBRARIES = ('libavutil.so.60', 'libavcodec.so.62', 'libavformat.so.62', 'libswresample.so.6')
 PSPDECRYPT_SOURCE = 'https://github.com/John-K/pspdecrypt/tree/1.0'
 SDL_SOURCE = 'https://github.com/libsdl-org/SDL/tree/release-3.4.22'
-TOP_LEVEL = {'kon-launcher', 'LEEME.txt', 'README.txt', 'novedades.md', 'manifest.json', 'config', 'recomp',
-             'tools', 'third_party', 'lib', 'assets'}
+TOP_LEVEL = {'kon-launcher', 'LEEME.txt', 'README.txt', 'novedades.md', 'manifest.json', 'recomplauncher.json',
+             'config', 'recomp', 'tools', 'third_party', 'lib', 'assets'}
 
 LEEME = '''K-On! Houkago Live!! Recompiled {version} (Linux x86_64)
 
@@ -289,6 +290,8 @@ def build_package(staging: Path, make_archive: bool) -> None:
     copy_file(ROOT / f'docs/RELEASE_{ver}.md', out / 'novedades.md')
     manifest = {'version': ver, 'platform': 'linux-x86_64', 'toolchain': f'zig {ZIG_VERSION}; python system'}
     (out / 'manifest.json').write_text(json.dumps(manifest, indent=2), encoding='utf-8')
+    # At the top of the archive, next to the program (docs/RECOMPLAUNCHER.md).
+    copy_file(ROOT / 'recomplauncher.json', out / 'recomplauncher.json')
 
     audited = [out]
     if make_archive:
