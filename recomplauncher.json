@@ -1,0 +1,126 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "K-On! Houkago Live!! Recompiled (ES/EN)",
+  "repo": "fmercado24/K-ON-Houkago-Live-ES-EN",
+  "inputs": [
+    {
+      "id": "game",
+      "role": "game",
+      "label": "Your K-On! Houkago Live!! PSP disc image (ULJM-05709, Japan), .iso or .cso",
+      "help": "The Japanese disc gives you the game in Japanese, English and Spanish: the translations are made on your PC from it. A disc with the English fan patch also works, in English only.",
+      "formats": [{ "type": "file", "extensions": ["iso", "cso"] }],
+      "dumps": [{ "name": "Japan", "size": 1756659712, "crc32": "2f89d4e5" }]
+    }
+  ],
+  "prepare": {
+    "program": ["K-On Houkago Live Recompiled.exe", "kon-launcher"],
+    "args": ["--prepare", "--game={input:game}"],
+    "label": "Building the game for your PC (a few minutes the first time)",
+    "done": ["{install}/recomp_cache/prepared.txt"],
+    "keeps_copy": true
+  },
+  "start": {
+    "program": ["K-On Houkago Live Recompiled.exe", "kon-launcher"],
+    "args": ["--play"],
+    "opens": "game"
+  },
+  "config": [
+    {
+      "format": "ini",
+      "file": [{ "path": "{install}/config/settings.ini" }]
+    }
+  ],
+  "settings": [
+    {
+      "id": "game_language",
+      "label": "Game language",
+      "help": "The language of the game's own text: menus, dialogue and pictures with text. Japanese and Spanish need the Japanese disc. The F1 menu in the game changes it too.",
+      "choices": [
+        { "label": "Japanese", "set": { "language": "ja" } },
+        { "label": "English", "set": { "language": "en" } },
+        { "label": "Spanish", "set": { "language": "es" } }
+      ],
+      "defaults": { "language": "en" }
+    },
+    {
+      "id": "interface_language",
+      "label": "Interface language",
+      "help": "The language of the port's own menus (F1) and messages. Until you pick one, it follows your system's language.",
+      "choices": [
+        { "label": "English", "set": { "ui_language": "en" } },
+        { "label": "Spanish", "set": { "ui_language": "es" } }
+      ]
+    },
+    {
+      "id": "frame_rate",
+      "label": "Frame rate",
+      "help": "The game always runs at its own speed; more frames only make it smoother. Automatic picks the frame rate and resolution your PC keeps up with, on Windows with Vulkan; elsewhere it stays at 30.",
+      "choices": [
+        { "label": "Automatic", "set": { "video_auto": "1" } },
+        { "label": "30 (original)", "set": { "video_auto": "0", "logic_fps": "30" } },
+        { "label": "60", "set": { "video_auto": "0", "logic_fps": "60" } },
+        { "label": "120", "set": { "video_auto": "0", "logic_fps": "120" } },
+        { "label": "165", "set": { "video_auto": "0", "logic_fps": "165" } }
+      ],
+      "defaults": { "video_auto": "1" }
+    },
+    {
+      "id": "window",
+      "label": "Window",
+      "help": "F11 or Alt+Enter switches it while you play.",
+      "choices": [
+        { "label": "Windowed", "set": { "fullscreen": "0" } },
+        { "label": "Fullscreen", "set": { "fullscreen": "1" } }
+      ],
+      "defaults": { "fullscreen": "0" }
+    },
+    {
+      "id": "show_fps",
+      "label": "Show FPS",
+      "help": "The frame rate in a corner of the game. Its place and size are in the F1 menu.",
+      "choices": [
+        { "label": "On", "set": { "show_fps": "1" } },
+        { "label": "Off", "set": { "show_fps": "0" } }
+      ],
+      "defaults": { "show_fps": "1" }
+    }
+  ],
+  "saves": ["{install}/userdata/ms0/PSP/SAVEDATA"],
+  "folders": {
+    "game": [{ "path": "{install}/analysis/extracted" }],
+    "logs": [{ "path": "{install}/analysis" }],
+    "mods": [{ "path": "{install}/mods" }]
+  },
+  "actions": [
+    {
+      "id": "mods",
+      "label": "Open Mods Folder",
+      "help": "Each mod is a folder of its own here: replacement textures and disc files.",
+      "open": "mods"
+    }
+  ],
+  "exit_codes": {
+    "0": "ok",
+    "2": "ok",
+    "20": "The game isn't set up for this version yet. Set it up again on the game's page."
+  },
+  "system": {
+    "windows": {
+      "version": "10",
+      "minimum": {
+        "os": "Windows 10 or 11, 64-bit",
+        "gpu": "A graphics card with Vulkan",
+        "storage": "About 4 GB"
+      }
+    },
+    "linux": {
+      "glibc": "2.31",
+      "minimum": {
+        "os": "glibc 2.31 or newer (Ubuntu 20.04, Debian 11, Fedora 32, SteamOS 3 or newer), X11 or Wayland",
+        "storage": "About 4 GB"
+      }
+    },
+    "notes": "Linux also needs Python 3.8 or newer and OpenSSL 3. Online play and the Vulkan renderer are only on Windows for now."
+  }
+}
