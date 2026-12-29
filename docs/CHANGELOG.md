@@ -3,7 +3,7 @@
 Cambios de cada versión publicada. El estado comprobado y sus evidencias están
 en [ROADMAP.md](ROADMAP.md).
 
-## Sin publicar
+## [0.9.2](RELEASE_0.9.2.md) — preparada el 29 de diciembre de 2026
 
 - Notas sincronizadas con la música que se oye (Windows y Linux; sección 14
   de [ROADMAP.md](ROADMAP.md)). Antes la partitura iba unos 110–140 ms por
@@ -28,6 +28,7 @@ en [ROADMAP.md](ROADMAP.md).
   español e inglés.
 - El escenario y la cámara de las canciones se mueven en cada fotograma a
   más de 30 FPS; antes avanzaban a 30 Hz y los fondos «tiritaban».
+- Solo Windows y Linux; Android sigue en la 0.9.0.
 
 ## [0.9.1](RELEASE_0.9.1.md) — preparada el 28 de diciembre de 2026
 
