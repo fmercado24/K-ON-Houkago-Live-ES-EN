@@ -3,6 +3,19 @@
 Cambios de cada versión publicada. El estado comprobado y sus evidencias están
 en [ROADMAP.md](ROADMAP.md).
 
+## [0.9.1](RELEASE_0.9.1.md) — preparada el 28 de diciembre de 2026
+
+- Soporte de RecompLauncher ([RECOMPLAUNCHER.md](RECOMPLAUNCHER.md)):
+  `recomplauncher.json` en la raíz y arriba de cada paquete, y las opciones
+  `--prepare [--game=<imagen>]` y `--play` en los lanzadores de Windows y
+  Linux. Con `RECOMPLAUNCHER=1` el lanzador no busca actualizaciones
+  propias.
+- Windows: el lanzador se enlaza como programa de ventana (zig no aplicaba
+  `-mwindows`) y ya no abre una consola.
+- Linux: elegir los FPS en el menú F1 sin calidad automática guarda
+  `video_auto=0`; antes un `video_auto=1` anterior devolvía el juego a
+  30 FPS al abrirlo de nuevo.
+
 ## [0.9.0](RELEASE_0.9.0.md) — 26 de diciembre de 2026
 
 Primera release de la versión en español e inglés
