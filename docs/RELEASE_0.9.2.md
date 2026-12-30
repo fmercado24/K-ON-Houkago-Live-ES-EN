@@ -2,8 +2,8 @@
 
 Notes now follow the music you hear, online play no longer hangs at high
 frame rates, the Link! user name box is in your language, the stage no
-longer jitters above 30 FPS, and the Linux version works on older
-distributions.
+longer jitters above 30 FPS, the Linux version works on older
+distributions, and setting up survives a compiler crash.
 
 ### Changes
 
@@ -31,6 +31,13 @@ distributions.
   what it needs. With Python 3.8 or 3.9 the Spanish and English
   translations could not be made either; now they can. OpenSSL is no longer
   needed; Python 3.8 or newer still is.
+- **Setting up keeps going after a compiler crash.** On a SteamOS handheld,
+  setting up stopped at «Compilation failed» when the compiler crashed
+  while several parts of the game were compiling at once. Now the parts
+  left are compiled again one at a time, and only a part that fails twice
+  in a row stops it. `recomp_cache/compilacion.log` also records the
+  processor, the free memory and the drive the game is on, to help with
+  reports.
 
 ### Known limits
 
@@ -52,8 +59,9 @@ distributions.
 
 Las notas van con la música que se oye, el juego online ya no se cuelga a
 FPS altos, el cuadro del nombre de usuario de ¡Conectar! sale en tu idioma,
-el escenario ya no tiembla a más de 30 FPS y la versión de Linux funciona en
-distribuciones más antiguas.
+el escenario ya no tiembla a más de 30 FPS, la versión de Linux funciona en
+distribuciones más antiguas y la preparación aguanta un fallo del
+compilador.
 
 ### Novedades
 
@@ -84,6 +92,14 @@ distribuciones más antiguas.
   traen. Ahora lleva dentro lo que necesita. Con Python 3.8 o 3.9 tampoco
   se podían crear las traducciones al español y al inglés; ahora sí. Ya no
   hace falta OpenSSL; Python 3.8 o posterior, sí.
+- **La preparación sigue tras un fallo del compilador.** En una consola
+  portátil con SteamOS, la preparación se paraba en «La compilación ha
+  fallado» cuando el compilador se cerraba de golpe con varias partes del
+  juego compilándose a la vez. Ahora las partes que faltan se vuelven a
+  compilar de una en una, y solo la detiene una parte que falla dos veces
+  seguidas. `recomp_cache/compilacion.log` anota además el procesador, la
+  memoria libre y la unidad donde está el juego, para ayudar con los
+  informes.
 
 ### Limitaciones conocidas
 

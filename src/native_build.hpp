@@ -12,11 +12,15 @@
 #else
 #include "native_sha256.hpp"
 #include <cstdlib>
+#include <sys/statvfs.h>
+#include <sys/utsname.h>
+#include <sys/vfs.h>
 #include <unistd.h>
 #endif
 #include <algorithm>
 #include <atomic>
 #include <cstdint>
+#include <cstdio>
 #include <cstring>
 #include <filesystem>
 #include <exception>
@@ -205,6 +209,79 @@ inline std::uint64_t available_memory(){
 #endif
 }
 
+inline void append_text(const std::filesystem::path& path, const std::string& text) {
+    std::ofstream out(path, std::ios::binary | std::ios::app);
+    out << text;
+}
+
+inline std::string gibibytes(std::uint64_t bytes) {
+    char text[32];
+    std::snprintf(text, sizeof text, "%.1f GiB", double(bytes) / double(1ull << 30));
+    return text;
+}
+
+#ifndef _WIN32
+// The file system holding the game folder, by the magic numbers of
+// <linux/magic.h>: an SD card or a shared drive is often not ext4.
+inline std::string filesystem_name(unsigned long magic) {
+    switch (magic) {
+    case 0xEF53: return "ext4";
+    case 0x9123683E: return "btrfs";
+    case 0x58465342: return "xfs";
+    case 0xF2F52010: return "f2fs";
+    case 0x2011BAB0: return "exfat";
+    case 0x7366746E: return "ntfs3";
+    case 0x5346544E: return "ntfs";
+    case 0x65735546: return "fuse";
+    case 0x4D44: return "vfat";
+    case 0x01021994: return "tmpfs";
+    case 0x794C7630: return "overlayfs";
+    case 0x01021997: return "9p";
+    case 0x6969: return "nfs";
+    case 0xFE534D42: return "smb2";
+    case 0xFF534D42: return "cifs";
+    default: break;
+    }
+    char text[24];
+    std::snprintf(text, sizeof text, "0x%lx", magic);
+    return text;
+}
+
+inline std::string cpu_model() {
+    std::ifstream cpuinfo("/proc/cpuinfo");
+    std::string line;
+    while (std::getline(cpuinfo, line)) {
+        if (line.rfind("model name", 0) != 0) continue;
+        const auto colon = line.find(':');
+        if (colon == std::string::npos) break;
+        return line.substr(line.find_first_not_of(' ', colon + 1));
+    }
+    return "unknown";
+}
+#endif
+
+// One line of compilacion.log on the machine the compilers run on, so that a
+// log sent with a report says what crashed where.
+inline std::string build_machine_summary(unsigned workers, const std::filesystem::path& folder) {
+    std::string line = "[build] threads=" + std::to_string(std::thread::hardware_concurrency());
+    line += " free_memory=" + gibibytes(available_memory());
+    line += " compilers=" + std::to_string(workers);
+#ifndef _WIN32
+    line += " cpu=\"" + cpu_model() + "\"";
+    utsname system{};
+    if (uname(&system) == 0) line += std::string(" kernel=") + system.release;
+    struct statfs filesystem{};
+    if (statfs(folder.c_str(), &filesystem) == 0) line += " folder_fs=" + filesystem_name(static_cast<unsigned long>(filesystem.f_type));
+    struct statvfs space{};
+    if (statvfs(folder.c_str(), &space) == 0) line += " folder_free=" + gibibytes(std::uint64_t(space.f_bavail) * space.f_frsize);
+#else
+    std::error_code error;
+    const auto space = std::filesystem::space(folder, error);
+    if (!error) line += " folder_free=" + gibibytes(space.available);
+#endif
+    return line + "\n";
+}
+
 struct GameBuild {
     using BuildProgress = std::function<void(const std::string& phase,unsigned percent)>;
     std::filesystem::path root;
@@ -372,24 +449,63 @@ private:
         }else{
             if(progress)progress(std::string(kon::tr("Compilando el juego (","Compiling the game ("))+"0 / "+std::to_string(todo.size())+")...",26);
             else std::cout<<"  "<<kon::tr("Compilando el juego (","Compiling the game (")<<todo.size()<<kon::tr(" partes; la primera vez tarda varios minutos)...\n"," parts; the first time takes several minutes)...\n")<<std::flush;
-            std::atomic<std::size_t> next=0,done=0;std::atomic<bool> failed=false;std::mutex print;
-            const unsigned workers=native_build_workers(std::thread::hardware_concurrency(),todo.size(),available_memory());
-            run_build_workers(workers,failed,[&]{
-                for(std::size_t i;!failed && (i=next++)<todo.size();){
-                    const auto& job=todo[i];std::filesystem::remove(job.key_file);
-                    Command command(kit()/"zig"/kZigProgram);
-                    command.arg("c++").args(flags).path("-I",corpus).arg("-isystem").path(kit()/"include").arg("-c").path(job.source).arg("-o").path(job.object);
-                    if(run_command(command,root,log())){failed=true;break;}
-                    write_text(job.key_file,job.key);
-                    const auto n=++done;std::lock_guard lock(print);
-                    if(progress){
-                        const unsigned pct=26u+unsigned((n*66u)/todo.size());
-                        progress(std::string(kon::tr("Compilando el juego (","Compiling the game ("))+std::to_string(n)+" / "+std::to_string(todo.size())+")...",pct);
-                    }else std::cout<<"\r  "<<n*100/todo.size()<<" %   "<<std::flush;
+            std::atomic<std::size_t> done = 0;
+            std::mutex print;
+            // One part, tried up to `attempts` times; true when it compiled.
+            const auto compile_job = [&](const Job& job, unsigned attempts) {
+                std::filesystem::remove(job.key_file);
+                Command command(kit() / "zig" / kZigProgram);
+                command.arg("c++").args(flags).path("-I", corpus).arg("-isystem").path(kit() / "include");
+                command.arg("-c").path(job.source).arg("-o").path(job.object);
+                for (unsigned attempt = 1; attempt <= attempts; ++attempt) {
+                    const int code = run_command(command, root, log());
+                    if (code == 0) return true;
+                    std::lock_guard lock(print);
+                    append_text(log(), "[build] " + job.source.stem().string() + " failed with exit code " + std::to_string(code) + "\n");
                 }
-            });
-            if(!progress)std::cout<<"\n";
-            if(failed)throw std::runtime_error(build_error("La compilación ha fallado","Compilation failed"));
+                return false;
+            };
+            // Compiles the jobs with this many compilers at once; false when a part failed.
+            const auto compile_jobs = [&](const std::vector<Job>& jobs, unsigned count, unsigned attempts) {
+                std::atomic<std::size_t> next = 0;
+                std::atomic<bool> failed = false;
+                run_build_workers(count, failed, [&] {
+                    for (std::size_t i; !failed && (i = next++) < jobs.size();) {
+                        const auto& job = jobs[i];
+                        if (!compile_job(job, attempts)) {
+                            failed = true;
+                            break;
+                        }
+                        std::lock_guard lock(print);
+                        write_text(job.key_file, job.key);
+                        const auto n = ++done;
+                        if (progress) {
+                            const unsigned pct = 26u + unsigned((n * 66u) / todo.size());
+                            progress(std::string(kon::tr("Compilando el juego (", "Compiling the game (")) + std::to_string(n) + " / " + std::to_string(todo.size()) + ")...", pct);
+                        } else {
+                            std::cout << "\r  " << n * 100 / todo.size() << " %   " << std::flush;
+                        }
+                    }
+                });
+                return !failed;
+            };
+            const unsigned workers = native_build_workers(std::thread::hardware_concurrency(), todo.size(), available_memory());
+            append_text(log(), build_machine_summary(workers, root));
+            bool compiled = compile_jobs(todo, workers, 1);
+            if (!compiled) {
+                // A compiler that crashes with several running at once (a
+                // handheld at full load, a slow SD card) often works alone:
+                // what is left is compiled one part at a time, and only a part
+                // that fails twice in a row stops the build.
+                std::vector<Job> rest;
+                for (const auto& job : todo) {
+                    if (read_text_or_empty(job.key_file) != job.key) rest.push_back(job);
+                }
+                append_text(log(), "[build] parts left: " + std::to_string(rest.size()) + ", trying them again one at a time\n");
+                compiled = compile_jobs(rest, 1, 2);
+            }
+            if (!progress) std::cout << "\n";
+            if (!compiled) throw std::runtime_error(build_error("La compilación ha fallado", "Compilation failed"));
         }
         std::vector<std::filesystem::path> objects;for(const auto& j:all)objects.push_back(j.object);
         return objects;

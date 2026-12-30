@@ -34,6 +34,17 @@ en [ROADMAP.md](ROADMAP.md).
   Linux Mint 20 no traen; antes la preparación se paraba al descifrar el
   EBOOT (código 127). Las traducciones se crean también con Python 3.8 y
   3.9 (`Path.write_text(newline=)` es de 3.10).
+- Preparación: un fallo del compilador ya no la detiene a la primera
+  (sección 16 de [ROADMAP.md](ROADMAP.md)). Informe de RecompLauncher desde
+  SteamOS (Ryzen Z2 Extreme, juego en una tarjeta SD): con la 0.9.1, el clang
+  de zig se cerró con el código 139 (SIGSEGV) en las 8 partes que compilaba
+  a la vez. Ahora, si una parte falla, las que faltan se compilan de una en
+  una, y solo para la preparación una parte que falla dos veces seguidas.
+  `compilacion.log` anota los hilos, la memoria libre, los compiladores a la
+  vez, el procesador, el núcleo, el sistema de archivos y el espacio libre
+  de la carpeta del juego, y cada parte que falla con su código de salida.
+  La causa no se ha reproducido: en este PC (Intel, sin AVX-512) esas partes
+  compilan con 230 MB de memoria y con 512 KB de pila.
 - Solo Windows y Linux; Android sigue en la 0.9.0.
 
 ## [0.9.1](RELEASE_0.9.1.md) — preparada el 28 de diciembre de 2026
