@@ -121,6 +121,6 @@
         "storage": "About 4 GB"
       }
     },
-    "notes": "Linux also needs Python 3.8 or newer and OpenSSL 3. Online play and the Vulkan renderer are only on Windows for now."
+    "notes": "Linux also needs Python 3.8 or newer. Online play and the Vulkan renderer are only on Windows for now."
   }
 }

@@ -1,8 +1,9 @@
 ## English
 
 Notes now follow the music you hear, online play no longer hangs at high
-frame rates, the Link! user name box is in your language, and the stage no
-longer jitters above 30 FPS.
+frame rates, the Link! user name box is in your language, the stage no
+longer jitters above 30 FPS, and the Linux version works on older
+distributions.
 
 ### Changes
 
@@ -23,6 +24,13 @@ longer jitters above 30 FPS.
 - **The stage moves smoothly above 30 FPS.** In songs, the band, the stage
   and the camera moved 30 times a second while the rest of the picture moved
   every frame, so the backgrounds jittered. They now move every frame.
+- **Linux: older distributions.** On Ubuntu 20.04, Debian 11, Linux Mint 20
+  and other distributions from before 2022, setting the game up stopped at
+  «pspdecrypt failed to decrypt EBOOT.BIN (code 127)»: the tool that
+  decrypts the disc needed OpenSSL 3, which they don't have. It now carries
+  what it needs. With Python 3.8 or 3.9 the Spanish and English
+  translations could not be made either; now they can. OpenSSL is no longer
+  needed; Python 3.8 or newer still is.
 
 ### Known limits
 
@@ -43,8 +51,9 @@ longer jitters above 30 FPS.
 ## Español
 
 Las notas van con la música que se oye, el juego online ya no se cuelga a
-FPS altos, el cuadro del nombre de usuario de ¡Conectar! sale en tu idioma y
-el escenario ya no tiembla a más de 30 FPS.
+FPS altos, el cuadro del nombre de usuario de ¡Conectar! sale en tu idioma,
+el escenario ya no tiembla a más de 30 FPS y la versión de Linux funciona en
+distribuciones más antiguas.
 
 ### Novedades
 
@@ -68,6 +77,13 @@ el escenario ya no tiembla a más de 30 FPS.
   grupo, el escenario y la cámara se movían 30 veces por segundo mientras el
   resto de la imagen lo hacía en cada fotograma, y los fondos temblaban.
   Ahora se mueven en cada fotograma.
+- **Linux: distribuciones más antiguas.** En Ubuntu 20.04, Debian 11, Linux
+  Mint 20 y otras distribuciones anteriores a 2022, la preparación se paraba
+  en «pspdecrypt falló al descifrar EBOOT.BIN (código 127)»: la herramienta
+  que descifra el disco necesitaba OpenSSL 3, que esas distribuciones no
+  traen. Ahora lleva dentro lo que necesita. Con Python 3.8 o 3.9 tampoco
+  se podían crear las traducciones al español y al inglés; ahora sí. Ya no
+  hace falta OpenSSL; Python 3.8 o posterior, sí.
 
 ### Limitaciones conocidas
 

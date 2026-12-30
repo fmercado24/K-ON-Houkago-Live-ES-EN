@@ -28,6 +28,12 @@ en [ROADMAP.md](ROADMAP.md).
   español e inglés.
 - El escenario y la cámara de las canciones se mueven en cada fotograma a
   más de 30 FPS; antes avanzaban a 30 Hz y los fondos «tiritaban».
+- Linux en distribuciones anteriores a 2022 (sección 16 de
+  [ROADMAP.md](ROADMAP.md)): `pspdecrypt` lleva dentro el DES de OpenSSL
+  3.5.10 y ya no necesita `libcrypto.so.3`, que Ubuntu 20.04, Debian 11 o
+  Linux Mint 20 no traen; antes la preparación se paraba al descifrar el
+  EBOOT (código 127). Las traducciones se crean también con Python 3.8 y
+  3.9 (`Path.write_text(newline=)` es de 3.10).
 - Solo Windows y Linux; Android sigue en la 0.9.0.
 
 ## [0.9.1](RELEASE_0.9.1.md) — preparada el 28 de diciembre de 2026

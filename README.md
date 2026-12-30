@@ -143,8 +143,8 @@ Requisitos: Windows 10 u 11 de 64 bits, una GPU con Vulkan y unos 4 GB libres.
    menú con el idioma de la interfaz y del juego, FPS y pantalla completa.
 
 Requisitos: glibc 2.31 o posterior (Ubuntu 20.04, Debian 11, Fedora 32,
-SteamOS 3 o más nuevos), X11 o Wayland, Python 3.8 o posterior, OpenSSL 3 y
-unos 4 GB libres. El juego online, el renderer Vulkan y las actualizaciones
+SteamOS 3 o más nuevos), X11 o Wayland, Python 3.8 o posterior y unos 4 GB
+libres. El juego online, el renderer Vulkan y las actualizaciones
 automáticas todavía son solo de Windows. Detalles y compilación en
 [docs/LINUX.md](docs/LINUX.md).
 

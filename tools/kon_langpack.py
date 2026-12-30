@@ -192,7 +192,9 @@ def build(std: Path, lang: str, translation: Path, out: Path, report_path: Path 
                            for n, codes in kt.kks_parse(data, kt.kks_row_size(name))[FIRST_ROW:]
                            for line in codes[:n] for c in line if c}
         lines = exe.build(exe_texts, report)
-        patch_file.write_text('\n'.join(lines) + '\n', encoding='ascii', newline='\n')
+        # open(): Path.write_text has no newline argument before Python 3.10.
+        with open(patch_file, 'w', encoding='ascii', newline='\n') as f:
+            f.write('\n'.join(lines) + '\n')
         log(f'{lang}: executable text: {report["exe_strings"]} strings, {report["exe_codes_keyed"]} codes keyed, '
             f'{len(report["exe_missing"])} not found, {len(report["exe_too_long"])} too long')
     elif patch_file.exists():

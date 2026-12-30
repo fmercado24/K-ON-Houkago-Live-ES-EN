@@ -19,7 +19,8 @@ Package contents (plain files only, no links):
   recomp/                      toolkit to build the game from the ISO:
     psp_recomp, include/ (PSPRecomp, MIT), lib/*.a (the port), patches/,
     langpack/, zig/ (compiler, MIT), kit_id.txt
-  tools/pspdecrypt             decrypts the disc's EBOOT (GPLv3), with its licence
+  tools/pspdecrypt             decrypts the disc's EBOOT (GPLv3), with its licence and
+                               that of the OpenSSL code inside it (Apache 2.0)
   third_party/ffmpeg/lib/      FFmpeg libraries (LGPL 2.1+), licence and source
   assets/fonts/                DejaVu Sans (menu and launcher text) and its licence
   assets/icon.png              window icon
@@ -51,6 +52,7 @@ FFMPEG_COMMIT = make_release.FFMPEG_COMMIT
 FFMPEG_SOURCE = make_release.FFMPEG_SOURCE
 FFMPEG_LIBRARIES = ('libavutil.so.60', 'libavcodec.so.62', 'libavformat.so.62', 'libswresample.so.6')
 PSPDECRYPT_SOURCE = 'https://github.com/John-K/pspdecrypt/tree/1.0'
+OPENSSL_SOURCE = 'https://github.com/openssl/openssl/tree/openssl-3.5.10'
 SDL_SOURCE = 'https://github.com/libsdl-org/SDL/tree/release-3.4.22'
 TOP_LEVEL = {'kon-launcher', 'LEEME.txt', 'README.txt', 'novedades.md', 'manifest.json', 'recomplauncher.json',
              'config', 'recomp', 'tools', 'third_party', 'lib', 'assets'}
@@ -65,8 +67,7 @@ REQUISITOS
   Fedora 32, SteamOS 3 o mas nuevos), con X11 o Wayland.
 - Python 3.8 o posterior (casi todas las distribuciones lo traen; si no:
   sudo apt install python3, sudo dnf install python3, sudo pacman -S python).
-- OpenSSL 3 y zlib (libcrypto.so.3 y libz.so.1), presentes en todas las
-  distribuciones de los ultimos anos.
+- zlib (libz.so.1), presente en todas las distribuciones.
 - Unos 3-4 GB libres tras instalar.
 
 INSTALAR Y JUGAR
@@ -123,6 +124,8 @@ LICENCIAS
 recomp/zig: MIT. recomp/include: PSPRecomp (MIT).
 lib/libSDL3.so.0: zlib (lib/SDL3-LICENSE.txt). Fuente: {sdl_source}
 tools/pspdecrypt: GPLv3 (tools/pspdecrypt-LICENSE.txt). Fuente: {pspdecrypt_source}
+Lleva dentro codigo de OpenSSL 3.5.10: Apache 2.0
+(tools/pspdecrypt-OpenSSL-LICENSE.txt). Fuente: {openssl_source}
 third_party/ffmpeg: LGPL 2.1 o posterior (third_party/ffmpeg/README.txt).
 Fuente: {ffmpeg_source}
 assets/fonts: DejaVu (assets/fonts/LICENSE).
@@ -137,7 +140,7 @@ PSP ISO. LEEME.txt has the full notes in Spanish; in short:
 
 Requirements: Linux x86_64 with glibc 2.31 or newer (Ubuntu 20.04, Debian 11,
 Fedora 32, SteamOS 3 or later) and X11 or Wayland; Python 3.8 or newer;
-OpenSSL 3 and zlib (libcrypto.so.3, libz.so.1); 3-4 GB of free space.
+zlib (libz.so.1); 3-4 GB of free space.
 
 1. Extract the archive anywhere. Everything stays inside the folder.
 2. Open "kon-launcher" (double click, or ./kon-launcher in a terminal).
@@ -156,7 +159,8 @@ renderer and automatic updates. To update, extract the new version over this
 folder: saves and settings are kept.
 
 Licences: recomp/zig MIT; recomp/include PSPRecomp (MIT); lib/libSDL3.so.0
-zlib ({sdl_source}); tools/pspdecrypt GPLv3 ({pspdecrypt_source});
+zlib ({sdl_source}); tools/pspdecrypt GPLv3 ({pspdecrypt_source}), with
+OpenSSL 3.5.10 code inside, Apache 2.0 ({openssl_source});
 third_party/ffmpeg LGPL 2.1+ ({ffmpeg_source}); assets/fonts DejaVu.
 K-On! and Houkago Live!! belong to their owners; this project is not related
 to them and contains none of the game.
@@ -260,8 +264,11 @@ def build_package(staging: Path, make_archive: bool) -> None:
     readme = (pspdecrypt_source / 'Readme.md').read_text(encoding='utf-8')
     readme += f'\n\nGPLv3 (pspdecrypt-LICENSE.txt). Source code: {PSPDECRYPT_SOURCE} (release 1.0),\n'
     readme += 'built unchanged with zig for x86_64-linux-gnu.2.31 (tools/build_linux_deps.py of this project).\n'
+    readme += f'It is linked with libcrypto from OpenSSL 3.5.10 ({OPENSSL_SOURCE}), Apache 2.0\n'
+    readme += '(pspdecrypt-OpenSSL-LICENSE.txt), so it needs no OpenSSL on the PC.\n'
     (out / 'tools/pspdecrypt-LEEME.md').write_text(readme, encoding='utf-8')
     copy_file(pspdecrypt_source / 'LICENSE.TXT', out / 'tools/pspdecrypt-LICENSE.txt')
+    copy_file(build_linux_deps.unpack('openssl') / 'LICENSE.txt', out / 'tools/pspdecrypt-OpenSSL-LICENSE.txt')
 
     media = out / 'third_party/ffmpeg'
     for lib in FFMPEG_LIBRARIES:
@@ -285,6 +292,7 @@ def build_package(staging: Path, make_archive: bool) -> None:
     (out / 'config').mkdir()
 
     values = {'version': ver, 'sdl_source': SDL_SOURCE, 'pspdecrypt_source': PSPDECRYPT_SOURCE,
+              'openssl_source': OPENSSL_SOURCE,
               'ffmpeg_source': FFMPEG_SOURCE}
     (out / 'LEEME.txt').write_text(LEEME.format(**values), encoding='utf-8')
     (out / 'README.txt').write_text(README.format(**values), encoding='utf-8')

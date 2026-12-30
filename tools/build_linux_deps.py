@@ -10,6 +10,7 @@ for x86_64-linux-gnu.2.31, so the package runs on distributions from 2020 on
   build/linux-deps/prefix/       FFmpeg (LGPL): only the decoders the game uses
   build/linux-deps/sdl3/         SDL3 (zlib licence): X11, Wayland, ALSA and
                                  PulseAudio, each loaded only if present
+  build/linux-deps/openssl/      OpenSSL libcrypto.a (Apache 2.0), static, for pspdecrypt
   build/linux-deps/pspdecrypt/   pspdecrypt 1.0 (GPLv3), decrypts the EBOOT
   build/linux-deps/fonts/        DejaVu Sans (menu and launcher text)
   build/framework-linux-zig/     psp_recomp and libpsprecomp_core.a
@@ -17,18 +18,19 @@ for x86_64-linux-gnu.2.31, so the package runs on distributions from 2020 on
 
 Then tools/make_release_linux.py makes the package.
 
-The build machine needs cmake, ninja, make, pkg-config, nm, wayland-scanner
-and the development headers of X11 (with Xext, Xcursor, Xi, Xfixes, Xrandr,
-Xrender, XScrnSaver, Xtst), xkbcommon, Wayland, libdecor, EGL, ALSA,
-PulseAudio, D-Bus, udev, OpenSSL and zlib. On Debian or Ubuntu:
-  sudo apt install cmake ninja-build make pkg-config libwayland-bin \\
+The build machine needs cmake, ninja, make, perl, pkg-config, nm,
+wayland-scanner and the development headers of X11 (with Xext, Xcursor, Xi,
+Xfixes, Xrandr, Xrender, XScrnSaver, Xtst), xkbcommon, Wayland, libdecor, EGL,
+ALSA, PulseAudio, D-Bus, udev and zlib. On Debian or Ubuntu:
+  sudo apt install cmake ninja-build make perl pkg-config libwayland-bin \\
       libx11-dev libxext-dev libxcursor-dev libxi-dev libxfixes-dev \\
       libxrandr-dev libxrender-dev libxss-dev libxtst-dev libxkbcommon-dev \\
       libwayland-dev libdecor-0-dev libegl-dev libasound2-dev libpulse-dev \\
-      libdbus-1-dev libudev-dev libssl-dev zlib1g-dev
+      libdbus-1-dev libudev-dev zlib1g-dev
 Only headers are used: SDL3 loads those libraries at run time, and pspdecrypt
-links the system's libcrypto.so.3 and libz.so.1, present on every distribution
-the package supports.
+links the system's libz.so.1, present on every distribution. It carries the
+DES code it uses from OpenSSL inside: distributions before 2022 have
+OpenSSL 1.1, without libcrypto.so.3.
 """
 from __future__ import annotations
 
@@ -60,6 +62,9 @@ SOURCES = {
     'sdl3': ('https://github.com/libsdl-org/SDL/archive/refs/tags/release-3.4.22.tar.gz',
              'SDL-release-3.4.22.tar.gz',
              '57f2e10625fcc9190e3393d1c28dc9162e86c72414c50fff679d3e3c3519c349'),
+    'openssl': ('https://github.com/openssl/openssl/releases/download/openssl-3.5.10/openssl-3.5.10.tar.gz',
+                'openssl-3.5.10.tar.gz',
+                '809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03'),
     'pspdecrypt': ('https://github.com/John-K/pspdecrypt/archive/refs/tags/1.0.tar.gz',
                    'pspdecrypt-1.0.tar.gz',
                    '736cfffcbc3858e6e294781f5a329bbe157b4023ff59afe1adfca4df39ffa58b'),
@@ -79,6 +84,13 @@ FFMPEG_OPTIONS = [
     '--disable-x86asm', '--enable-decoder=atrac3,atrac3p,atrac3al,atrac3pal,h264',
     '--enable-parser=h264', '--enable-demuxer=wav,oma', '--enable-protocol=file', '--enable-swresample',
 ]
+
+# OpenSSL for pspdecrypt: libcrypto only, static and in plain C (it uses the
+# DES functions). Nothing of it is looked for on the player's PC.
+OPENSSL_OPTIONS = ['linux-x86_64', 'no-shared', 'no-asm', 'no-tests', 'no-apps', 'no-docs', 'no-module',
+                   'no-engine', 'no-dso', 'no-autoload-config', '--openssldir=/etc/ssl']
+# Written next to pspdecrypt: a pspdecrypt built another way is built again.
+PSPDECRYPT_LINK = 'openssl-3.5.10 static, system libz.so.1'
 
 # What SDL3 may see of the build machine: these headers and, only to read
 # their sonames, these libraries. Never the whole /usr/include, whose glibc
@@ -181,9 +193,10 @@ def wrappers() -> Path:
 
 
 def check_tools() -> None:
-    missing = [tool for tool in ('cmake', 'ninja', 'make', 'pkg-config', 'nm', 'wayland-scanner') if not shutil.which(tool)]
+    tools = ('cmake', 'ninja', 'make', 'perl', 'pkg-config', 'nm', 'wayland-scanner')
+    missing = [tool for tool in tools if not shutil.which(tool)]
     headers = [SYSTEM_INCLUDE / d for d in SDL_HEADER_DIRS] + [SYSTEM_INCLUDE / f for f in SDL_HEADER_FILES]
-    headers += [SYSTEM_INCLUDE / 'openssl/des.h', SYSTEM_INCLUDE / 'zlib.h']
+    headers += [SYSTEM_INCLUDE / 'zlib.h']
     missing += [str(h) for h in headers if not h.exists()]
     if missing:
         raise SystemExit('Missing on this machine: ' + ', '.join(missing) + '\nSee the list at the top of this script.')
@@ -266,28 +279,50 @@ def build_sdl3(force: bool) -> None:
     run(['ninja', '-C', build, 'install'], env=env, log=DEPS / 'sdl3-install.log')
 
 
-def build_pspdecrypt(force: bool) -> None:
+def build_openssl(force: bool, jobs: int) -> Path:
+    """OpenSSL's libcrypto.a and headers (OPENSSL_OPTIONS), built out of its source folder."""
+    out = DEPS / 'openssl'
+    if (out / 'libcrypto.a').exists() and not force:
+        print('OpenSSL: already built')
+        return out
+    source = unpack('openssl')
+    tools = wrappers()
+    shutil.rmtree(out, ignore_errors=True)
+    out.mkdir(parents=True)
+    env = zig_env(DEPS / 'zig-cache')
+    # By name, not by path: OpenSSL keeps its compiler line inside the library.
+    env['PATH'] = f'{tools}{os.pathsep}{env["PATH"]}'
+    env['CC'] = 'zig-cc'
+    env['AR'] = 'zig-ar'
+    env['RANLIB'] = 'zig-ranlib'
+    prefix_maps = [f'-ffile-prefix-map={source}=openssl', f'-ffile-prefix-map={out}=openssl']
+    run(['perl', source / 'Configure', *OPENSSL_OPTIONS, '-g0', *prefix_maps], cwd=out, env=env, log=out / 'configure.log')
+    run(['make', f'-j{jobs}', 'build_generated'], cwd=out, env=env, log=out / 'generated.log')
+    run(['make', f'-j{jobs}', 'libcrypto.a'], cwd=out, env=env, log=out / 'make.log')
+    return out
+
+
+def build_pspdecrypt(force: bool, jobs: int) -> None:
     out = DEPS / 'pspdecrypt'
-    if (out / 'pspdecrypt').exists() and not force:
+    stamp = out / 'linked.txt'
+    built_the_same_way = stamp.is_file() and stamp.read_text(encoding='utf-8') == PSPDECRYPT_LINK
+    if (out / 'pspdecrypt').exists() and built_the_same_way and not force:
         print('pspdecrypt: already built')
         return
+    openssl = build_openssl(force, jobs)
+    openssl_source = unpack('openssl')
     source = unpack('pspdecrypt')
     shutil.rmtree(out, ignore_errors=True)
     objects = out / 'obj'
     objects.mkdir(parents=True)
-    # Private include folders: OpenSSL and zlib only (see sdl_sysroot).
+    # Private include folder for zlib (see sdl_sysroot); OpenSSL's are its own.
     main = out / 'include/main'
-    arch = out / 'include/arch'
     main.mkdir(parents=True)
-    arch.mkdir(parents=True)
-    (main / 'openssl').symlink_to(SYSTEM_INCLUDE / 'openssl')
     (main / 'zlib.h').symlink_to(SYSTEM_INCLUDE / 'zlib.h')
     (main / 'zconf.h').symlink_to(SYSTEM_INCLUDE / 'zconf.h')
-    multiarch = SYSTEM_INCLUDE / 'x86_64-linux-gnu/openssl'
-    if multiarch.is_dir():
-        (arch / 'openssl').symlink_to(multiarch)
-    flags = ['-target', TARGET, '-O2', '-g0', '-isystem', arch, '-isystem', main,
-             f'-ffile-prefix-map={source}=pspdecrypt', '-Wno-deprecated-declarations', '-Wno-deprecated-non-prototype']
+    flags = ['-target', TARGET, '-O2', '-g0', '-isystem', openssl / 'include', '-isystem', openssl_source / 'include',
+             '-isystem', main, f'-ffile-prefix-map={source}=pspdecrypt', '-Wno-deprecated-declarations',
+             '-Wno-deprecated-non-prototype']
     env = zig_env(DEPS / 'zig-cache')
     c_sources = ['libLZR.c', 'kl4e.c', 'syscon_ipl_keys.c'] + sorted(p.relative_to(source).as_posix() for p in (source / 'libkirk').glob('*.c'))
     cpp_sources = ['common.cpp', 'ipl_decrypt.cpp', 'pspdecrypt_lib.cpp', 'PrxDecrypter.cpp', 'pspdecrypt.cpp', 'PsarDecrypter.cpp']
@@ -298,7 +333,8 @@ def build_pspdecrypt(force: bool) -> None:
         run([zig(), compiler, *flags, '-c', source / name, '-o', obj], cwd=source, env=env)
         built.append(obj)
     run([zig(), 'c++', '-target', TARGET, '-s', '-o', out / 'pspdecrypt', *built,
-         SYSTEM_LIB / 'libcrypto.so.3', SYSTEM_LIB / 'libz.so.1', '-Wl,--allow-shlib-undefined'], env=env)
+         openssl / 'libcrypto.a', SYSTEM_LIB / 'libz.so.1', '-Wl,--allow-shlib-undefined'], env=env)
+    stamp.write_text(PSPDECRYPT_LINK, encoding='utf-8')
 
 
 def unpack_fonts(force: bool) -> None:
@@ -360,7 +396,7 @@ def main() -> None:
     unpack_fonts(args.force)
     build_ffmpeg(args.force, args.jobs)
     build_sdl3(args.force)
-    build_pspdecrypt(args.force)
+    build_pspdecrypt(args.force, args.jobs)
     build_framework(args.force)
     build_port(args.force)
     print('Done. Next: python3 tools/make_release_linux.py')

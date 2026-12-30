@@ -391,6 +391,20 @@ los fondos «tiritan».
   - Resultado: la parte de arriba cambia en el 95 % de las capturas, en pasos parecidos, y la imagen es correcta.
 - [ ] Prueba del usuario y de su hermano entre dos PC (U-2), y con el juego a 144 FPS.
 
+### 16. Linux en distribuciones anteriores a 2022 (30 de diciembre) — EN CURSO
+
+Informe que recibió el usuario en RecompLauncher: el juego no corre en
+Linux. Sin más detalles, se probó el paquete en un Ubuntu 20.04 limpio
+(imagen base oficial, con el `python3` de esa versión: 3.8.10; OpenSSL 1.1),
+la distribución más antigua que promete el paquete (glibc 2.31), con
+`bwrap` y sin privilegios, haciendo lo mismo que RecompLauncher:
+`kon-launcher --prepare --game=<ISO>`.
+
+- [x] **`pspdecrypt` sin OpenSSL 3 (LNX-2).** La preparación se paraba en «pspdecrypt failed to decrypt EBOOT.BIN (code 127)»: el programa no arrancaba porque enlazaba `libcrypto.so.3`, que no existe en distribuciones anteriores a 2022 (Ubuntu 20.04, Debian 11, Linux Mint 20, Fedora 32–35). Para el EBOOT, `pspdecrypt` solo usa de OpenSSL el DES. Ahora `tools/build_linux_deps.py` compila `libcrypto.a` de OpenSSL 3.5.10 (LTS, SHA-256 fijada, estática y en C) y la enlaza dentro: `pspdecrypt` solo necesita glibc (símbolos hasta 2.16) y `libz.so.1`. El paquete lleva la licencia de OpenSSL (Apache 2.0) junto a la de `pspdecrypt`.
+- [x] **Traducciones con Python 3.8 y 3.9.** Después, la preparación terminaba pero sin las traducciones al español y al inglés: `kon_langpack.py` usaba `Path.write_text(newline=)`, que es de Python 3.10. Ahora escribe con `open()`. Con Python 3.8 el paquete de español sale idéntico byte a byte al de Python 3.12 (`std.cpk`, parche del ejecutable y 222 texturas). Los parches de FPS y de audio ya funcionaban con 3.8.
+- [x] Resultado: desde el `.tar.gz` recién descomprimido, en ese Ubuntu 20.04 el juego se prepara en 6 min 25 s con las dos traducciones, y con las bibliotecas de X11 de un escritorio se abre en español.
+- [ ] Que quien lo informó lo confirme. Si sigue sin correr, hace falta su mensaje de error, su distribución y si RecompLauncher usó la versión de Linux o la de Windows con Proton.
+
 ---
 
 ## Rendimiento medido (Hotchkiss, entradas sintéticas, copia privada del guardado)
