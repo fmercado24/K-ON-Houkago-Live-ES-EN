@@ -29,6 +29,7 @@
 #include "native_renderer_state.hpp"
 #include "native_video_settings.hpp"
 #include "native_game_menu.hpp"
+#include "native_ps3_hd.hpp"
 #include "native_rhythm_delay.hpp"
 #include "native_auto_video.hpp"
 #include "recomplauncher.hpp"
@@ -3514,6 +3515,11 @@ int main(int argc,char** argv) {
             // apply first, so any user mod still wins over them.
             if(std::error_code ignored;std::filesystem::is_directory(content.selected_base()/"textures",ignored))
                 texture_mods.insert(texture_mods.begin(),kon::ModFolder{"language",content.selected_base(),true});
+            // HD textures from the player's PS3 disc (assets/ps3_hd, tools/kon_ps3_hd.py):
+            // enlarged copies, first so that user mods win over them; the
+            // translated ones win by being the same size.
+            if(kon::ps3_hd_enabled(content.root(),settings_file.empty()?content.root()/"config"/"settings.ini":settings_file))
+                texture_mods.insert(texture_mods.begin(),kon::ModFolder{"ps3_hd",kon::ps3_hd_folder(content.root()),true});
 #ifndef __ANDROID__
             if(const auto* pack=std::getenv("KON_TEXTURE_PACK");pack && *pack)
                 texture_mods.push_back({"external",std::filesystem::path(pack),true});
@@ -3637,6 +3643,8 @@ int main(int argc,char** argv) {
             start.audio_block_ms=kon::audio_block_setting(kon::read_port_setting(file,"audio_block_ms"));
             const auto discord_setting=kon::read_port_setting(file,"discord").value_or("1");
             start.discord=discord_setting!="0" && discord_setting!="off";
+            start.ps3_hd_installed=kon::ps3_hd_installed(content.root());
+            start.hd_textures=kon::read_port_setting(file,kon::kPs3HdKey).value_or("1")!="0";
             kon::GameMenu::instance().set_start(std::move(start));
             kon::GameMenu::instance().rhythm_delay=kon::RhythmInputDelay::parse(kon::read_port_setting(file,"rhythm_delay"));
         }

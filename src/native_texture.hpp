@@ -248,9 +248,13 @@ public:
             const auto hash=texture_hash(entry.decoded,width_,height_);
             dump_decoded_texture(entry.decoded,width_,height_,hash);
             if(const auto replacement=TextureMods::instance().find(hash,width_,height_))entry.decoded=*replacement; // mods/<name>/textures
-            else if(format_<8 && !has_button_glyphs(hash,width_,height_)){
-                entry.pack_key=TextureMods::instance().identify(entry.source,width_,height_,stride_,bits_,
-                    state_.registers[0xB8]&0x0f0fu,pack::Bytes(state_.clut).first(prefix_size),fmt);
+            else if(!has_button_glyphs(hash,width_,height_)){
+                // An enlarged copy by the original pixels (the PS3 HD textures,
+                // tools/kon_ps3_hd.py), else a PPSSPP-style pack.
+                entry.pack_key=TextureMods::instance().enlargement(hash,width_,height_);
+                if(!entry.pack_key.id && format_<8)
+                    entry.pack_key=TextureMods::instance().identify(entry.source,width_,height_,stride_,bits_,
+                        state_.registers[0xB8]&0x0f0fu,pack::Bytes(state_.clut).first(prefix_size),fmt);
             }
             // Glyphs follow the original layout, also on a replaced texture.
             if(has_button_glyphs(hash,width_,height_)){entry.glyph_style=current_glyph_style();apply_button_glyphs(entry.decoded,width_,height_,hash,entry.glyph_style);}

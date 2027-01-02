@@ -4,6 +4,7 @@
 #include "native_iso_reader.hpp"
 #include "native_port_settings.hpp"
 #include "native_process.hpp"
+#include "native_ps3_hd.hpp"
 #include "ui_text.hpp"
 #ifdef _WIN32
 #include <windows.h>
@@ -58,6 +59,58 @@ inline bool installed_content_available(const std::filesystem::path& root){
 }
 using IsoInstallProgress = std::function<void(const std::string& phase,unsigned percent)>;
 
+// Whether an image is the PS3 disc of the HD Ver. (its package holds the game
+// with the HD textures), not a PSP disc.
+inline bool is_ps3_hd_disc(const std::filesystem::path& image){
+    try{
+        DiscImage disc(image);
+        return disc.find("PS3_DISC.SFB") && disc.find("PS3_EXTRA/D000/DATA000.PKG");
+    }catch(const std::exception&){
+        return false;
+    }
+}
+
+// Copies the HD Ver.'s std.cpk out of the PS3 disc (tools/kon-ps3-extract,
+// native_ps3_hd.hpp); the textures are made when the game is prepared.
+// Returns what went wrong, or an empty string; wrong_disc tells a disc that
+// is not that one from any other failure.
+inline std::string install_ps3_disc(const std::filesystem::path& root,const std::filesystem::path& image,bool* wrong_disc=nullptr){
+    if(wrong_disc)*wrong_disc=false;
+#ifndef _WIN32
+    (void)root;(void)image;
+    // They are drawn only by the Vulkan renderer, which Linux does not have yet.
+    return kon::tr("Las texturas HD del disco de PS3 necesitan el renderizador Vulkan, que de momento solo está en Windows.",
+                   "The HD textures of the PS3 disc need the Vulkan renderer, which is only on Windows for now.");
+#else
+    const auto tool=root/"tools"/kPs3ExtractProgram;
+    std::error_code error;
+    if(!std::filesystem::is_regular_file(tool,error)){
+        const std::string where=(std::filesystem::path("tools")/kPs3ExtractProgram).string();
+        return std::string(kon::tr("Falta ",""))+where
+            +kon::tr(" junto al juego. Vuelve a descomprimir el paquete completo."," is missing next to the game. Extract the full package again.");
+    }
+    const auto target=ps3_std_cpk(root);
+    std::filesystem::create_directories(target.parent_path(),error);
+    const auto log=root/"analysis"/"ps3_extract.log";
+    std::filesystem::remove(log,error);
+    Command command(tool);
+    command.path(image).path(target);
+    const int code=run_command(command,root,log);
+    if(code==3){
+        if(wrong_disc)*wrong_disc=true;
+        return kon::tr("Esta imagen no es el disco de PS3 de K-On! Houkago Live!! HD Ver. (o está incompleta).",
+                       "This image is not the PS3 disc of K-On! Houkago Live!! HD Ver. (or it is incomplete).");
+    }
+    if(code!=0 || !std::filesystem::is_regular_file(target,error)){
+        return std::string(kon::tr("No se pudo copiar el disco de PS3 (código ","Could not copy the PS3 disc (code "))
+            +std::to_string(code)+kon::tr("; mira analysis/ps3_extract.log).","; see analysis/ps3_extract.log).");
+    }
+    // A new disc file: the textures are tried again even if they failed before.
+    std::filesystem::remove(root/"recomp_cache"/"ps3_hd_failed.txt",error);
+    return {};
+#endif
+}
+
 inline bool decrypt_eboot_to_elf(const std::filesystem::path& root,
                                  const std::filesystem::path& eboot,
                                  const std::filesystem::path& staged,
@@ -108,8 +161,8 @@ inline std::vector<std::filesystem::path> choose_isos(HWND owner=nullptr){
         + kon::tr(L"Todos los archivos",L"All files") + L'\0'
         + L"*.*" + L'\0' + L'\0';
     const std::wstring title = kon::tr(
-        L"Elige tu ISO/CSO de PSP de K-On! Houkago Live!! (ULJM05709, JP o EN)",
-        L"Choose your K-On! Houkago Live!! PSP ISO/CSO (ULJM05709, JP or EN)");
+        L"Elige tu ISO/CSO de PSP de K-On! Houkago Live!! (ULJM05709, JP o EN) o el disco de PS3 de la versión HD (texturas HD)",
+        L"Choose your K-On! Houkago Live!! PSP ISO/CSO (ULJM05709, JP or EN) or the PS3 disc of the HD version (HD textures)");
     std::vector<wchar_t> buffer(32768,L'\0');OPENFILENAMEW o{};o.lStructSize=sizeof o;
     o.hwndOwner=owner;
     o.lpstrFilter=filter.c_str();o.lpstrFile=buffer.data();o.nMaxFile=DWORD(buffer.size());
@@ -147,6 +200,22 @@ inline int install_from_isos(std::filesystem::path root,std::vector<std::filesys
                 " Pass the path of your ULJM05709 PSP ISO/CSO to the launcher.\n");
 #endif
             return 1;
+        }
+        // The PS3 disc of the HD Ver. brings HD textures, not the game.
+        bool ps3_added=false;
+        for(auto it=isos.begin();it!=isos.end();){
+            if(!is_ps3_hd_disc(*it)){++it;continue;}
+            report(kon::tr("Copiando el disco de PS3 (texturas HD)...","Copying the PS3 disc (HD textures)..."),5);
+            if(const auto problem=install_ps3_disc(root,*it);!problem.empty())throw std::runtime_error(problem);
+            ps3_added=true;
+            it=isos.erase(it);
+        }
+        if(ps3_added && isos.empty()){
+            if(!installed_content_available(root))
+                throw std::runtime_error(kon::tr("Disco de PS3 guardado. Añade también tu ISO o CSO de PSP (ULJM05709): las texturas HD se preparan con ella.",
+                                                 "PS3 disc saved. Also add your PSP ISO or CSO (ULJM05709): the HD textures are prepared with it."));
+            report(kon::tr("Disco de PS3 guardado: las texturas HD se preparan al jugar.","PS3 disc saved: the HD textures are prepared when you play."),100);
+            return 0;
         }
         const auto extracted=root/"analysis"/"extracted";
         auto disc_label=[](disc_integrity::DiscKind kind){

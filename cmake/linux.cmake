@@ -89,7 +89,7 @@ enable_testing()
 foreach(test IN ITEMS host_clock_test kernel_mutex_test kernel_signals_test native_wait_test
         native_audio_mixer_test native_render_timeline_test native_logic_rate_test
         native_build_policy_test native_auto_video_test native_upscale_test native_gamepad_test
-        native_sha256_test native_process_test native_osk_text_test)
+        native_sha256_test native_process_test native_osk_text_test native_uvr_test)
     add_executable(${test} src/${test}.cpp)
     target_include_directories(${test} PRIVATE src)
     add_test(NAME linux_${test} COMMAND ${test})

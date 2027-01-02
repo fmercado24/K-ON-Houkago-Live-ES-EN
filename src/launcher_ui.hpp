@@ -954,9 +954,9 @@ private:
                     L"K-On! Houkago Live!! PSP ISO/CSO is missing (ULJM05709)"));
                 SetWindowTextW(status_detail_, kon::tr(
                     L"Compatible: .iso/.cso de PSP ULJM05709 (JP original o parche inglés PSP). "
-                    L"NO sirve la versión HD de PS3 ni .zip/.7z/.xdelta. Arrastra el archivo aquí o pulsa «Añadir ISO/CSO…».",
+                    L"La versión HD de PS3 solo aporta texturas HD; .zip/.7z/.xdelta no sirven. Arrastra el archivo aquí o pulsa «Añadir ISO/CSO…».",
                     L"Compatible: PSP ULJM05709 .iso/.cso (original JP or PSP English patch). "
-                    L"PS3 HD, .zip/.7z/.xdelta do not work. Drag the file here or click \"Add ISO/CSO…\"."));
+                    L"The PS3 HD version only adds HD textures; .zip/.7z/.xdelta do not work. Drag the file here or click \"Add ISO/CSO…\"."));
                 SetWindowTextW(play_btn_, kon::tr(L"Instalar ISO y jugar", L"Install ISO and play"));
             } else if (!ready && build_.has_toolkit()) {
                 status_color_ = launcher_ui_detail::kColPrimary;
@@ -983,9 +983,9 @@ private:
                 SetWindowTextW(status_title_, (std::wstring(kon::tr(L"✓ Juego listo para jugar · Idiomas: ",
                                                                      L"✓ Game ready to play · Languages: ")) + discs).c_str());
                 SetWindowTextW(status_detail_, kon::tr(
-                    L"Compatible: PSP ULJM05709 (.iso/.cso JP o parche inglés PSP; no PS3 HD). "
+                    L"Añade también el disco de PS3 de la versión HD (.iso) para sus texturas HD. "
                     L"F1: menú · F8: online · F11: pantalla completa.",
-                    L"Compatible: PSP ULJM05709 (.iso/.cso JP or PSP English patch; not PS3 HD). "
+                    L"Add the PS3 disc of the HD version (.iso) too for its HD textures. "
                     L"F1: menu · F8: online · F11: fullscreen."));
                 SetWindowTextW(play_btn_, kon::tr(L"▶  Jugar", L"▶  Play"));
             }

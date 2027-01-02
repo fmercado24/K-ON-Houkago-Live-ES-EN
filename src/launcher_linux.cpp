@@ -66,6 +66,7 @@ struct Options {
     bool prepare = false;
     bool play = false;
     std::optional<fs::path> prepare_image;
+    std::optional<fs::path> ps3_disc;  // --ps3-disc=<image>: HD textures (native_ps3_hd.hpp)
 };
 
 fs::path executable_folder() {
@@ -984,6 +985,8 @@ Options parse_options(int argc, char** argv) {
             options.prepare_image = fs::absolute(a.substr(7));
         } else if (a == "--game" && i + 1 < argc) {
             options.prepare_image = fs::absolute(argv[++i]);
+        } else if (a.rfind("--ps3-disc=", 0) == 0) {
+            options.ps3_disc = fs::absolute(a.substr(11));
         } else if (a == "ja" || a == "en" || a == "es") {
             options.game_language = a;
         } else {
@@ -1005,7 +1008,7 @@ int main(int argc, char** argv) {
 
     if (options.prepare) {
         const auto missing_tools = [] { return python_available() ? std::string() : missing_python_message(); };
-        return kon::prepare_game(options.root, options.prepare_image, missing_tools);
+        return kon::prepare_game(options.root, options.prepare_image, options.ps3_disc, missing_tools);
     }
     const bool headless = !options.launch || options.quick_play;
     // Under RecompLauncher errors go to its log, not to a window of ours.

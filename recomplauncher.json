@@ -11,11 +11,19 @@
       "help": "The Japanese disc gives you the game in Japanese, English and Spanish: the translations are made on your PC from it. A disc with the English fan patch also works, in English only.",
       "formats": [{ "type": "file", "extensions": ["iso", "cso"] }],
       "dumps": [{ "name": "Japan", "size": 1756659712, "crc32": "2f89d4e5" }]
+    },
+    {
+      "id": "ps3",
+      "role": "other",
+      "optional": true,
+      "label": "HD textures: your K-On! Houkago Live!! HD Ver. PS3 disc image (.iso)",
+      "help": "Optional, Windows only for now. The PS3 edition has larger copies of 548 of the game's textures (menus, effects and part of the stages). They are made on your PC from your disc while the game is set up (about 3 minutes more) and show with the Vulkan renderer at an internal resolution above 1x. Translated textures stay translated. The F1 menu (Advanced settings) turns them off.",
+      "formats": [{ "type": "file", "extensions": ["iso"] }]
     }
   ],
   "prepare": {
     "program": ["K-On Houkago Live Recompiled.exe", "kon-launcher"],
-    "args": ["--prepare", "--game={input:game}"],
+    "args": ["--prepare", "--game={input:game}", "--ps3-disc={input:ps3}"],
     "label": "Building the game for your PC (a few minutes the first time)",
     "done": ["{install}/recomp_cache/prepared.txt"],
     "keeps_copy": true

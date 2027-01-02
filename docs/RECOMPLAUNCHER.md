@@ -19,6 +19,11 @@ y en su [esquema](https://recomplauncher.com/schema/recomplauncher.json).
    prepara el juego sin ventana. Sin la imagen (`keeps_copy`), `--prepare`
    vuelve a preparar el juego desde el disco ya instalado, que es lo que hace
    RecompLauncher tras cada versión nueva.
+   Si el jugador añade también su disco de PS3 *K-On! Houkago Live!! HD
+   Ver.* en *Add-ons* (entrada opcional `ps3`, solo para Windows por ahora),
+   RecompLauncher pasa además `--ps3-disc=<imagen>` y la preparación crea las
+   texturas HD (sección 18 de [ROADMAP.md](ROADMAP.md)). Sin esa entrada,
+   RecompLauncher quita el argumento entero.
 3. Abre el juego con `--play`.
 4. Edita `config/settings.ini` con los ajustes de su página (idioma del
    juego, idioma de la interfaz, FPS, sincronía de las notas, ventana,
@@ -48,6 +53,7 @@ Sin estas opciones el lanzador funciona igual que antes.
 | Opción | Qué hace | Código de salida |
 | --- | --- | --- |
 | `--prepare --game=<imagen>` | Comprueba la imagen, la instala y prepara el juego. Escribe líneas `progress <0-1> <texto>` | 0 si está listo; 3 con `wrong-input game <motivo>` si la imagen no es del juego; 1 en otro fallo, con el motivo en la última línea |
+| `--prepare --game=<imagen> --ps3-disc=<imagen de PS3>` | Igual, y además saca del disco de PS3 las texturas HD (solo en Windows; en Linux lo avisa y sigue). La opción va siempre unida con `=` | Los mismos; 3 con `wrong-input ps3 <motivo>` si la imagen de PS3 no es la del juego |
 | `--prepare` | Prepara el juego desde el disco ya instalado. Si ya está preparado escribe `progress 1 Already built` | 0; 4 si no hay disco instalado |
 | `--play` | Abre el juego preparado en una ventana y devuelve su código de salida | El del juego (0 o 2 al salir normalmente); 20 si falta preparar el juego |
 

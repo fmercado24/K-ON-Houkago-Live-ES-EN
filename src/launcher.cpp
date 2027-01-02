@@ -214,13 +214,14 @@ int wmain(int argc, wchar_t** argv) {
     std::string forced_language;
     bool rebuild = false, launch = true, check_updates = false, quick_play = false;
     bool prepare = false, play = false;
-    std::optional<std::filesystem::path> prepare_image;
+    std::optional<std::filesystem::path> prepare_image, ps3_disc;
     for (int i = 1; i < argc; ++i) {
         const std::wstring a = argv[i];
         if (a == L"--prepare") prepare = true;
         else if (a == L"--play") play = true;
         else if (a.rfind(L"--game=", 0) == 0) prepare_image = std::filesystem::path(a.substr(7));
         else if (a == L"--game" && i + 1 < argc) prepare_image = std::filesystem::path(argv[++i]);
+        else if (a.rfind(L"--ps3-disc=", 0) == 0) ps3_disc = std::filesystem::path(a.substr(11));
         else if (a == L"--rebuild") rebuild = true;
         else if (a == L"--no-launch") launch = false;
         else if (a == L"--check-updates") check_updates = true;
@@ -232,7 +233,7 @@ int wmain(int argc, wchar_t** argv) {
             isos.emplace_back(a);
         }
     }
-    if (prepare) return kon::prepare_game(root, prepare_image);
+    if (prepare) return kon::prepare_game(root, prepare_image, ps3_disc);
     if (play) {
         try {
             return play_prepared_game(root);

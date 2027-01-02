@@ -5,7 +5,7 @@ src/native_build.hpp), the way ROM-based PC ports work.
 
 Usage: python tools/make_release.py [--out dist] [--no-zip]
 Run after building (tools/build_native_probe.ps1 -FullAot, or the
-kon_launcher and kon_host targets).
+kon_launcher and kon_host targets) and tools/build_ps3_extract.py.
 
 Writes dist/release/K-On Houkago Live Recompiled/ and two zips:
   K-On.Houkago.Live.Recompiled-v<version>-windows.zip        complete (new players)
@@ -26,6 +26,9 @@ Package contents:
     app.res (icon), zig/ (compiler, MIT), python/ (embeddable CPython, PSF),
     kit_id.txt
   tools/pspdecrypt.exe                decrypts the disc's EBOOT (GPLv3)
+  tools/kon-ps3-extract.exe           copies std.cpk out of the PS3 disc of the HD
+                                      Ver. for its HD textures (GPLv3; built by
+                                      tools/build_ps3_extract.py)
   third_party/ffmpeg                  FFmpeg libraries (LGPL) and licence
   config/
 """
@@ -67,9 +70,10 @@ INSTALAR Y JUGAR
      traduccion inglesa ya aplicada (instalador o parche xdelta sobre una
      copia limpia) que conserve el ejecutable (EBOOT.BIN o EBOOT.OLD) y el
      banco de sonido originales.
-   - NO son compatibles: la edicion HD de PS3 (BLJM60472 / NPJB40002), otros
-     juegos de PSP, archivos comprimidos (ZIP/7z/RAR: extraelos primero),
-     parches xdelta sueltos, PBP ni ZSO.
+   - NO son compatibles como juego: otros juegos de PSP, archivos comprimidos
+     (ZIP/7z/RAR: extraelos primero), parches xdelta sueltos, PBP ni ZSO. El
+     disco de PS3 de la edicion HD no sirve como juego, pero si para las
+     texturas HD (mira mas abajo).
    - Si instalas las dos ediciones compatibles (JP y EN) puedes cambiar el
      idioma directamente en el lanzador.
 4. Al pulsar "Jugar", la primera vez y tras cada actualizacion prepara el juego
@@ -77,11 +81,18 @@ INSTALAR Y JUGAR
 5. Tambien puedes usar "--quick-play" si quieres saltar el lanzador.
 
 TEXTURAS HD OPCIONALES
-El juego funciona sin paquetes de texturas (no se incluye ninguno). Si tienes
-un paquete de reemplazo de texturas en formato PPSSPP (textures.ini con
-hash = xxh64 e ignoreAddress = true, mas carpeta textures/ con los PNG),
-copialo en "mods\\hd\\" y reinicia el juego. Para desactivarlo, renombra la
-carpeta a "mods\\-hd".
+El juego funciona sin paquetes de texturas (no se incluye ninguno).
+- Desde el disco de PS3 de "K-On! Houkago Live!! HD Ver.": si tienes tu copia
+  en .iso, anadela en el lanzador como otra ISO (o arrastrala a su ventana).
+  El lanzador copia su archivo de texturas (unos 540 MB) y, al pulsar Jugar,
+  prepara las 548 texturas HD (menus, efectos y parte de los escenarios; unos
+  3 minutos la primera vez). Se ven con el renderizador Vulkan y una
+  resolucion interna mayor que 1x. Las texturas traducidas siguen en espanol o
+  ingles. Se desactivan en F1 > Ajustes avanzados.
+- Un paquete en formato PPSSPP (textures.ini con hash = xxh64 e
+  ignoreAddress = true, mas carpeta textures/ con los PNG): copialo en
+  "mods\\hd\\" y reinicia el juego. Para desactivarlo, renombra la carpeta a
+  "mods\\-hd".
 
 ACTUALIZACIONES
 El lanzador comprueba en segundo plano si hay una version nueva en GitHub sin
@@ -116,6 +127,7 @@ PROBLEMAS
 LICENCIAS
 recomp\\zig: MIT. recomp\\python: PSF. recomp\\include: PSPRecomp (MIT).
 tools\\pspdecrypt.exe: GPLv3 (codigo fuente en su LEEME).
+tools\\kon-ps3-extract.exe: GPLv3 (tools\\kon-ps3-extract-LEEME.txt).
 third_party\\ffmpeg: LGPL v3. Version exacta {ffmpeg} (compilacion BtbN
 FFmpeg-Builds, win64-lgpl-shared). Codigo fuente correspondiente:
 {ffmpeg_source}
@@ -244,7 +256,18 @@ def replace_outputs(staging: Path, destination: Path) -> None:
 
 
 LANGPACK_TOOLS = ('kon_langpack.py', 'kon_text.py', 'cpk_archive.py', 'kon_cpk_patch.py', 'kon_fmdx.py',
-                  'kon_exe_text.py', 'kon_event_text.py', 'kon_texture_text.py')
+                  'kon_exe_text.py', 'kon_event_text.py', 'kon_texture_text.py', 'kon_ps3_hd.py')
+PS3_EXTRACT = ROOT / 'build/ps3_extract/windows'
+PS3_EXTRACT_README = """kon-ps3-extract: copies PSP_GAME/USRDIR/std.cpk out of your own PS3 disc of
+K-On! Houkago Live!! HD Ver., so the launcher can make the HD textures
+(nothing of the game comes with this package).
+
+Licence: GPLv3 (kon-ps3-extract-LICENSE.txt). It is
+tools/ps3_disc/kon_ps3_extract.cpp of K-On! Houkago Live!! Recompiled
+(https://github.com/fmercado24/K-ON-Houkago-Live-ES-EN), linked with libkirk
+and libLZR of pspdecrypt 1.0 (https://github.com/John-K/pspdecrypt/tree/1.0),
+built with zig by tools/build_ps3_extract.py.
+"""
 
 
 def build_package(a, staging: Path):
@@ -277,6 +300,9 @@ def build_package(a, staging: Path):
     shutil.copy2(ROOT / 'third_party/pspdecrypt-bin/Readme.md', out / 'tools/pspdecrypt-LEEME.md')
     with open(out / 'tools/pspdecrypt-LEEME.md', 'a', encoding='utf-8') as f:
         f.write('\n\nGPLv3. Source code: https://github.com/John-K/pspdecrypt (release 1.0).\n')
+    shutil.copy2(PS3_EXTRACT / 'kon-ps3-extract.exe', out / 'tools/kon-ps3-extract.exe')
+    shutil.copy2(PS3_EXTRACT / 'kon-ps3-extract-LICENSE.txt', out / 'tools/kon-ps3-extract-LICENSE.txt')
+    (out / 'tools/kon-ps3-extract-LEEME.txt').write_text(PS3_EXTRACT_README.replace('\n', '\r\n'), encoding='utf-8')
     media = out / 'third_party/ffmpeg/bin'
     media.mkdir(parents=True)
     for dll in ('avutil-60.dll', 'avcodec-62.dll', 'avformat-62.dll', 'swresample-6.dll'):

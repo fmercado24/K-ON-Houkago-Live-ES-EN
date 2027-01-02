@@ -22,6 +22,13 @@ en [ROADMAP.md](ROADMAP.md).
   reasignar los botones de cada dispositivo sin salir del juego. La página de
   RecompLauncher añade la sincronía de las notas, la tarjeta gráfica y el
   renderizador.
+- Texturas HD opcionales desde el disco de PS3 *K-On! Houkago Live!! HD
+  Ver.* del jugador (Windows; sección 18 de [ROADMAP.md](ROADMAP.md)). Al
+  preparar el juego con las dos ISO, el lanzador saca del disco de PS3 las
+  copias ampliadas de 548 texturas (al doble o al cuádruple) y el juego las usa
+  con escala interna mayor que 1. Las texturas traducidas siguen ganando. Se
+  activan y desactivan en el menú F1. En RecompLauncher es una entrada
+  opcional (*Add-ons*).
 
 ## [0.9.2](RELEASE_0.9.2.md) — preparada el 29 de diciembre de 2026
 

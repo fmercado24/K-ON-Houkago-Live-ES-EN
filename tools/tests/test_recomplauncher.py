@@ -48,10 +48,13 @@ class RecompLauncherManifestTest(unittest.TestCase):
         self.assertEqual(MANIFEST["start"]["args"], ["--play"])
         # keeps_copy: the copy is one argument, left out when the copy is gone.
         self.assertTrue(MANIFEST["prepare"]["keeps_copy"])
-        self.assertEqual(MANIFEST["prepare"]["args"], ["--prepare", "--game={input:game}"])
+        # An optional input: flag and path in one argument, left out when not chosen.
+        self.assertEqual(MANIFEST["prepare"]["args"], ["--prepare", "--game={input:game}", "--ps3-disc={input:ps3}"])
+        ps3 = next(item for item in MANIFEST["inputs"] if item["id"] == "ps3")
+        self.assertTrue(ps3["optional"])
         for name in ("launcher.cpp", "launcher_linux.cpp"):
             with self.subTest(launcher=name):
-                for option in ("--prepare", "--play", "--game="):
+                for option in ("--prepare", "--play", "--game=", "--ps3-disc="):
                     self.assertIn(f'"{option}"', SOURCES[name])
 
     def test_paths_stay_in_the_installation(self):

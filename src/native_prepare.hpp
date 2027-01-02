@@ -3,9 +3,11 @@
 // and others; docs/RECOMPLAUNCHER.md). Both launchers (src/launcher.cpp and
 // src/launcher_linux.cpp) take the same options:
 //
-//   --prepare [--game=<image>]  install the disc (when given) and build the
-//       game with no window, printing "progress <0-1> <text>" lines. Without
-//       --game it rebuilds from the disc files installed before.
+//   --prepare [--game=<image>] [--ps3-disc=<image>]  install the disc (when
+//       given) and build the game with no window, printing "progress <0-1>
+//       <text>" lines. Without --game it rebuilds from the disc files
+//       installed before. --ps3-disc takes the PS3 disc of the HD Ver. for
+//       its HD textures (native_ps3_hd.hpp), an optional add-on.
 //   --play  start the built game straight away and return its exit code.
 //
 // Without these options nothing changes: the launcher opens as always.
@@ -91,11 +93,14 @@ inline std::string first_line(std::string_view text) {
 }
 
 // The setup step. Returns the exit code: 0 when the game is ready. A wrong
-// image is answered with "wrong-input game <reason>"; any other failure ends
-// with its reason as the last line, which is what the player reads first.
+// image is answered with "wrong-input game <reason>" (or "wrong-input ps3");
+// any other failure ends with its reason as the last line, which is what the
+// player reads first. A PS3 disc that cannot be copied for another reason
+// does not stop the setup: the game is prepared without HD textures.
 // missing_tools returns what the build needs and this PC lacks, if anything.
 inline int prepare_game(const std::filesystem::path& root,
                         const std::optional<std::filesystem::path>& game,
+                        const std::optional<std::filesystem::path>& ps3_disc = {},
                         const std::function<std::string()>& missing_tools = {}) {
     GameBuild build{root};
     PrepareProgress progress;
@@ -121,6 +126,20 @@ inline int prepare_game(const std::filesystem::path& root,
                             "The installed disc is missing: choose your K-On! Houkago Live!! ISO/CSO (ULJM05709).")
                       << '\n' << std::flush;
             return 4;
+        }
+        if (ps3_disc) {
+            progress.report(0.3, tr("Copiando el disco de PS3 (texturas HD)...", "Copying the PS3 disc (HD textures)..."));
+            bool wrong = !is_ps3_hd_disc(*ps3_disc);
+            std::string problem;
+            if (!wrong) problem = install_ps3_disc(root, *ps3_disc, &wrong);
+            if (wrong) {
+                std::cout << "wrong-input ps3 "
+                          << tr("Esta imagen no es el disco de PS3 de K-On! Houkago Live!! HD Ver.",
+                                "This image is not the PS3 disc of K-On! Houkago Live!! HD Ver.")
+                          << '\n' << std::flush;
+                return 3;
+            }
+            if (!problem.empty()) std::cout << first_line(problem) << '\n' << std::flush;
         }
         if (!build.has_toolkit()) {
             throw std::runtime_error(tr("Falta la carpeta recomp junto al juego (vuelve a descomprimir el paquete)",

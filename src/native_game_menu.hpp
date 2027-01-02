@@ -15,6 +15,8 @@ struct StartSettings {
     std::string gpu_adapter = "auto";    // auto, integrated, discrete or a GPU name
     std::string audio_block_ms = "23";
     bool discord = true;                 // Discord Rich Presence
+    bool ps3_hd_installed = false;       // assets/ps3_hd (native_ps3_hd.hpp)
+    bool hd_textures = true;             // hd_textures: those textures in use
 };
 // State shared by the in-game menu (window thread on Windows, GameActivity on
 // Android) and the runtime (game thread). The interface opens and closes the

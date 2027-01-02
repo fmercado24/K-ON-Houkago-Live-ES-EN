@@ -25,10 +25,10 @@ inline const char* compatible_roms_hint() {
     return tr(
     "ROM compatible: ISO o CSO de PSP de K-On! Houkago Live!! (ULJM05709), "
     "japonesa original o parcheada al inglés para PSP (xdelta o instalador de Frain_Breeze). "
-    "No sirve la versión HD de PS3 (BLJM60472/NPJB40002).",
+    "La versión HD de PS3 no sirve como juego: solo aporta sus texturas HD.",
         "Compatible ROM: PSP ISO or CSO of K-On! Houkago Live!! (ULJM05709), "
         "original Japanese or patched to English for PSP (xdelta or Frain_Breeze's installer). "
-        "The PS3 HD version (BLJM60472/NPJB40002) does not work.");
+        "The PS3 HD version does not work as the game: it only adds its HD textures.");
 }
 
 inline bool ascii_iequals(std::string_view a, std::string_view b) {

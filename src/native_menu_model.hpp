@@ -135,7 +135,7 @@ public:
     }
 protected:
     enum class Item { Resume, AutoVideo, Fps, NoteTiming, Scale, Screen, UiLanguage, GameLanguage, RestartNow, Stats, Controls, Advanced, Online, Report, Exit,
-                      StatSwitch, Position, Size, Style, Renderer, Gpu, AudioBlock, Discord, Updates, Device, Binding, ResetControls, Back, ConfirmExit, ConfirmRestart };
+                      StatSwitch, Position, Size, Style, Renderer, Gpu, AudioBlock, HdTextures, Discord, Updates, Device, Binding, ResetControls, Back, ConfirmExit, ConfirmRestart };
     struct Row { Item item; std::wstring label, value; unsigned stat = 0; }; // stat: statistic, or PSP button of a binding
     Page page_ = Page::Closed;
     int row_ = 0, main_row_ = 0; // main_row_: where the main page was left
@@ -146,7 +146,7 @@ protected:
     // Settings that apply at start: as the game started, and as saved now.
     StartSettings start_;
     std::string renderer_ = "auto", gpu_ = "auto", audio_ = "23";
-    bool discord_ = true, updates_ = true;
+    bool discord_ = true, updates_ = true, hd_textures_ = true;
     std::vector<std::string> gpus_; // graphics cards by name (hooks.list_gpus)
     bool gpus_listed_ = false;
     // Controls page: the file being edited, the device shown and the button
@@ -171,6 +171,7 @@ protected:
         audio_ = audio_block_setting(saved("audio_block_ms", start_.audio_block_ms));
         discord_ = saved("discord", start_.discord ? "1" : "0") != "0";
         updates_ = saved("updates", "1") != "0";
+        hd_textures_ = saved("hd_textures", start_.hd_textures ? "1" : "0") != "0";
         controls_ = {};
         if (!hooks.controls_file.empty()) controls_.load(hooks.controls_file);
         device_ = 0;
@@ -180,7 +181,8 @@ protected:
     bool language_pending() const { return !game_language_.empty() && game_language_ != hooks.running_language; }
     bool restart_pending() const {
         return language_pending() || renderer_ != start_.renderer || gpu_ != start_.gpu_adapter
-            || audio_ != start_.audio_block_ms || discord_ != start_.discord;
+            || audio_ != start_.audio_block_ms || discord_ != start_.discord
+            || (start_.ps3_hd_installed && hd_textures_ != start_.hd_textures);
     }
     void save_controls() {
         controls_error_ = !controls_.save(hooks.controls_file);
@@ -379,6 +381,8 @@ protected:
                             cpu ? tr(L"Solo CPU (compatibilidad)", L"CPU only (compatibility)") : tr(L"Automático (Vulkan)", L"Automatic (Vulkan)")});
             if (!cpu) list.push_back({Item::Gpu, tr(L"Tarjeta gráfica", L"Graphics card"), gpu_name(gpu_)});
             list.push_back({Item::AudioBlock, tr(L"Búfer de audio", L"Audio buffer"), audio_name(audio_)});
+            if (start_.ps3_hd_installed)
+                list.push_back({Item::HdTextures, tr(L"Texturas HD del disco de PS3", L"HD textures from the PS3 disc"), on_off(hd_textures_)});
             list.push_back({Item::Discord, L"Discord Rich Presence", on_off(discord_)});
             list.push_back({Item::Updates, tr(L"Avisar de versiones nuevas", L"Notify about new versions"), on_off(updates_)});
             if (hooks.restart && restart_pending())
@@ -430,6 +434,10 @@ protected:
         case Item::AudioBlock:
             audio_ = step_in(audio_options(), audio_, step);
             save("audio_block_ms", audio_);
+            break;
+        case Item::HdTextures:
+            hd_textures_ = !hd_textures_;
+            save("hd_textures", hd_textures_ ? "1" : "0");
             break;
         case Item::Discord:
             discord_ = !discord_;

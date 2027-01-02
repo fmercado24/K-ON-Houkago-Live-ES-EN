@@ -167,6 +167,39 @@ void advanced() {
     menu.close();
 }
 
+// With the PS3 HD textures installed, the advanced page can turn them off
+// (at the next start); without them the row is not there.
+void hd_textures() {
+    Fixture f;
+    kon::StartSettings start;
+    start.ps3_hd_installed = true;
+    kon::GameMenu::instance().set_start(start);
+    kon::GameMenuModel menu;
+    f.attach(menu);
+    menu.open();
+    press(menu, kon::GameMenuModel::Down, 7);
+    press(menu, kon::GameMenuModel::Accept);
+    // Renderer, graphics card, audio buffer, HD textures, Discord, updates, back.
+    press(menu, kon::GameMenuModel::Down, 3);
+    press(menu, kon::GameMenuModel::Accept);
+    check(f.last("hd_textures", "0"), "HD textures off");
+    // Restart row after updates.
+    press(menu, kon::GameMenuModel::Down, 3);
+    press(menu, kon::GameMenuModel::Accept);
+    check(menu.page() == kon::GameMenuModel::Page::Restart, "turning HD textures off waits for a restart");
+    menu.close();
+    kon::GameMenu::instance().set_start({});
+    f.saved.clear();
+    f.settings.clear();
+    menu.open();
+    press(menu, kon::GameMenuModel::Down, 7);
+    press(menu, kon::GameMenuModel::Accept);
+    press(menu, kon::GameMenuModel::Down, 3);
+    press(menu, kon::GameMenuModel::Accept);
+    check(f.last("discord", "0"), "without the textures the fourth row is Discord");
+    menu.close();
+}
+
 std::string read_file(const std::filesystem::path& path) {
     std::ifstream in(path);
     std::stringstream text;
@@ -224,7 +257,8 @@ int main() {
     rhythm_delay();
     note_timing();
     advanced();
+    hd_textures();
     controls();
-    if (!failures) std::printf("PASS native_menu_model_test: note timing, advanced settings, restart, controls remapping\n");
+    if (!failures) std::printf("PASS native_menu_model_test: note timing, advanced settings, HD textures, restart, controls remapping\n");
     return failures != 0;
 }

@@ -175,6 +175,7 @@ descomprimido. Detalles en [docs/RECOMPLAUNCHER.md](docs/RECOMPLAUNCHER.md).
   modos); teclado y reasignación de botones.
 - Multijugador en banda por red local y **online con código de sala** (F8).
 - Estado en Discord con la canción que tocas.
+- Texturas HD opcionales desde tu disco de PS3 de la versión HD (Windows).
 - Mods de archivos y de texturas.
 
 Estado: beta. Probado en AMD Radeon 780M y, en pruebas puntuales, NVIDIA RTX
@@ -241,6 +242,30 @@ El sonido sale con unos 46 ms de búfer. Si se oyen cortes, sube
 `audio_block_ms` en `config/settings.ini` (por ejemplo `audio_block_ms=46`);
 para menos latencia, `audio_block_ms=12`.
 
+## Texturas HD del disco de PS3
+
+*K-On! Houkago Live!! HD Ver.* para PS3 es el juego de PSP con copias más
+grandes (2× o 4×) de 548 de sus texturas: menús, efectos de las canciones y
+parte de los escenarios y personajes. Si tienes tu disco de PS3 en `.iso`,
+añádelo en el lanzador como otra ISO (o arrástralo a su ventana); en
+RecompLauncher es el *add-on* opcional de la configuración fácil.
+
+- `tools/kon-ps3-extract` copia del disco su `std.cpk` (unos 540 MB) a
+  `analysis/extracted/ps3/`. Descifra el paquete del disco como RPCS3 y PPSSPP
+  (GPLv3, con libkirk y libLZR de pspdecrypt 1.0; lo compila
+  `tools/build_ps3_extract.py`).
+- Al preparar el juego, `tools/kon_ps3_hd.py` empareja cada textura de PS3 con
+  la de la ISO japonesa de PSP y guarda la de PS3, sin cambiarla, en
+  `assets/ps3_hd/textures/<hash>.uvr`, con el hash de los píxeles de la de PSP
+  (unos 3 minutos la primera vez; 185 MB).
+- El juego las dibuja en lugar de las originales con el renderizador Vulkan y
+  una resolución interna mayor que 1× (`src/native_uvr.hpp`,
+  `src/native_mods.hpp`). Las texturas traducidas siguen traducidas, y los
+  iconos de botón, con el mando que uses. *F1 > Ajustes avanzados > Texturas HD
+  del disco de PS3* las desactiva (`hd_textures=0`).
+- Nada del disco se sube ni se incluye en los paquetes. En Linux todavía no
+  (no tiene el renderizador Vulkan).
+
 ## Mods
 
 Cada mod es una carpeta dentro de `mods/` junto al juego:
@@ -250,7 +275,9 @@ Cada mod es una carpeta dentro de `mods/` junto al juego:
 - `mods/<nombre>/textures/<hash>.png` (o `.bmp`) sustituye una textura del
   mismo tamaño. Los hashes se obtienen ejecutando el juego con
   `KON_TEXTURE_DUMP=work/texdump`, que guarda cada textura como
-  `<hash>_<ancho>x<alto>.bmp`.
+  `<hash>_<ancho>x<alto>.bmp`. Con el doble o el cuádruple de ancho y alto
+  (también `.uvr`, el formato del disco) es una copia ampliada, que se dibuja a
+  resolución interna, como las texturas HD de PS3.
 
 Las carpetas se aplican por orden de nombre y la última gana (usa prefijos:
 `10-...`, `20-...`). Para desactivar un mod, pon `-` delante de su nombre.

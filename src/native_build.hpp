@@ -5,6 +5,7 @@
 #include "kon_version.h"
 #include "native_build_policy.hpp"
 #include "native_process.hpp"
+#include "native_ps3_hd.hpp"
 #include "ui_text.hpp"
 #ifdef _WIN32
 #include <windows.h>
@@ -306,7 +307,7 @@ struct GameBuild {
         std::error_code ec;
         return std::filesystem::is_regular_file(game(),ec) && !ec && !kit_id().empty() && read_text_or_empty(cache()/"built_with.txt")==kit_id();
     }
-    bool up_to_date()const{return game_up_to_date() && language_packs_up_to_date();}
+    bool up_to_date()const{return game_up_to_date() && language_packs_up_to_date() && ps3_hd_up_to_date();}
     void build(BuildProgress progress={}){
         if(!has_toolkit())throw std::runtime_error(kon::tr("Falta la carpeta recomp junto al juego (vuelve a descomprimir el paquete)","The recomp folder is missing next to the game (extract the package again)"));
         std::filesystem::create_directories(cache());
@@ -321,6 +322,7 @@ struct GameBuild {
             write_text(cache()/"built_with.txt",kit_id());
         }
         build_language_packs(progress);
+        build_ps3_hd(progress);
         if(progress)progress(kon::tr("Juego preparado.","Game prepared."),100);
     }
     // Language packs (assets/locales/<id>): translated copies of the player's
@@ -353,6 +355,27 @@ struct GameBuild {
         std::string identity="langpack-1 std="+std::to_string(std::filesystem::file_size(japanese_std(),ec))+" elf="+sha256_of_file(elf());
         for(const auto& f:files)identity+=" "+f.lexically_relative(langpack()).generic_string()+"="+sha256_of_file(f);
         return sha256_bytes(identity.data(),identity.size());
+    }
+    // HD textures from the PS3 disc (native_ps3_hd.hpp): what they depend on,
+    // empty when there is nothing to build them from.
+    std::string ps3_hd_identity()const{
+        std::error_code ec;
+        const auto tools=langpack()/"tools";
+        if(!std::filesystem::is_regular_file(ps3_std_cpk(root),ec) || !std::filesystem::is_regular_file(japanese_std(),ec)
+           || !std::filesystem::is_regular_file(tools/"kon_ps3_hd.py",ec))return {};
+        std::string identity="ps3hd-1 psp="+std::to_string(std::filesystem::file_size(japanese_std(),ec))
+            +" ps3="+std::to_string(std::filesystem::file_size(ps3_std_cpk(root),ec));
+        for(const char* name:{"kon_ps3_hd.py","kon_texture_text.py","kon_text.py","cpk_archive.py","kon_fmdx.py"}){
+            const auto file=tools/name;
+            identity+=std::string(" ")+name+"="+(std::filesystem::is_regular_file(file,ec)?sha256_of_file(file):std::string("-"));
+        }
+        return sha256_bytes(identity.data(),identity.size());
+    }
+    // Built, or failed with these same files (tried again when they change).
+    bool ps3_hd_up_to_date()const{
+        const auto identity=ps3_hd_identity();
+        if(identity.empty())return true;
+        return read_text_or_empty(ps3_hd_folder(root)/"pack_id.txt")==identity || read_text_or_empty(cache()/"ps3_hd_failed.txt")==identity;
     }
     bool language_packs_up_to_date()const{
         const auto identity=pack_identity();
@@ -389,6 +412,28 @@ private:
             std::filesystem::rename(staging,folder,ec);
             if(ec)std::filesystem::remove_all(staging,ec);
         }
+    }
+    // A failure is logged and the game runs without them.
+    void build_ps3_hd(const BuildProgress& progress){
+        if(ps3_hd_up_to_date())return;
+        const auto identity=ps3_hd_identity();
+        const auto message=kon::tr("Preparando las texturas HD del disco de PS3 (2-5 minutos)...","Preparing the HD textures of the PS3 disc (2-5 minutes)...");
+        if(progress)progress(message,99);
+        else std::cout<<"  "<<message<<"\n"<<std::flush;
+        const auto folder=ps3_hd_folder(root);
+        std::error_code ec;
+        Command command(python());
+        command.arg("-I").path(langpack()/"tools"/"kon_ps3_hd.py").arg("--psp").path(japanese_std())
+            .arg("--ps3").path(ps3_std_cpk(root)).arg("--out").path(folder);
+        if(run_command(command,root,log()) || !ps3_hd_installed(root)){
+            std::filesystem::remove_all(folder,ec);
+            write_text(cache()/"ps3_hd_failed.txt",identity);
+            const std::string failed=std::string(kon::tr("No se pudieron preparar las texturas HD (mira ","Could not prepare the HD textures (see "))+kLogHint+")";
+            if(progress)progress(failed,99);
+            else std::cout<<"  "<<failed<<"\n"<<std::flush;
+            return;
+        }
+        write_text(folder/"pack_id.txt",identity);
     }
     // 1. Translation: regenerated when the disc, the translator or the patch changes.
     std::filesystem::path generate(const BuildProgress& progress){
