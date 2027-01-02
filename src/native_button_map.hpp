@@ -6,6 +6,7 @@
 #include <cstdint>
 #include <filesystem>
 #include <fstream>
+#include <mutex>
 #include <span>
 #include <string>
 #include <string_view>
@@ -23,6 +24,8 @@
 // Controllers report buttons by position (native_gamepad_reports.hpp); this
 // map routes each physical button to PSP buttons and names the button that
 // performs a PSP action, so the on-screen glyphs show the real assignment.
+// The in-game menu reloads the file while the game runs: every access takes
+// the lock, and keys() and generic() return copies.
 namespace kon {
 class ButtonMap {
 public:
@@ -30,23 +33,35 @@ public:
     static ButtonMap& instance(){static ButtonMap map;return map;}
     ButtonMap(){reset();}
     void reset(){
-        keys_.clear();
-        for(const auto& [code,bit]:default_keys())keys_.push_back({code,bit});
-        for(auto& route:routes_)for(unsigned i=0;i<16;++i)route[i]=1u<<i;
-        generic_=GenericMapping{};
+        std::lock_guard lock(mutex_);
+        reset_unlocked();
+    }
+    // Defaults, then controls.ini: what a fresh start would read.
+    std::vector<std::string> reload(const std::filesystem::path& file){
+        std::lock_guard lock(mutex_);
+        reset_unlocked();
+        return load_unlocked(file);
     }
     // Keyboard: virtual-key code -> PSP button.
-    const std::vector<std::pair<unsigned,std::uint32_t>>& keys()const{return keys_;}
+    std::vector<std::pair<unsigned,std::uint32_t>> keys()const{
+        std::lock_guard lock(mutex_);
+        return keys_;
+    }
     // Physical buttons of a controller, by their default PSP position, to the PSP buttons they press.
     std::uint32_t route(InputStyle style,std::uint32_t positional)const{
         if(style==InputStyle::Keyboard || style==InputStyle::Generic)return positional;
+        std::lock_guard lock(mutex_);
         const auto& r=routes_[static_cast<unsigned>(style)];std::uint32_t out=positional&~0xFFFFu;
         for(unsigned i=0;i<16;++i)if(positional&(1u<<i))out|=r[i];
         return out;
     }
-    const GenericMapping& generic()const{return generic_;}
+    GenericMapping generic()const{
+        std::lock_guard lock(mutex_);
+        return generic_;
+    }
     // Name shown for the button that performs a PSP action (nullptr: keep the game's glyph).
     std::string label(InputStyle style,std::uint32_t psp)const{
+        std::lock_guard lock(mutex_);
         switch(style){
         case InputStyle::Keyboard:
             for(const auto& [code,bit]:keys_)if(bit&psp)return key_label(code);
@@ -63,6 +78,28 @@ public:
     }
     // Reads controls.ini; returns the problems found (unknown names), empty when clean.
     std::vector<std::string> load(const std::filesystem::path& file){
+        std::lock_guard lock(mutex_);
+        return load_unlocked(file);
+    }
+    // A commented template with the defaults, written when the file is missing.
+    static std::string template_text(){
+        return "# Reasignacion de botones del port (el lanzador y el menu del juego la cambian).\n"
+               "# Botones de PSP: cross circle square triangle l r start select\n"
+               "# Quita el # de una linea para cambiarla. Ejemplos con los valores por defecto:\n"
+               "[keyboard]\n#cross=Z\n#circle=X\n#square=A\n#triangle=S\n#l=Q\n#r=W\n#start=ENTER\n#select=BACKSPACE\n"
+               "[xbox]\n#cross=B\n#circle=A\n#square=X\n#triangle=Y\n#l=LB\n#r=RB\n#start=MENU\n#select=VIEW\n"
+               "[playstation]\n#cross=CROSS\n#circle=CIRCLE\n#square=SQUARE\n#triangle=TRIANGLE\n#l=L1\n#r=R1\n#start=OPTIONS\n#select=SHARE\n"
+               "[nintendo]\n#cross=B\n#circle=A\n#square=Y\n#triangle=X\n#l=L\n#r=R\n#start=PLUS\n#select=MINUS\n"
+               "[generic]\n#cross=2\n#circle=3\n#square=1\n#triangle=4\n#l=5\n#r=6\n#start=10\n#select=9\n";
+    }
+private:
+    void reset_unlocked(){
+        keys_.clear();
+        for(const auto& [code,bit]:default_keys())keys_.push_back({code,bit});
+        for(auto& route:routes_)for(unsigned i=0;i<16;++i)route[i]=1u<<i;
+        generic_=GenericMapping{};
+    }
+    std::vector<std::string> load_unlocked(const std::filesystem::path& file){
         std::vector<std::string> problems;std::ifstream in(file);if(!in)return problems;
         std::string line,section;
         std::vector<std::pair<std::uint32_t,std::string>> entries;
@@ -97,17 +134,7 @@ public:
         }
         flush();return problems;
     }
-    // A commented template with the defaults, written when the file is missing.
-    static std::string template_text(){
-        return "# Reasignacion de botones del port (se lee al iniciar el juego).\n"
-               "# Botones de PSP: cross circle square triangle l r start select\n"
-               "# Quita el # de una linea para cambiarla. Ejemplos con los valores por defecto:\n"
-               "[keyboard]\n#cross=Z\n#circle=X\n#square=A\n#triangle=S\n#l=Q\n#r=W\n#start=ENTER\n#select=BACKSPACE\n"
-               "[xbox]\n#cross=B\n#circle=A\n#square=X\n#triangle=Y\n#l=LB\n#r=RB\n#start=MENU\n#select=VIEW\n"
-               "[playstation]\n#cross=CROSS\n#circle=CIRCLE\n#square=SQUARE\n#triangle=TRIANGLE\n#l=L1\n#r=R1\n#start=OPTIONS\n#select=SHARE\n"
-               "[nintendo]\n#cross=B\n#circle=A\n#square=Y\n#triangle=X\n#l=L\n#r=R\n#start=PLUS\n#select=MINUS\n"
-               "[generic]\n#cross=2\n#circle=3\n#square=1\n#triangle=4\n#l=5\n#r=6\n#start=10\n#select=9\n";
-    }
+public:
     static constexpr std::array<std::pair<unsigned,std::uint32_t>,12> default_keys(){
         return {{{8,1},{13,8},{38,0x10},{39,0x20},{40,0x40},{37,0x80},{'Q',0x100},{'W',0x200},{'S',0x1000},{'X',0x2000},{'Z',0x4000},{'A',0x8000}}};
     }
@@ -156,5 +183,6 @@ private:
     std::vector<std::pair<unsigned,std::uint32_t>> keys_;
     std::array<std::array<std::uint32_t,16>,5> routes_{};
     GenericMapping generic_;
+    mutable std::mutex mutex_;
 };
 }

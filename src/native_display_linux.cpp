@@ -10,6 +10,7 @@
 #include "linux_window_capture.hpp"
 #include "native_game_menu.hpp"
 #include "native_gamepads.hpp"
+#include "native_gpu_list.hpp"
 #include "native_menu_model.hpp"
 #include "native_stats.hpp"
 #include "native_video_settings.hpp"
@@ -247,7 +248,8 @@ public:
         SDL_SetRenderDrawColor(renderer,120,100,150,255);
         SDL_RenderRect(renderer,&box);
         hit_.clear();
-        const int px=std::max(11,int(box.h/19));
+        const int guess=std::max(11,int(box.h/19)); // characters per line of the message at the usual size
+        const int px=std::max(10,text_size(int(box.h),message_lines(int(box.w-2*float(guess))*5/std::max(1,guess*2))));
         const int small=std::max(10,px*4/5);
         const float pad=float(px);
         if(page_==Page::Countdown){
@@ -607,6 +609,10 @@ struct NativeWindow::Impl {
         }
         if(menu_.visible() && key.key!=SDLK_F3){
             const auto now=now_ms();
+            if(menu_.capturing()){ // Controls page: this key is the new binding
+                if(!key.repeat)menu_.capture_key(virtual_key(key.key));
+                return true;
+            }
             switch(key.key){
             case SDLK_UP:menu_.key(GameMenuModel::Up,now);break;
             case SDLK_DOWN:menu_.key(GameMenuModel::Down,now);break;
@@ -723,6 +729,14 @@ struct NativeWindow::Impl {
             };
         }
         h.exit=[this]{closed_=true;};
+        h.read=read_setting();
+        h.restart=nullptr;
+        if(save_setting())h.restart=[]{GameMenu::instance().restart=true;};
+        h.controls_file=root_folder().empty()?std::filesystem::path{}:root_folder()/"config"/"controls.ini";
+        h.controls_saved=[file=h.controls_file]{
+            for(const auto& problem:ButtonMap::instance().reload(file))std::cout<<"controls_ini_problem="<<problem<<'\n';
+        };
+        h.list_gpus=[]{return vulkan_gpu_names();};
         h.changed=[this]{refresh_stats_text();};
         menu_pad_=menu_buttons()|~0u;
         menu_repeat_=0;

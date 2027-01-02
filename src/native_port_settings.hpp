@@ -6,6 +6,7 @@
 #include <map>
 #include <mutex>
 #include <optional>
+#include <stdexcept>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -53,6 +54,20 @@ inline bool write_port_settings(const std::filesystem::path& file,PortSettings c
 }
 inline bool write_port_setting(const std::filesystem::path& file,const std::string& key,const std::string& value){
     return write_port_settings(file,{{key,value}});
+}
+
+// audio_block_ms as the launcher and the in-game menu show it: a custom block
+// size stays intact; anything unreadable is the default. The value describes
+// a single block, not the combined latency of the two queued blocks.
+inline std::string audio_block_setting(const std::optional<std::string>& saved) {
+    if (saved && !saved->empty() && saved->find_first_not_of("0123456789.") == std::string::npos) {
+        try {
+            std::size_t end = 0;
+            const auto ms = std::stod(*saved, &end);
+            if (end == saved->size() && ms > 0 && ms <= 100) return *saved;
+        } catch (const std::exception&) {}
+    }
+    return "23";
 }
 
 enum class FpsPosition : int { TopLeft=0, TopRight=1, BottomLeft=2, BottomRight=3 };

@@ -97,7 +97,7 @@ endforeach()
 foreach(test IN ITEMS ge_queue_test scratchpad_memory_test native_renderer_test native_geometry_test
         native_geometry_equivalence_test native_parallel_raster_test native_controls_test
         native_texture_test native_vram_ownership_test native_render_worker_test guest_arena_test
-        thread_abi_test kernel_lwmutex_test native_disc_integrity_test)
+        thread_abi_test kernel_lwmutex_test native_disc_integrity_test native_menu_model_test)
     add_executable(${test} src/${test}.cpp)
     target_include_directories(${test} PRIVATE src)
     target_link_libraries(${test} PRIVATE psprecomp_core)

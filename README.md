@@ -140,7 +140,8 @@ Requisitos: Windows 10 u 11 de 64 bits, una GPU con Vulkan y unos 4 GB libres.
    ventana) y después **Preparar y jugar**. La primera vez prepara el juego
    para tu PC (unos minutos).
 3. Dentro del juego, **F1** (o START + SELECT durante un segundo) abre el
-   menú con el idioma de la interfaz y del juego, FPS y pantalla completa.
+   menú con el idioma de la interfaz y del juego, FPS, sincronía de las notas,
+   pantalla completa, botones y los ajustes avanzados del lanzador.
 
 Requisitos: glibc 2.31 o posterior (Ubuntu 20.04, Debian 11, Fedora 32,
 SteamOS 3 o más nuevos), X11 o Wayland, Python 3.8 o posterior y unos 4 GB
@@ -153,7 +154,9 @@ automáticas todavía son solo de Windows. Detalles y compilación en
 [RecompLauncher](https://recomplauncher.com) instala el juego desde tu
 ISO o CSO, lo prepara, lo abre y lo mantiene actualizado, en Windows y
 Linux. Su página del juego permite elegir el idioma del juego y el de la
-interfaz, los FPS, la ventana y el contador de FPS. Hasta que el juego esté
+interfaz, los FPS, la sincronía de las notas, la ventana, el contador de FPS,
+la tarjeta gráfica y el renderizador; con la configuración fácil, el menú F1
+del juego tiene todos los ajustes del lanzador. Hasta que el juego esté
 en su catálogo, se añade desde *Developer tools* con la carpeta de un paquete
 descomprimido. Detalles en [docs/RECOMPLAUNCHER.md](docs/RECOMPLAUNCHER.md).
 
@@ -191,8 +194,9 @@ El botón de confirmar/volver depende de la pantalla: fíjate en la barra
 inferior del juego (en la traducción inglesa, «✕ Enter / ○ Back»; Z es ✕ y
 X es ○).
 
-Para reasignar botones, edita `config/controls.ini` (se crea comentado la
-primera vez que arranca el juego): una sección por dispositivo
+Los botones se reasignan en el menú F1 (*Controles*) o editando
+`config/controls.ini` (se crea comentado la primera vez que arranca el
+juego): una sección por dispositivo
 (`[keyboard]`, `[xbox]`, `[playstation]`, `[nintendo]`, `[generic]`) y líneas
 como `circle=K` o `cross=A`.
 

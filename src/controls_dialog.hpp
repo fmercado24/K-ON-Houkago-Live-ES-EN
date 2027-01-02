@@ -3,6 +3,7 @@
 #define NOMINMAX
 #endif
 #include "native_button_map.hpp"
+#include "native_controls_file.hpp"
 #include "ui_text.hpp"
 #include <windows.h>
 #include <commctrl.h>
@@ -24,69 +25,8 @@ constexpr int kResetButton = 2201;
 constexpr int kSaveButton = 2202;
 constexpr int kCancelButton = 2203;
 
-struct ActionSpec {
-    const char* key;
-    const wchar_t* label;
-    std::uint32_t bit;
-};
-
-inline constexpr std::array<ActionSpec, 8> kActions{{
-    {"cross", L"Cruz (×)", psp_button::cross},
-    {"circle", L"Círculo (○)", psp_button::circle},
-    {"square", L"Cuadrado (□)", psp_button::square},
-    {"triangle", L"Triángulo (△)", psp_button::triangle},
-    {"l", L"Botón L", psp_button::l},
-    {"r", L"Botón R", psp_button::r},
-    {"start", L"START", psp_button::start},
-    {"select", L"SELECT", psp_button::select},
-}};
-
-struct DeviceSpec {
-    const char* section;
-    const wchar_t* label;
-    std::array<const char*, 8> defaults; // matches kActions order
-};
-
-inline constexpr std::array<DeviceSpec, 5> kDevices{{
-    {"keyboard", L"Teclado", {"Z", "X", "A", "S", "Q", "W", "ENTER", "BACKSPACE"}},
-    {"xbox", L"Mando Xbox", {"B", "A", "X", "Y", "LB", "RB", "MENU", "VIEW"}},
-    {"playstation", L"Mando PlayStation", {"CROSS", "CIRCLE", "SQUARE", "TRIANGLE", "L1", "R1", "OPTIONS", "SHARE"}},
-    {"nintendo", L"Mando Nintendo (Switch Pro)", {"B", "A", "Y", "X", "L", "R", "PLUS", "MINUS"}},
-    {"generic", L"Mando genérico (botones 1–16)", {"2", "3", "1", "4", "5", "6", "10", "9"}},
-}};
-
-inline const wchar_t* action_label(std::size_t index) {
-    static constexpr const wchar_t* kEnglish[8] = {
-        L"Cross (×)", L"Circle (○)", L"Square (□)", L"Triangle (△)",
-        L"L button", L"R button", L"START", L"SELECT",
-    };
-    return kon::tr(kActions[index].label, kEnglish[index]);
-}
-
-inline const wchar_t* device_label(std::size_t index) {
-    static constexpr const wchar_t* kEnglish[5] = {
-        L"Keyboard", L"Xbox controller", L"PlayStation controller",
-        L"Nintendo controller (Switch Pro)", L"Generic controller (buttons 1–16)",
-    };
-    return kon::tr(kDevices[index].label, kEnglish[index]);
-}
-
-inline std::vector<std::string> options_for_device(std::size_t idx) {
-    if (idx == 0) {
-        std::vector<std::string> keys;
-        for (char c = 'A'; c <= 'Z'; ++c) keys.emplace_back(1, c);
-        for (char c = '0'; c <= '9'; ++c) keys.emplace_back(1, c);
-        for (const char* k : {"ENTER", "BACKSPACE", "SPACE", "TAB", "SHIFT", "CTRL", "UP", "DOWN", "LEFT", "RIGHT"})
-            keys.emplace_back(k);
-        return keys;
-    }
-    if (idx == 1) return {"A", "B", "X", "Y", "LB", "RB", "MENU", "VIEW"};
-    if (idx == 2) return {"CROSS", "CIRCLE", "SQUARE", "TRIANGLE", "L1", "R1", "OPTIONS", "SHARE"};
-    if (idx == 3) return {"A", "B", "X", "Y", "L", "R", "PLUS", "MINUS"};
-    std::vector<std::string> nums;
-    for (int i = 1; i <= 16; ++i) nums.push_back(std::to_string(i));
-    return nums;
-}
+// The table of bindings and the file format are shared with the in-game menu.
+using namespace controls_file;
 
 inline std::wstring utf8_to_wide(const std::string& s) {
     if (s.empty()) return {};
@@ -103,103 +43,6 @@ inline std::string wide_to_utf8(const std::wstring& w) {
     if (n > 0) WideCharToMultiByte(CP_UTF8, 0, w.data(), int(w.size()), s.data(), n, nullptr, nullptr);
     return s;
 }
-
-inline std::string trim(const std::string& s) {
-    const auto b = s.find_first_not_of(" \t\r\n");
-    if (b == std::string::npos) return {};
-    return s.substr(b, s.find_last_not_of(" \t\r\n") - b + 1);
-}
-
-inline std::string to_lower(std::string s) {
-    for (auto& c : s) c = char(std::tolower(static_cast<unsigned char>(c)));
-    return s;
-}
-
-inline std::string to_upper(std::string s) {
-    for (auto& c : s) c = char(std::toupper(static_cast<unsigned char>(c)));
-    return s;
-}
-
-inline std::string normalize_binding(std::size_t dev, std::string value) {
-    value = to_upper(trim(value));
-    if (dev == 0) {
-        if (value == "BKSP") return "BACKSPACE";
-        if (value == "RETURN") return "ENTER";
-    } else if (dev == 1) {
-        if (value == "START") return "MENU";
-        if (value == "BACK") return "VIEW";
-    } else if (dev == 2) {
-        if (value == "CREATE") return "SHARE";
-    }
-    return value;
-}
-
-struct ControlsState {
-    std::array<std::array<std::string, 8>, 5> bindings{};
-
-    ControlsState() { reset_all(); }
-
-    void reset_device(std::size_t dev) {
-        for (std::size_t a = 0; a < 8; ++a) bindings[dev][a] = kDevices[dev].defaults[a];
-    }
-
-    void reset_all() {
-        for (std::size_t d = 0; d < 5; ++d) reset_device(d);
-    }
-
-    void load(const std::filesystem::path& file) {
-        reset_all();
-        std::ifstream in(file);
-        if (!in) return;
-        std::string line;
-        int cur_dev = -1;
-        while (std::getline(in, line)) {
-            if (const auto c = line.find_first_of("#;"); c != std::string::npos) line.erase(c);
-            line = trim(line);
-            if (line.empty()) continue;
-            if (line.front() == '[' && line.back() == ']') {
-                const auto sec = to_lower(trim(line.substr(1, line.size() - 2)));
-                cur_dev = -1;
-                for (std::size_t d = 0; d < kDevices.size(); ++d) {
-                    if (sec == kDevices[d].section) { cur_dev = int(d); break; }
-                }
-                continue;
-            }
-            if (cur_dev < 0) continue;
-            const auto eq = line.find('=');
-            if (eq == std::string::npos) continue;
-            const auto act = to_lower(trim(line.substr(0, eq)));
-            const auto val = normalize_binding(std::size_t(cur_dev), line.substr(eq + 1));
-            const auto valid = options_for_device(std::size_t(cur_dev));
-            if (std::find(valid.begin(), valid.end(), val) == valid.end()) continue;
-            for (std::size_t a = 0; a < kActions.size(); ++a) {
-                if (act == kActions[a].key) { bindings[std::size_t(cur_dev)][a] = val; break; }
-            }
-        }
-    }
-
-    bool save(const std::filesystem::path& file) const {
-        std::error_code ec;
-        if (!file.parent_path().empty()) std::filesystem::create_directories(file.parent_path(), ec);
-        const auto tmp = std::filesystem::path(file).concat(".tmp");
-        {
-            std::ofstream out(tmp, std::ios::trunc);
-            if (!out) return false;
-            out << "# Reasignacion de botones del port (se lee al iniciar el juego).\n"
-                << "# Editado desde el lanzador de K-On! Houkago Live!! Recompiled.\n";
-            for (std::size_t d = 0; d < kDevices.size(); ++d) {
-                out << "\n[" << kDevices[d].section << "]\n";
-                for (std::size_t a = 0; a < kActions.size(); ++a) {
-                    out << kActions[a].key << "=" << bindings[d][a] << "\n";
-                }
-            }
-            out.flush();
-            if (!out) return false;
-        }
-        std::filesystem::rename(tmp, file, ec);
-        return !ec;
-    }
-};
 } // namespace controls_dialog_detail
 
 class ControlsDialog {

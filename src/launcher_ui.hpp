@@ -10,6 +10,7 @@
 #include "native_build.hpp"
 #include "native_disc_integrity.hpp"
 #include "native_install.hpp"
+#include "native_gpu_list.hpp"
 #include "native_port_settings.hpp"
 #include "native_save_unlock.hpp"
 #include "native_update.hpp"
@@ -92,18 +93,8 @@ inline MonitorVideoInfo primary_monitor_video_info() {
     return info;
 }
 
-// Keep a custom block size intact when another control changes. The value
-// describes a single block, not the combined latency of the two queued blocks.
-inline std::string audio_block_setting(const std::optional<std::string>& saved) {
-    if (saved && !saved->empty() && saved->find_first_not_of("0123456789.") == std::string::npos) {
-        try {
-            std::size_t end = 0;
-            const auto ms = std::stod(*saved, &end);
-            if (end == saved->size() && ms > 0 && ms <= 100) return *saved;
-        } catch (const std::exception&) {}
-    }
-    return "23";
-}
+// Shared with the in-game menu (native_port_settings.hpp).
+using kon::audio_block_setting;
 
 constexpr UINT kMsgProgress = WM_APP + 101;
 constexpr UINT kMsgWorkDone = WM_APP + 102;
@@ -215,60 +206,9 @@ inline std::vector<LangOption> detect_languages(const std::filesystem::path& roo
     return out;
 }
 
-// Lightweight Vulkan GPU enumeration via LoadLibrary("vulkan-1.dll") so the
-// launcher requires no Vulkan SDK link dependency.
+// Shared with the in-game menu (native_gpu_list.hpp).
 inline std::vector<std::string> detect_vulkan_gpus() {
-    std::vector<std::string> names;
-    HMODULE vk = LoadLibraryExW(L"vulkan-1.dll", nullptr, LOAD_LIBRARY_SEARCH_SYSTEM32);
-    if (!vk) return names;
-    using VkResult = std::int32_t;
-    using VkInstance = void*;
-    using VkPhysicalDevice = void*;
-    struct VkApplicationInfo {
-        std::uint32_t sType; const void* pNext; const char* appName; std::uint32_t appVer;
-        const char* engineName; std::uint32_t engineVer; std::uint32_t apiVersion;
-    };
-    struct VkInstanceCreateInfo {
-        std::uint32_t sType; const void* pNext; std::uint32_t flags; const VkApplicationInfo* appInfo;
-        std::uint32_t layerCount; const char* const* layers; std::uint32_t extCount; const char* const* exts;
-    };
-    struct VkPhysicalDevicePropertiesPrefix {
-        std::uint32_t apiVersion, driverVersion, vendorID, deviceID, deviceType;
-        char deviceName[256];
-        std::uint8_t pad[1024];
-    };
-    using CreateInstFn = VkResult(WINAPI*)(const VkInstanceCreateInfo*, const void*, VkInstance*);
-    using DestroyInstFn = void(WINAPI*)(VkInstance, const void*);
-    using EnumDevFn = VkResult(WINAPI*)(VkInstance, std::uint32_t*, VkPhysicalDevice*);
-    using GetPropsFn = void(WINAPI*)(VkPhysicalDevice, VkPhysicalDevicePropertiesPrefix*);
-    auto pCreate = reinterpret_cast<CreateInstFn>(GetProcAddress(vk, "vkCreateInstance"));
-    auto pDestroy = reinterpret_cast<DestroyInstFn>(GetProcAddress(vk, "vkDestroyInstance"));
-    auto pEnum = reinterpret_cast<EnumDevFn>(GetProcAddress(vk, "vkEnumeratePhysicalDevices"));
-    auto pProps = reinterpret_cast<GetPropsFn>(GetProcAddress(vk, "vkGetPhysicalDeviceProperties"));
-    if (pCreate && pDestroy && pEnum && pProps) {
-        VkApplicationInfo app{0, nullptr, "kon_launcher", 1, "kon", 1, (1u << 22)};
-        VkInstanceCreateInfo info{1, nullptr, 0, &app, 0, nullptr, 0, nullptr};
-        VkInstance inst = nullptr;
-        if (pCreate(&info, nullptr, &inst) == 0 && inst) {
-            std::uint32_t count = 0;
-            if (pEnum(inst, &count, nullptr) == 0 && count > 0 && count <= 16) {
-                std::vector<VkPhysicalDevice> devs(count);
-                if (pEnum(inst, &count, devs.data()) == 0) {
-                    for (auto d : devs) {
-                        VkPhysicalDevicePropertiesPrefix props{};
-                        pProps(d, &props);
-                        props.deviceName[255] = '\0';
-                        std::string n(props.deviceName);
-                        if (!n.empty() && std::find(names.begin(), names.end(), n) == names.end())
-                            names.push_back(std::move(n));
-                    }
-                }
-            }
-            pDestroy(inst, nullptr);
-        }
-    }
-    FreeLibrary(vk);
-    return names;
+    return kon::vulkan_gpu_names();
 }
 
 inline std::filesystem::path resolve_game_executable(const std::filesystem::path& root, const GameBuild& build) {

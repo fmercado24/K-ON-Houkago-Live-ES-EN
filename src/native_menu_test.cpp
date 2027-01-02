@@ -153,6 +153,7 @@ void game_menu_video() {
         menu.key(kon::WindowsGameMenu::Right, 0);
         check(key == "logic_fps" && value == "60", "FPS row follows automatic quality");
         check(toggles == 3 && !last && !auto_video, "manual FPS turns automatic quality off");
+        menu.key(kon::WindowsGameMenu::Down, 0); // Note timing
         menu.key(kon::WindowsGameMenu::Down, 0); // Internal resolution
         menu.key(kon::WindowsGameMenu::Right, 0);
         check(key == "internal_scale" && value == "2", "scale row follows FPS");
@@ -172,8 +173,8 @@ void game_menu_languages() {
     menu.hooks.game_languages = {"en", "es", "ja"};
     menu.hooks.running_language = "es";
     menu.open();
-    // Resume, FPS, full screen, interface language, game language.
-    for (int i = 0; i < 3; ++i) menu.key(kon::WindowsGameMenu::Down, 0);
+    // Resume, FPS, note timing, full screen, interface language, game language.
+    for (int i = 0; i < 4; ++i) menu.key(kon::WindowsGameMenu::Down, 0);
     menu.key(kon::WindowsGameMenu::Right, 0);
     check(kon::ui_language().load() == kon::UiLanguage::English, "interface language changes at once");
     check(!saved.empty() && saved.back() == std::pair<std::string, std::string>{"ui_language", "en"}, "interface language is saved");
@@ -190,7 +191,7 @@ void game_menu_languages() {
     single.hooks.game_languages = {"ja"};
     single.hooks.save = [&](const std::string& k, const std::string& v) { saved.emplace_back(k, v); };
     single.open();
-    for (int i = 0; i < 4; ++i) single.key(kon::WindowsGameMenu::Down, 0);
+    for (int i = 0; i < 5; ++i) single.key(kon::WindowsGameMenu::Down, 0);
     saved.clear();
     single.key(kon::WindowsGameMenu::Right, 0); // statistics page, no setting
     check(saved.empty(), "no game language row with a single language");

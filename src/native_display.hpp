@@ -11,6 +11,7 @@
 #include "native_vulkan_present.hpp"
 #endif
 #ifdef _WIN32
+#include "native_gpu_list.hpp"
 #include "native_menu_windows.hpp"
 #include "native_stats_windows.hpp"
 #include "bug_report_windows.hpp"
@@ -93,6 +94,8 @@ public:
     static std::function<void(bool)>& fps_toggled(){static std::function<void(bool)> f;return f;}
     // In-game menu: where its settings are saved, and the folder with the last failure report.
     static std::function<void(const std::string&,const std::string&)>& save_setting(){static std::function<void(const std::string&,const std::string&)> f;return f;}
+    // Reads one key of config/settings.ini (set with save_setting).
+    static std::function<std::optional<std::string>(const std::string&)>& read_setting(){static std::function<std::optional<std::string>(const std::string&)> f;return f;}
     static std::filesystem::path& root_folder(){static std::filesystem::path path;return path;}
     // Game languages for the menu: installed ids, the running one and the saved one.
     static std::vector<std::string>& game_languages(){static std::vector<std::string> ids;return ids;}
@@ -332,6 +335,14 @@ private:
         h.set_auto_video=[](bool on){GameMenu::instance().auto_video=on;if(!save_setting())return;save_setting()("video_auto",on?"1":"0");
             if(on){save_setting()("auto_fps","0");save_setting()("auto_scale","0");}};}
         h.exit=[hwnd]{PostMessageW(hwnd,WM_CLOSE,0,0);};
+        h.read=read_setting();
+        h.restart=nullptr;
+        if(save_setting())h.restart=[]{GameMenu::instance().restart=true;};
+        h.controls_file=root_folder().empty()?std::filesystem::path{}:root_folder()/"config"/"controls.ini";
+        h.controls_saved=[file=h.controls_file]{
+            for(const auto& problem:ButtonMap::instance().reload(file))kon::session_log().write("controls_ini_problem="+problem);
+        };
+        h.list_gpus=[]{return vulkan_gpu_names();};
         h.changed=[this,hwnd]{refresh_stats_text();InvalidateRect(hwnd,nullptr,FALSE);};
         menu_pad_=GamepadHub::instance().read().buttons|~0u;menu_repeat_=0;keyboard_.lose_focus();
         menu_.open();sync_direct_present();SetTimer(hwnd,2,16,nullptr);
@@ -805,6 +816,10 @@ private:
             if(w==VK_F1 && !(l&(1ll<<30))){if(self->menu_.visible()){self->menu_.resume(GetTickCount64());self->sync_direct_present();}else self->open_menu(hwnd);return 0;}
             if(self->menu_.visible() && w!=VK_F3 && w!=VK_F8){ // the menu has the keyboard
                 const auto now=GetTickCount64();const bool held=(l&(1ll<<30))!=0;
+                if(self->menu_.capturing()){ // Controls page: this key is the new binding
+                    if(!held)self->menu_.capture_key(static_cast<unsigned>(w));
+                    return 0;
+                }
                 switch(w){
                 case VK_UP:self->menu_.key(WindowsGameMenu::Up,now);break;case VK_DOWN:self->menu_.key(WindowsGameMenu::Down,now);break;
                 case VK_LEFT:if(!held)self->menu_.key(WindowsGameMenu::Left,now);break;case VK_RIGHT:if(!held)self->menu_.key(WindowsGameMenu::Right,now);break;

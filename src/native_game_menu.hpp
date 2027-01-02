@@ -2,7 +2,20 @@
 #include "native_controls.hpp"
 #include <atomic>
 #include <cstdint>
+#include <mutex>
+#include <string>
+#include <utility>
+#include <vector>
 namespace kon {
+// Settings as config/settings.ini had them when the game started (what was
+// asked for, even if the game had to fall back). The in-game menu can change
+// them only for the next start, so it compares what it saves with these.
+struct StartSettings {
+    std::string renderer = "auto";       // auto (Vulkan) or cpu
+    std::string gpu_adapter = "auto";    // auto, integrated, discrete or a GPU name
+    std::string audio_block_ms = "23";
+    bool discord = true;                 // Discord Rich Presence
+};
 // State shared by the in-game menu (window thread on Windows, GameActivity on
 // Android) and the runtime (game thread). The interface opens and closes the
 // menu; the runtime stops the game's clock, audio and input while it is open.
@@ -21,7 +34,25 @@ struct GameMenu {
     std::atomic<bool> in_song{false};  // the interface counts down before resuming
     std::atomic<bool> network{false};  // local/online play: never pause
     std::atomic<unsigned> fps{30}, scale{1}, scale_limit{1}; // what the runtime uses now
+    // Asked from the menu: the game stops and starts again, so settings that
+    // apply only at start (renderer, GPU, audio buffer, game language) take effect.
+    std::atomic<bool> restart{false};
+    // Note timing in songs, ms or -1 for "as at 30 FPS" (native_rhythm_delay.hpp).
+    std::atomic<int> rhythm_delay{-1};
     static GameMenu& instance() { static GameMenu menu; return menu; }
+
+    void set_start(StartSettings settings) {
+        std::lock_guard lock(start_mutex_);
+        start_ = std::move(settings);
+    }
+    StartSettings start() const {
+        std::lock_guard lock(start_mutex_);
+        return start_;
+    }
+
+private:
+    mutable std::mutex start_mutex_;
+    StartSettings start_;
 };
 
 // START + SELECT held for one second opens the menu from any device. Neither

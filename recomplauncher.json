@@ -84,6 +84,37 @@
         { "label": "Off", "set": { "show_fps": "0" } }
       ],
       "defaults": { "show_fps": "1" }
+    },
+    {
+      "id": "note_timing",
+      "label": "Note timing",
+      "help": "Above 30 FPS your presses reach the game sooner than at 30, so songs feel rushed. Like at 30 FPS waits that difference (26 ms at 144 FPS) during songs; No delay judges at once. The F1 menu also has steps of 10 ms.",
+      "choices": [
+        { "label": "Like at 30 FPS", "set": { "rhythm_delay": "auto" } },
+        { "label": "No delay", "set": { "rhythm_delay": "0" } }
+      ],
+      "defaults": { "rhythm_delay": "auto" }
+    },
+    {
+      "id": "graphics_card",
+      "label": "Graphics card",
+      "help": "The card Vulkan draws with, on a PC with two. It takes effect the next time the game starts. The F1 menu in the game (Advanced settings) also lists each card by name.",
+      "choices": [
+        { "label": "Automatic", "set": { "gpu_adapter": "auto" } },
+        { "label": "Integrated (AMD / Intel)", "set": { "gpu_adapter": "integrated" } },
+        { "label": "Dedicated (NVIDIA / AMD)", "set": { "gpu_adapter": "discrete" } }
+      ],
+      "defaults": { "gpu_adapter": "auto" }
+    },
+    {
+      "id": "renderer",
+      "label": "Renderer",
+      "help": "Automatic draws with Vulkan when your card can and with the processor when it can't. Processor only is slower: use it if the picture comes out wrong.",
+      "choices": [
+        { "label": "Automatic (Vulkan)", "set": { "renderer": "auto" } },
+        { "label": "Processor only (compatibility)", "set": { "renderer": "cpu" } }
+      ],
+      "defaults": { "renderer": "auto" }
     }
   ],
   "saves": ["{install}/userdata/ms0/PSP/SAVEDATA"],

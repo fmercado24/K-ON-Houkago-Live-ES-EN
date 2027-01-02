@@ -407,6 +407,29 @@ la distribución más antigua que promete el paquete (glibc 2.31), con
 - [x] **Mitigación.** Si una parte falla, el lanzador espera a las que están en marcha, compila las que faltan de una en una y solo para cuando una parte falla dos veces seguidas (`src/native_build.hpp`). `compilacion.log` anota la máquina (hilos, memoria libre, compiladores a la vez, procesador, núcleo, sistema de archivos y espacio libre de la carpeta del juego) y cada parte que falla con su código de salida. Probado en Linux con un `zig` de prueba que simula SIGSEGV: tres partes que fallan una vez → la preparación termina; una que falla siempre → se para tras dos reintentos, sin `prepared.txt`. Preparación real con el lanzador nuevo en Linux (6 partes con la caché de zig vacía) y en Windows.
 - [ ] Que quien lo informó pruebe la 0.9.2. Si vuelve a fallar, su `compilacion.log` nuevo dirá si falla siempre la misma parte (un fallo de clang con ese código o en ese equipo) o partes distintas (inestabilidad con carga), y en qué sistema de archivos está la tarjeta.
 
+### 17. Sincronía de las notas a FPS altos y menú F1 completo (1 de enero de 2027) — EN CURSO
+
+Informe del usuario sobre la 0.9.2: a más de 30 FPS el juego se sigue
+sintiendo acelerado y juega peor que a 30. Con la configuración fácil de
+RecompLauncher no puede cambiar la tarjeta gráfica ni los demás ajustes de la
+ventana del lanzador, porque esa ventana no aparece.
+
+- [x] **Las ventanas de juicio no cambian con los FPS (G-12).** Con pulsaciones automáticas en el instante en que la partitura llega a cada nota más k ticks (`KON_CHART_CLOCK=chart`, Hello Little Girl, Yui, Normal, 119 notas): a 144 FPS, k = −2 y 0 dan 119 Perfect, ±4 Great y −6 Good; a 30 FPS, k = −2 da 119 Perfect, +2 Great y −6 Good. Perfect es ±2 ticks y Great ±4, a cualquier FPS. A 30 la partitura avanza 2 ticks por fotograma; a 144 avanza a saltos de 1 tick a 60 Hz (residuo 0,4 ticks, 60,001 ticks/s en los dos).
+- [x] **La diferencia está en el camino de la pulsación.** A 30 FPS una pulsación espera al siguiente fotograma (17 ms de media), la imagen se queda 33 ms y la partitura va 2 ticks por delante de lo que se oye (0,7 a 144). La misma acción del jugador se juzga unos 26–40 ms más tarde a 30 que a 144. Con pulsaciones automáticas al oír cada nota salen 119 Perfect a 144 y 119 Great a 30. En la 0.9.1 la partitura iba 110–140 ms por delante del audio y el usuario jugaba bien a 30: juega sobre todo por la imagen, y quien se ha acostumbrado a 30 FPS (o a la PSP) pulsa antes de tiempo a 144.
+- [x] **Arreglo: sincronía de las notas.** Opción `rhythm_delay` en `config/settings.ini` y en el menú F1 («Sincronía de las notas»). Con «Como a 30 FPS» (`auto`, por defecto), los cambios de botón esperan 1/30 − 1/FPS s durante las canciones: 26,4 ms a 144, 16,7 a 60 y 0 a 30. Con un número de 0 a 100 el retardo es fijo (0 = sin retardo). Se aplica al momento; las repeticiones grabadas no lo usan salvo con `KON_RHYTHM_DELAY`. Android no cambia (AND-ES-3). Código: `src/native_rhythm_delay.hpp` y `rhythm_delay_us` en `src/boot_probe.cpp`.
+- [x] Medido con pulsaciones automáticas al oír cada nota (`KON_CHART_CLOCK=audio`), misma canción:
+
+  | Pulsación (ticks) | 144 FPS, «Como a 30 FPS» | 30 FPS |
+  | --- | --- | --- |
+  | −3 | 118 Perfect, 2 Miss | 118 Perfect, 2 Miss |
+  | 0 | 119 Great, 1 Miss | 119 Great, 1 Miss |
+  | +2 | 70 Great, 49 Good, 1 Miss | 55 Great, 64 Good, 1 Miss |
+
+  Sin el retardo, a 144 y en 0 salen 119 Perfect: el mismo momento se juzgaba como a 30 FPS 26 ms después.
+- [x] **Menú F1 con todos los ajustes del lanzador (G-13).** *Ajustes avanzados*: renderizador, tarjeta gráfica (automática, integrada, dedicada o cada una por su nombre, que el juego pide a Vulkan al abrir el menú), búfer de audio, Discord y aviso de versiones. Se guardan al momento en `config/settings.ini`; los que necesitan reiniciar añaden *Reiniciar para aplicar los cambios*, que usa el mismo reinicio que el cambio de idioma (con `--play` en Windows, código 75 y el lanzador vuelve a abrir el juego). *Controles* reasigna los botones de cada dispositivo (←/→, o Intro y la tecla nueva en el teclado), guarda `config/controls.ini` y lo aplica sin reiniciar. `recomplauncher.json` añade la sincronía de las notas, la tarjeta gráfica y el renderizador.
+- [x] Pruebas: `native_menu_model_test` (filas, pasos, reinicio, captura de teclas, guardado y recarga de `controls.ini`), `native_menu_test` en Windows y `ctest` de Linux 29/29.
+- [ ] Que el usuario pruebe la sincronía jugando a 144 y a 30 FPS, y el menú F1 con la configuración fácil de RecompLauncher.
+
 ---
 
 ## Rendimiento medido (Hotchkiss, entradas sintéticas, copia privada del guardado)

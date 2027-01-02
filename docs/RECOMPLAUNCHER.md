@@ -21,8 +21,18 @@ y en su [esquema](https://recomplauncher.com/schema/recomplauncher.json).
    RecompLauncher tras cada versión nueva.
 3. Abre el juego con `--play`.
 4. Edita `config/settings.ini` con los ajustes de su página (idioma del
-   juego, idioma de la interfaz, FPS, ventana y contador de FPS) y hace copia
-   de `userdata/ms0/PSP/SAVEDATA`.
+   juego, idioma de la interfaz, FPS, sincronía de las notas, ventana,
+   contador de FPS, tarjeta gráfica y renderizador) y hace copia de
+   `userdata/ms0/PSP/SAVEDATA`.
+
+Con la configuración fácil, RecompLauncher abre el juego con `--play` y la
+ventana del lanzador no aparece. Por eso el menú F1 del juego tiene también
+los ajustes que solo estaban en esa ventana (*Ajustes avanzados*: renderizador,
+tarjeta gráfica por su nombre, búfer de audio, Discord y aviso de versiones) y
+la reasignación de botones. Los que necesitan reiniciar el juego se aplican con
+*Reiniciar para aplicar los cambios*, igual que al cambiar de idioma: en
+Windows, con `--play`, el juego sale con el código 75 y el lanzador lo vuelve a
+abrir; en Linux el juego se vuelve a ejecutar en el mismo proceso.
 
 RecompLauncher pone `RECOMPLAUNCHER=1` en el entorno. Con ella el lanzador no
 busca actualizaciones propias (`src/update_dialog.hpp`, `src/launcher_ui.hpp`

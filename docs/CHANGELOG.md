@@ -3,6 +3,26 @@
 Cambios de cada versión publicada. El estado comprobado y sus evidencias están
 en [ROADMAP.md](ROADMAP.md).
 
+## Sin publicar
+
+- Sincronía de las notas (Windows y Linux; sección 17 de
+  [ROADMAP.md](ROADMAP.md)). A más de 30 FPS las canciones se seguían
+  sintiendo aceleradas: las ventanas de juicio son las mismas a cualquier FPS,
+  pero a 30 la misma pulsación se juzga 26–40 ms más tarde (espera al
+  siguiente fotograma y cada imagen dura 33 ms), y quien se ha acostumbrado a
+  30 FPS pulsa antes de tiempo. La opción nueva «Sincronía de las notas» del
+  menú F1, por defecto «Como a 30 FPS», retrasa los botones en las canciones
+  esa diferencia (26 ms a 144 FPS, 17 a 60, nada a 30); «Sin retardo» y los
+  pasos de 10 a 60 ms también están. Medido con pulsaciones automáticas al oír
+  cada nota: a 144 FPS con la opción salen los mismos resultados que a 30.
+- Menú F1 con todos los ajustes del lanzador, para la configuración fácil de
+  RecompLauncher, que abre el juego sin la ventana del lanzador: *Ajustes
+  avanzados* (renderizador, tarjeta gráfica, búfer de audio, Discord y aviso
+  de versiones) con *Reiniciar para aplicar los cambios*, y *Controles* para
+  reasignar los botones de cada dispositivo sin salir del juego. La página de
+  RecompLauncher añade la sincronía de las notas, la tarjeta gráfica y el
+  renderizador.
+
 ## [0.9.2](RELEASE_0.9.2.md) — preparada el 29 de diciembre de 2026
 
 - Notas sincronizadas con la música que se oye (Windows y Linux; sección 14

@@ -46,7 +46,9 @@ public:
         SetBkMode(dc, TRANSPARENT);
         const HBRUSH panel = CreateSolidBrush(RGB(26, 21, 38)), edge = CreateSolidBrush(RGB(120, 100, 150)), pick = CreateSolidBrush(RGB(136, 14, 79));
         FillRect(dc, &box, panel); FrameRect(dc, &box, edge);
-        const int px = std::max(11, int(box.bottom - box.top) / 19), pad = px;
+        const int box_height = int(box.bottom - box.top), box_width = int(box.right - box.left);
+        const int guess = std::max(11, box_height / 19); // characters per line of the message at the usual size
+        const int px = std::max(10, text_size(box_height, message_lines((box_width - 2 * guess) * 5 / std::max(1, guess * 2)))), pad = px;
         const HFONT normal = font(px, FW_NORMAL), bold = font(px, FW_SEMIBOLD), small = font(std::max(10, px * 4 / 5), FW_NORMAL), big = font(std::max(12, int(box.bottom - box.top) * 3 / 4), FW_BOLD);
         hit_.clear();
         if (page_ == Page::Countdown) {

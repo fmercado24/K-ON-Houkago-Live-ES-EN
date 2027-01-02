@@ -29,6 +29,7 @@
 #include "native_renderer_state.hpp"
 #include "native_video_settings.hpp"
 #include "native_game_menu.hpp"
+#include "native_rhythm_delay.hpp"
 #include "native_auto_video.hpp"
 #include "recomplauncher.hpp"
 #include "native_stats.hpp"
@@ -410,6 +411,9 @@ public:
             if(changed&kon::NativeSettingsFps::kScaleChanged)apply_scale_choice();
             if(changed&kon::NativeSettingsFps::kScreenChanged)apply_screen_choice();
             if(changed&kon::NativeSettingsFps::kLanguageChanged)apply_language_choice();}
+        // Note timing above 30 FPS (native_rhythm_delay.hpp): in a song the game
+        // gets each button change as late as at 30 FPS, or as the player chose.
+        pad.buttons=rhythm_delay_.apply(pad.buttons,sampled_at,rhythm_delay_us());
         display_.set_input_time(kon::NativeWindow::host_us());
         return pad;
     }),renderer_(runtime.memory(),raster_threads,true,true,persistent_texture_cache),media_(content.root()) {
@@ -421,6 +425,25 @@ public:
     }
     std::unique_ptr<kon::NativeSettingsFps> settings_fps_;
     kon::MenuButtons menu_buttons_;kon::StatsSampler stats_sampler_;
+    kon::RhythmInputDelay rhythm_delay_;
+    // Replays keep their exact timing unless KON_RHYTHM_DELAY (auto or ms) asks to test it.
+    std::uint64_t rhythm_delay_us(){
+#ifdef __ANDROID__
+        // Android has neither the audio sync patch nor this menu row yet
+        // (AND-ES-3): its timing stays as it was until it is measured there.
+        return 0;
+#else
+        if(!activity_.in_song())return 0;
+        auto& menu=kon::GameMenu::instance();
+        int setting=menu.rhythm_delay.load(std::memory_order_relaxed);
+        if(!control_replay.events.empty()){
+            const char* test=std::getenv("KON_RHYTHM_DELAY");
+            if(!test)return 0;
+            setting=kon::RhythmInputDelay::parse(std::string(test));
+        }
+        return kon::RhythmInputDelay::delay_us(setting,menu.fps.load(std::memory_order_relaxed));
+#endif
+    }
     // The in-game menu stops the game, except in local or online play, where
     // the other consoles go on and a stopped one would lose the connection.
     bool held_by_host(){
@@ -775,6 +798,16 @@ public:
     }
     // Once per logic frame, before the Settings row forgets this frame.
     void language_restart_step(){
+        // In-game menu, "Restart to apply the changes" (renderer, GPU, audio
+        // buffer, game language): the same restart as a language change.
+        if(kon::GameMenu::instance().restart.exchange(false)){
+            restart_requested_=true;
+            language_restart_pending_=false;
+            std::cout<<"menu_restart=1\n";
+            kon::session_log().write("menu restart");
+            rt.stop(kRestartReason);
+            return;
+        }
         if(!language_restart_pending_ || !settings_fps_)return;
         const auto now=clock_.system_microseconds();
         if(settings_fps_->screen_visible()){settings_left_us_=0;return;}
@@ -3594,6 +3627,19 @@ int main(int argc,char** argv) {
         // Audio output buffering (settings.ini audio_block_ms; KON_AUDIO_BLOCK_FRAMES wins).
         if(!std::getenv("KON_AUDIO_BLOCK_FRAMES"))if(const auto saved=kon::read_port_setting(services.port_settings_file(),"audio_block_ms")){
             try{kon::NativeAudio::block_frames()=kon::NativeAudio::clamp_block(unsigned(std::stod(*saved)*44.1));}catch(const std::exception&){}}
+        // What the in-game menu compares its choices with (they apply at the next start).
+        {
+            const auto file=services.port_settings_file();
+            kon::StartSettings start;
+            start.renderer=kon::read_port_setting(file,"renderer").value_or("auto")=="cpu"?"cpu":"auto";
+            start.gpu_adapter=kon::read_port_setting(file,"gpu_adapter").value_or("auto");
+            if(start.gpu_adapter.empty())start.gpu_adapter="auto";
+            start.audio_block_ms=kon::audio_block_setting(kon::read_port_setting(file,"audio_block_ms"));
+            const auto discord_setting=kon::read_port_setting(file,"discord").value_or("1");
+            start.discord=discord_setting!="0" && discord_setting!="off";
+            kon::GameMenu::instance().set_start(std::move(start));
+            kon::GameMenu::instance().rhythm_delay=kon::RhythmInputDelay::parse(kon::read_port_setting(file,"rhythm_delay"));
+        }
         services.profile_ge_only=sample_ge_only;services.logic_vblank_cycles=logic_cycles;
         services.running_language_=content.language();if(services.settings_fps_){services.settings_fps_->set_language(content.language());
             // One disc installed: the language column stays on it.
@@ -3665,10 +3711,13 @@ int main(int argc,char** argv) {
             try{kon::NativeWindow::game_languages()=content.available_languages();}catch(const std::exception&){}
             kon::NativeWindow::running_language()=content.language();
             kon::NativeWindow::saved_language()=kon::read_port_setting(file,"language").value_or(content.language());
-            if(!show_test_window || !settings_file.empty())kon::NativeWindow::save_setting()=[file](const std::string& key,const std::string& value){
-                const bool saved=kon::write_port_setting(file,key,value);
-                kon::session_log().write("setting "+key+"="+value+" saved="+std::to_string(saved));
-            };
+            if(!show_test_window || !settings_file.empty()){
+                kon::NativeWindow::save_setting()=[file](const std::string& key,const std::string& value){
+                    const bool saved=kon::write_port_setting(file,key,value);
+                    kon::session_log().write("setting "+key+"="+value+" saved="+std::to_string(saved));
+                };
+                kon::NativeWindow::read_setting()=[file](const std::string& key){return kon::read_port_setting(file,key);};
+            }
 #endif
             if(!show_test_window)
                 kon::NativeWindow::fps_toggled()=[file](bool on){

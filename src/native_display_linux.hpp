@@ -36,6 +36,8 @@ public:
     // In-game menu: where its settings are saved and the installation folder
     // (its fonts are in assets/fonts).
     static std::function<void(const std::string&,const std::string&)>& save_setting(){static std::function<void(const std::string&,const std::string&)> f;return f;}
+    // Reads one key of config/settings.ini (set with save_setting).
+    static std::function<std::optional<std::string>(const std::string&)>& read_setting(){static std::function<std::optional<std::string>(const std::string&)> f;return f;}
     static std::filesystem::path& root_folder(){static std::filesystem::path path;return path;}
     // Game languages for the menu: installed ids, the running one and the saved one.
     static std::vector<std::string>& game_languages(){static std::vector<std::string> ids;return ids;}
