@@ -407,7 +407,7 @@ la distribución más antigua que promete el paquete (glibc 2.31), con
 - [x] **Mitigación.** Si una parte falla, el lanzador espera a las que están en marcha, compila las que faltan de una en una y solo para cuando una parte falla dos veces seguidas (`src/native_build.hpp`). `compilacion.log` anota la máquina (hilos, memoria libre, compiladores a la vez, procesador, núcleo, sistema de archivos y espacio libre de la carpeta del juego) y cada parte que falla con su código de salida. Probado en Linux con un `zig` de prueba que simula SIGSEGV: tres partes que fallan una vez → la preparación termina; una que falla siempre → se para tras dos reintentos, sin `prepared.txt`. Preparación real con el lanzador nuevo en Linux (6 partes con la caché de zig vacía) y en Windows.
 - [ ] Que quien lo informó pruebe la 0.9.2. Si vuelve a fallar, su `compilacion.log` nuevo dirá si falla siempre la misma parte (un fallo de clang con ese código o en ese equipo) o partes distintas (inestabilidad con carga), y en qué sistema de archivos está la tarjeta.
 
-### 17. Sincronía de las notas a FPS altos y menú F1 completo (1 de enero de 2027) — EN CURSO
+### 17. Sincronía de las notas a FPS altos y menú F1 completo (1 de enero de 2027, versión 0.9.3) — EN CURSO
 
 Informe del usuario sobre la 0.9.2: a más de 30 FPS el juego se sigue
 sintiendo acelerado y juega peor que a 30. Con la configuración fácil de
@@ -430,7 +430,7 @@ ventana del lanzador, porque esa ventana no aparece.
 - [x] Pruebas: `native_menu_model_test` (filas, pasos, reinicio, captura de teclas, guardado y recarga de `controls.ini`), `native_menu_test` en Windows y `ctest` de Linux 29/29.
 - [ ] Que el usuario pruebe la sincronía jugando a 144 y a 30 FPS, y el menú F1 con la configuración fácil de RecompLauncher.
 
-### 18. Texturas HD del disco de PS3 (2 de enero de 2027) — EN CURSO
+### 18. Texturas HD del disco de PS3 (2 de enero de 2027, versión 0.9.3) — EN CURSO
 
 Petición del usuario: usar las texturas de la versión de PS3 (*K-On! Houkago
 Live!! HD Ver.*) para mejorar las del port. Como todo lo demás, se crean en el
@@ -443,7 +443,7 @@ no llevan nada del juego (G-14).
 - [x] **En el juego.** `src/native_uvr.hpp` decodifica los `.uvr` (paletas de 4 y 8 bits, color directo, DXT1). `TextureMods` guarda varias copias por hash y separa las del mismo tamaño (traducciones, que siempre ganan) de las ampliadas, que van por el mismo camino que los paquetes de PPSSPP: solo con el renderizador Vulkan y escala interna mayor que 1, con una caché de 256 MB (64 MB en Android). No se amplían las texturas con iconos de botón. Una copia que no se puede leer se descarta y se usa la anterior o la original.
 - [x] **Instalación y menú.** RecompLauncher tiene una entrada opcional (*Add-ons*) para la ISO de PS3 que pasa `--ps3-disc=<imagen>` a `--prepare`; en la ventana del lanzador basta con elegir las dos ISO a la vez. La preparación crea el paquete después de las traducciones y lo rehace si cambian sus herramientas. El menú F1 (*Ajustes avanzados*) tiene «Texturas HD del disco de PS3» cuando el paquete está instalado; se aplica al reiniciar. En Linux no hay renderizador Vulkan, así que el lanzador no lo instala y lo dice.
 - [x] Pruebas: `native_uvr_test` (formatos, datos cortados, traducción frente a copia ampliada, copia rota), `native_menu_model_test`, `tools/tests/test_ps3_hd.py`, `tools/tests/test_recomplauncher.py` y `ctest` de Linux 30/30. En el juego (Windows, escala 4, misma repetición de entradas): con el paquete, el título, los cuadros de texto y el menú de la sala se ven nítidos y, en español, el registro anota 35 texturas HD en los primeros 170 s con los textos traducidos en su sitio; sin el paquete, ninguna. `is_ps3_hd_disc` acepta la ISO de PS3 y rechaza la de PSP. Con las herramientas de Windows del paquete, como las llama el lanzador: el extractor tarda 9 s y `kon_ps3_hd.py` con el Python incluido y `-I`, 4 min 52 s; salen los mismos 548 archivos, byte a byte, que en Linux.
-- [ ] `--prepare --ps3-disc` de principio a fin con el lanzador de Windows compilado como en la publicación. La copia de prueba compilada desde WSL sin sus recursos la bloqueó Windows Defender por una detección heurística (`Trojan:Win32/Bearfoos.B!ml`); antes de publicar conviene analizar el `.exe` del paquete.
+- [x] **Paquete 0.9.3 de principio a fin.** Con el zip de Windows recién descomprimido, `--prepare --game=<ISO de PSP> --ps3-disc=<ISO de PS3>` termina con 0 en 12 min 24 s: instala el disco, copia el de PS3, compila el juego, prepara las dos traducciones y las 548 texturas HD. Con `--play` el juego abre con Vulkan a escala 2 y carga 770 reemplazos de textura (HD y traducciones). En Linux, el mismo `--prepare` avisa de que las texturas HD necesitan Vulkan y sigue: termina con 0 en 5 min 12 s. Una copia de prueba del lanzador compilada desde WSL sin sus recursos la bloqueó Windows Defender por una detección heurística (`Trojan:Win32/Bearfoos.B!ml`); el análisis de Defender del paquete 0.9.3 descomprimido no encuentra amenazas.
 - [ ] Que el usuario lo pruebe con RecompLauncher y con la ventana del lanzador.
 
 ---
