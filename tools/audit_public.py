@@ -68,6 +68,9 @@ RULES = {
 RELEASE_BINARIES = [('*K-On Houkago Live Recompiled.exe', 8 << 20), ('*recomp/psp_recomp.exe', 8 << 20),
                     ('*recomp/lib/lib*.a', 16 << 20), ('*recomp/app.res', 1 << 20), ('*recomp/zig/*', None),
                     ('*recomp/python/*', None), ('*third_party/ffmpeg/bin/*.dll', None), ('*tools/pspdecrypt.exe', 8 << 20),
+                    # PS3 disc extractor for the HD textures (tools/ps3_disc, built by
+                    # tools/build_ps3_extract.py; SEC-3 in docs/BACKLOG.md).
+                    ('*tools/kon-ps3-extract.exe', 8 << 20),
                     # Linux package (tools/make_release_linux.py).
                     ('*kon-launcher', 8 << 20), ('*recomp/psp_recomp', 8 << 20), ('*lib/libSDL3.so.0', 8 << 20),
                     ('*third_party/ffmpeg/lib/lib*.so.*', 16 << 20), ('*tools/pspdecrypt', 8 << 20),

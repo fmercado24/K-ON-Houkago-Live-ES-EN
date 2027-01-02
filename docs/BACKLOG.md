@@ -28,7 +28,7 @@ la 0.9.0. La última del proyecto original es la 0.8.2
 | --- | --- | --- | --- |
 | SEC-1 | Exportación con auditoría, hooks locales y parche reproducible de PSPRecomp (`docs/PUBLICACION.md`) | Local | hecho (2026-10-20); falta el primer push |
 | SEC-2 | Incluir en el paquete la versión exacta de FFmpeg y el enlace a su código fuente (LGPL) en `tools/make_release.py` | Cloud | hecho (2026-10-25) |
-| SEC-3 | Decidir sobre el icono derivado de ilustraciones oficiales y sobre distribuir `pspdecrypt` (claves de la consola) | Usuario | pendiente |
+| SEC-3 | Decidir sobre el icono derivado de ilustraciones oficiales y sobre distribuir `pspdecrypt` (claves de la consola) | Usuario | pendiente el icono. El 2 de enero de 2027 el usuario decidió publicar también `tools/kon-ps3-extract.exe` (G-14), que lleva las claves AES de los paquetes de PS3 y de PSP en `tools/ps3_disc/kon_ps3_extract.cpp`, como `pspdecrypt.exe`; la auditoría lo admite en el paquete de Windows |
 | SEC-4 | GitHub: activar "Keep my email addresses private" y "Block command line pushes that expose my email"; protección de rama `main` (PR obligatorio, check *Publication audit*) | Usuario | pendiente |
 | SEC-5 | Auditoría automática del paquete en `make_release.py` (llamar a `audit_public.py --release` y abortar si falla) | Cloud | hecho (2026-10-25) |
 | SEC-6 | Versión independiente ES/EN (`fmercado24/K-ON-Houkago-Live-ES-EN`): actualizaciones e informes de errores apuntan a ella, la auditoría reconoce su identidad pública, README/LICENSE acreditan a EDGX73 y [PUBLICACION.md](PUBLICACION.md) describe el flujo (`origin` y `upstream`) | Local + Usuario | hecho (2026-12-23): repositorio creado por el usuario; `main` se sube con el historial del original. Falta SEC-4 en este repositorio |
