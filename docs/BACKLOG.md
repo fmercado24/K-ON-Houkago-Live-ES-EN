@@ -12,13 +12,14 @@ evidencias están en [ROADMAP.md](ROADMAP.md); aquí solo se organiza el trabajo
 Una tarea de Cloud se reclama abriendo un PR en borrador con su identificador
 en el título; se cierra actualizando esta tabla en el mismo PR.
 
-## Última versión: 0.9.2 (Windows y Linux)
+## Última versión: 0.9.3 (Windows y Linux)
 
-Preparada el 29 de diciembre de 2026: notas sincronizadas con la música,
-online a FPS altos, nombre de usuario de ¡Conectar! y escenario suave
-([notas](RELEASE_0.9.2.md)). La 0.9.1 (RecompLauncher) se publicó el 29 de
-diciembre y la 0.9.0, la primera de esta versión ES/EN, el 26. Android sigue
-en la 0.9.0. La última del proyecto original es la 0.8.2
+Preparada el 2 de enero de 2027: sincronía de las notas como a 30 FPS, menú
+F1 con todos los ajustes del lanzador y texturas HD desde el disco de PS3
+del jugador ([notas](RELEASE_0.9.3.md)). La 0.9.2 (notas con la música,
+online a FPS altos) se publicó el 30 de diciembre, la 0.9.1 (RecompLauncher)
+el 29 y la 0.9.0, la primera de esta versión ES/EN, el 26. Android sigue en
+la 0.9.0. La última del proyecto original es la 0.8.2
 ([notas](RELEASE_0.8.2.md)).
 
 ## P0 — Publicación y seguridad

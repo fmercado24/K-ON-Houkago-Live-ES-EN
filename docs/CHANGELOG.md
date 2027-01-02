@@ -3,7 +3,7 @@
 Cambios de cada versión publicada. El estado comprobado y sus evidencias están
 en [ROADMAP.md](ROADMAP.md).
 
-## Sin publicar
+## [0.9.3](RELEASE_0.9.3.md) — preparada el 2 de enero de 2027
 
 - Sincronía de las notas (Windows y Linux; sección 17 de
   [ROADMAP.md](ROADMAP.md)). A más de 30 FPS las canciones se seguían
@@ -29,6 +29,8 @@ en [ROADMAP.md](ROADMAP.md).
   con escala interna mayor que 1. Las texturas traducidas siguen ganando. Se
   activan y desactivan en el menú F1. En RecompLauncher es una entrada
   opcional (*Add-ons*).
+- Solo Windows y Linux (las texturas HD, solo Windows); Android sigue en la
+  0.9.0.
 
 ## [0.9.2](RELEASE_0.9.2.md) — preparada el 29 de diciembre de 2026
 
